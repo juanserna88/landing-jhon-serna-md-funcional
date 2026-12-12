@@ -5,7 +5,7 @@ Página de venta de la consulta médica 1:1 y del programa de acompañamiento de
 ## Estructura
 
 - `index.html`: la página completa (estilos y scripts incluidos).
-- Las fotos y logos van incluidos dentro de `index.html`, no hay carpeta aparte.
+- Los logos y las fotos principales van incluidos dentro de `index.html`. Las fotos de la sección "Antes y después" están en la carpeta `img/` y cargan solo cuando la persona llega a esa parte de la página.
 
 ## Enlaces
 
