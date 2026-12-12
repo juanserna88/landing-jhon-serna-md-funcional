@@ -49,6 +49,37 @@ a{color:#22244E}a:hover{color:#5276CE}
 .cmp-k{font-size:16px;line-height:1.45;font-weight:500;display:flex;align-items:center}
 .cmp-btn{display:inline-block;max-width:100%;box-sizing:border-box;text-align:center;line-height:1.25}.cmp-row .cmp-v{min-width:0;overflow-wrap:anywhere}@media (max-width:900px){.cmp-row{grid-template-columns:1.25fr 1fr 1fr}.cmp-row>div{padding:16px 16px}.cmp-k{font-size:15px}.cmp-n{font-size:17px !important}}@media (max-width:640px){#comparativo{padding-left:12px !important;padding-right:12px !important}.cmp{border-radius:20px}.cmp-row{grid-template-columns:1fr 1fr}.cmp-row .cmp-k{grid-column:1/-1;padding:14px 14px 2px;font-weight:600;font-size:14.5px;text-align:center;justify-content:center;background:#FBF9F5}.cmp-row>div{padding:8px 10px}.cmp-row .cmp-v{font-size:13.5px;min-height:40px}.cmp-head .cmp-k,.cmp-cta .cmp-k{display:none}.cmp-head{position:sticky;top:72px;z-index:3;background:#FFFFFF;box-shadow:0 6px 14px rgba(34,36,78,.08)}.cmp-head .cmp-v{padding:12px 8px !important}.cmp-n{font-size:15px !important;line-height:1.2}.cmp-s{font-size:11.5px !important}.cmp-v strong{font-size:17px}.cmp-cta .cmp-v{padding:16px 8px !important}.cmp-btn{width:100%;padding:13px 8px !important;font-size:14px !important}}
 @media (max-width:720px){.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ba-card{padding:8px;gap:8px;border-radius:18px}.ba-main{aspect-ratio:3/4;border-radius:12px}.ba-mini{gap:6px}.ba-mini img{border-radius:8px}.ba-tag{font-size:11px;letter-spacing:.04em;padding:5px 10px}.ba-card h3{font-size:15px !important;line-height:1.25}.ba-card p{font-size:13px !important;line-height:1.45 !important;margin-top:4px !important}.ba-card>div:last-child{padding:2px 2px 4px !important}.js-rv .ba-grid .rv.rl,.js-rv .ba-grid .rv.rr{transform:translateY(40px)}.js-rv .ba-grid .rv.on{transform:none}}
+
+.pg{position:relative;max-width:540px;margin:52px auto 0;aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:0 28px 56px rgba(34,36,78,.18);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--pos:100%;background:#22244E}
+.pg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pg .pg-after{clip-path:inset(0 0 0 var(--pos))}
+.pg-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#FFFFFF;box-shadow:0 0 12px rgba(0,0,0,.25);pointer-events:none}
+.pg-knob{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#FFFFFF;color:#22244E;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pg.ready .pg-knob{animation:pulse 2s ease-out infinite}
+.pg-tag{position:absolute;top:18px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px;pointer-events:none;transition:opacity .3s}
+.pg-tag.a{left:18px;background:#E5DDCC;color:#22244E}.pg-tag.b{right:18px;background:#5276CE;color:#FFFFFF}
+.pg-cap{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 20px;background:linear-gradient(180deg,rgba(34,36,78,0),rgba(34,36,78,.85));color:#FFFFFF;font-family:Lexend,sans-serif;font-size:17px;text-align:center;pointer-events:none}
+.pg-range{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pg:focus-within{outline:3px solid #5276CE;outline-offset:4px}
+.pg-hint{margin:16px 0 0;text-align:center;font-size:14px;color:#4A4C70;display:flex;align-items:center;justify-content:center;gap:8px}
+.ba-grid.pg-mt{margin-top:36px}
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fit-card{border-radius:26px;padding:36px 32px}
+.fit-card ul{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.5}
+.fit-card li{display:flex;gap:12px}
+.info-strip{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.info-item{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(165,196,235,.3);border-radius:20px;padding:22px 24px;text-align:left}
+.info-ico{width:48px;height:48px;border-radius:14px;background:#5276CE;display:flex;align-items:center;justify-content:center;flex:none}
+.faq{max-width:820px;margin:44px auto 0;display:flex;flex-direction:column;gap:14px}
+.faq details{background:#FFFFFF;border-radius:20px;border:1px solid #ECE7DC;transition:box-shadow .3s}
+.faq details[open]{box-shadow:0 18px 36px rgba(34,36,78,.08)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:Lexend,sans-serif;font-weight:500;font-size:18px;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;transition:transform .3s}.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 26px 24px;font-size:16px;line-height:1.65;color:#4A4C70}
+.prod{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:40px;background:#FFFFFF;border-radius:28px;padding:44px;box-shadow:0 24px 48px rgba(34,36,78,.08)}
+@media (max-width:720px){.pg{margin-top:36px;border-radius:20px}.pg-knob{width:46px;height:46px;margin:-23px 0 0 -23px}.pg-tag{top:12px;font-size:11px;padding:6px 10px}.pg-tag.a{left:12px}.pg-tag.b{right:12px}.pg-cap{font-size:15px;padding:36px 16px 14px}.fit-grid,.info-strip{grid-template-columns:1fr}.fit-card{padding:28px 22px}.fit-card ul{font-size:16px}.faq summary{padding:18px 18px;font-size:16px}.faq details p{padding:0 18px 20px;font-size:15px}.prod{padding:28px 22px;gap:24px}}
+@media (prefers-reduced-motion:reduce){.pg.ready .pg-knob{animation:none}}
 </style>
 </head>
 <body>
@@ -60,6 +91,7 @@ a{color:#22244E}a:hover{color:#5276CE}
 <nav style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 15px">
 <a href="#historia" class="navl" style="text-decoration: none">Mi historia</a>
 <a href="#enfoque" class="navl" style="text-decoration: none">Enfoque</a>
+<a href="#preguntas" class="navl" style="text-decoration: none">Preguntas</a>
 <a href="#modalidades" class="btn" style="text-decoration: none; background-color: #22244E; color: #FFFFFF; padding: 12px 22px; border-radius: 999px; font-weight: 600">Agendar consulta</a>
 </nav>
 </div>
@@ -141,10 +173,20 @@ a{color:#22244E}a:hover{color:#5276CE}
 <p style="margin: 0 0 14px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: #3E5BAE">Mi antes y después</p>
 <h2 style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.15">Así era mi vida con la enfermedad. Así es hoy.</h2>
 </div>
-<div class="st ba-grid" style="margin-top: 52px">
+<div class="rv rs">
+<div class="pg" id="pg" role="group" aria-label="Foto progresiva: antes y después del Dr. Jhon Serna">
+<img src="img/antes-1.jpg" alt="Antes, 2024: Dr. Jhon Serna cansado, con la mano en la frente, durante la época de su enfermedad" width="640" height="800" decoding="async" style="object-position: center 30%">
+<img class="pg-after" src="img/despues-1.jpg" alt="Hoy: Dr. Jhon Serna sonriendo mientras corre la Media Maratón de Manizales" width="640" height="800" decoding="async">
+<span class="pg-tag a">Antes · 2024</span><span class="pg-tag b">Hoy</span>
+<div class="pg-line"><span class="pg-knob"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 3 12 9 18"></polyline><polyline points="15 6 21 12 15 18"></polyline></svg></span></div>
+<p class="pg-cap" style="margin: 0">De la hospitalización a la meta</p>
+<input class="pg-range" id="pgRange" type="range" min="0" max="100" value="0" aria-label="Desliza para pasar del antes al después">
+</div>
+<p class="pg-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 3 12 9 18"></polyline><polyline points="15 6 21 12 15 18"></polyline></svg>Desliza sobre la foto para ver el cambio</p>
+</div>
+<div class="st ba-grid pg-mt">
 <article class="rv rl ba-card" style="background-color: #FFFFFF">
 <span class="ba-tag" style="background-color: #E5DDCC; color: #22244E">Antes · 2024</span>
-<img class="ba-main" src="img/antes-1.jpg" alt="Dr. Jhon Serna cansado, con la mano en la frente, durante la época de su enfermedad" loading="lazy" decoding="async" width="640" height="800" style="object-position: center 30%">
 <div class="ba-mini">
 <img src="img/antes-2.jpg" alt="Dr. Jhon Serna recibiendo tratamiento por vía intravenosa" loading="lazy" decoding="async" width="400" height="400">
 <img src="img/antes-3.jpg" alt="Dr. Jhon Serna agotado, recostado en una almohada" loading="lazy" decoding="async" width="400" height="400">
@@ -156,7 +198,6 @@ a{color:#22244E}a:hover{color:#5276CE}
 </article>
 <article class="rv rr ba-card" style="background-color: #22244E; color: #FFFFFF">
 <span class="ba-tag" style="background-color: #5276CE; color: #FFFFFF">Hoy</span>
-<img class="ba-main" src="img/despues-1.jpg" alt="Dr. Jhon Serna sonriendo mientras corre la Media Maratón de Manizales" loading="lazy" decoding="async" width="640" height="800">
 <div class="ba-mini">
 <img src="img/despues-2.jpg" alt="Dr. Jhon Serna con su medalla de la Maratón de Medellín" loading="lazy" decoding="async" width="400" height="400">
 <img src="img/despues-3.jpg" alt="Tazón de frutas frescas con granola" loading="lazy" decoding="async" width="400" height="400">
@@ -184,6 +225,35 @@ a{color:#22244E}a:hover{color:#5276CE}
 <div class="rv lift" style="border: 1px solid rgba(165,196,235,0.35); border-radius: 18px; padding: 24px"><p style="margin: 0; font-family: Lexend, sans-serif; font-size: 19px">Sueño</p></div>
 <div class="rv lift" style="border: 1px solid rgba(165,196,235,0.35); border-radius: 18px; padding: 24px"><p style="margin: 0; font-family: Lexend, sans-serif; font-size: 19px">Estrés</p></div>
 <div class="rv lift" style="background-color: #5276CE; border-radius: 18px; padding: 24px"><p style="margin: 0; font-family: Lexend, sans-serif; font-size: 19px">Estrategia personalizada con evidencia científica</p></div>
+</div>
+</div>
+</section>
+
+<section id="para-ti" style="background-color: #F4F0E8; padding: 104px 24px">
+<div style="max-width: 1120px; margin: 0 auto">
+<div class="rv" style="text-align: center; max-width: 760px; margin: 0 auto">
+<p style="margin: 0 0 14px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: #3E5BAE">Antes de agendar</p>
+<h2 style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.15">¿Este acompañamiento es para ti?</h2>
+</div>
+<div class="st fit-grid" style="margin-top: 48px">
+<article class="rv rl lift fit-card" style="background-color: #FFFFFF">
+<h3 style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: 24px; color: #22244E">Esto es para ti si</h3>
+<ul>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><polyline points="5 12 10 17 19 7"></polyline></svg>Vives con molestias digestivas, inflamación o una enfermedad autoinmune y quieres entender qué pasa en tu organismo.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><polyline points="5 12 10 17 19 7"></polyline></svg>Buscas una estrategia personalizada y basada en evidencia científica.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><polyline points="5 12 10 17 19 7"></polyline></svg>Estás dispuesto a trabajar en tu alimentación, tu sueño y tu manejo del estrés.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><polyline points="5 12 10 17 19 7"></polyline></svg>Entiendes que mejorar requiere tiempo, seguimiento y acompañamiento.</li>
+</ul>
+</article>
+<article class="rv rr lift fit-card" style="background-color: #FFFFFF">
+<h3 style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: 24px; color: #22244E">No es para ti si</h3>
+<ul>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4583E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>Buscas una solución milagrosa o resultados de un día para otro.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4583E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>Quieres dejar tu tratamiento médico sin supervisión.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4583E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>No estás dispuesto a comprometerte con tu proceso.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4583E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>Tienes una urgencia médica: en ese caso, acude de inmediato a un servicio de urgencias.</li>
+</ul>
+</article>
 </div>
 </div>
 </section>
@@ -235,6 +305,10 @@ a{color:#22244E}a:hover{color:#5276CE}
 <a href="#agendar-programa" target="_blank" rel="noopener" class="btn" style="margin-top: auto; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; background-color: #FFFFFF; color: #22244E; padding: 20px 24px; border-radius: 16px; font-weight: 700; font-size: 18px">Quiero conocer el programa<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></a>
 </article>
 </div>
+<div class="rv st info-strip">
+<div class="info-item"><span class="info-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="2"></rect><path d="M6 18h5"></path><path d="M8.5 14v4"></path><path d="M19 21s-3-3.2-3-5.5a3 3 0 0 1 6 0c0 2.3-3 5.5-3 5.5z"></path><circle cx="19" cy="15.5" r="1"></circle></svg></span><div><p style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: 18px">Presencial o virtual</p><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: #D3E1F5">Tanto la consulta como el programa pueden ser presenciales o virtuales.</p></div></div>
+<div class="info-item"><span class="info-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"></path><polyline points="8.5 11.5 11 14 15.5 9.5"></polyline></svg></span><div><p style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: 18px">Todo por WhatsApp</p><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: #D3E1F5">Al realizar el pago recibirás toda la información vía WhatsApp para acceder a la consulta.</p></div></div>
+</div>
 <div class="rv" style="margin-top: 56px; text-align: center">
 <p style="margin: 0; font-family: Lexend, sans-serif; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.35; font-weight: 500">No sigas normalizando el malestar. <span style="color: #A5C4EB">Tu proceso puede empezar hoy.</span></p>
 <p style="margin: 14px 0 0; font-size: 15px; color: #D3E1F5">Agendamiento en línea · Atención personalizada · Estrategia basada en evidencia científica</p>
@@ -257,9 +331,50 @@ a{color:#22244E}a:hover{color:#5276CE}
 <div class="cmp-row"><div class="cmp-k">Seguimiento médico personalizado</div><div class="cmp-v">Una sesión</div><div class="cmp-v p"><strong>6 meses</strong></div></div>
 <div class="cmp-row"><div class="cmp-k">Evaluación de tu evolución mes a mes</div><div class="cmp-v"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B9B4A8" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none"><line x1="6" y1="12" x2="18" y2="12"></line></svg><span style="position:absolute;left:-9999px">No incluido</span></div><div class="cmp-v p"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><polyline points="5 12 10 17 19 7"></polyline></svg><span style="position:absolute;left:-9999px">Incluido</span></div></div>
 <div class="cmp-row"><div class="cmp-k">Ajuste de estrategias, paso a paso hacia tus objetivos</div><div class="cmp-v"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B9B4A8" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none"><line x1="6" y1="12" x2="18" y2="12"></line></svg><span style="position:absolute;left:-9999px">No incluido</span></div><div class="cmp-v p"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><polyline points="5 12 10 17 19 7"></polyline></svg><span style="position:absolute;left:-9999px">Incluido</span></div></div>
+<div class="cmp-row"><div class="cmp-k">Modalidad</div><div class="cmp-v">Presencial o virtual</div><div class="cmp-v p">Presencial o virtual</div></div>
 <div class="cmp-row"><div class="cmp-k">Inversión</div><div class="cmp-v"><span><strong>$49,9</strong><br><span style="font-size: 13px; color: #4A4C70">Pago único</span></span></div><div class="cmp-v p"><span><strong>$199,9</strong><br><span style="font-size: 13px; color: #3E5BAE">Equivale a $33,3 por mes</span></span></div></div>
 <div class="cmp-row"><div class="cmp-k">Ideal si quieres</div><div class="cmp-v">Entender qué pasa en tu organismo y salir con una estrategia clara</div><div class="cmp-v p">Tener acompañamiento continuo mientras avanzas</div></div>
 <div class="cmp-row cmp-cta"><div class="cmp-k" style="padding: 0"></div><div class="cmp-v" style="padding: 22px 14px"><a href="#agendar-consulta" target="_blank" rel="noopener" class="btn cmp-btn" style="text-decoration: none; background-color: #22244E; color: #FFFFFF; padding: 14px 20px; border-radius: 999px; font-weight: 600; font-size: 15px">Agendar consulta</a></div><div class="cmp-v p" style="padding: 22px 14px"><a href="#agendar-programa" target="_blank" rel="noopener" class="btn cmp-btn" style="text-decoration: none; background-color: #3E5BAE; color: #FFFFFF; padding: 14px 20px; border-radius: 999px; font-weight: 600; font-size: 15px">Quiero el programa</a></div></div>
+</div>
+</div>
+</section>
+
+<section id="productos" style="padding: 104px 24px">
+<div class="rv prod">
+<span style="width: 104px; height: 104px; border-radius: 28px; background-color: #EAF1FB; display: flex; align-items: center; justify-content: center; flex: none"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"></path><path d="M2 21c0-3 1.9-5.4 5.1-6"></path></svg></span>
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 12px; display: inline-flex; align-items: center; gap: 8px; background-color: #E5DDCC; color: #22244E; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">Muy pronto</p>
+<h2 style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.2">Portafolio de productos para empezar a cuidar tu salud intestinal</h2>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #4A4C70">Estoy preparando una selección de productos para acompañar tu proceso. Pronto los encontrarás aquí.</p>
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIOS: sección lista para activar cuando haya testimonios reales con autorización del paciente.
+<section id="testimonios" style="background-color: #F4F0E8; padding: 104px 24px">
+<div style="max-width: 1120px; margin: 0 auto">
+<div class="rv" style="text-align: center"><p style="margin: 0 0 14px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: #3E5BAE">Testimonios</p>
+<h2 style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: clamp(28px, 3.2vw, 42px)">Lo que dicen mis pacientes</h2></div>
+<div class="st" style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<figure class="rv lift" style="margin: 0; background-color: #FFFFFF; border-radius: 22px; padding: 30px 28px"><blockquote style="margin: 0; font-size: 17px; line-height: 1.6">TEXTO DEL TESTIMONIO</blockquote><figcaption style="margin-top: 18px; font-family: Lexend, sans-serif; font-weight: 600">NOMBRE · CIUDAD</figcaption></figure>
+</div>
+</div>
+</section>
+-->
+
+<section id="preguntas" style="background-color: #F4F0E8; padding: 104px 24px">
+<div style="max-width: 1120px; margin: 0 auto">
+<div class="rv" style="text-align: center; max-width: 760px; margin: 0 auto">
+<p style="margin: 0 0 14px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: #3E5BAE">Preguntas frecuentes</p>
+<h2 style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.15">Resolvemos tus dudas</h2>
+</div>
+<div class="rv faq">
+<details><summary>¿La consulta es presencial o virtual?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>Puede ser presencial o virtual, tanto en la consulta 1:1 como en el programa de 6 meses.</p></details>
+<details><summary>¿Qué pasa después de realizar el pago?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>Al realizar el pago recibirás toda la información vía WhatsApp para acceder a la consulta.</p></details>
+<details><summary>¿Qué diferencia hay entre la consulta 1:1 y el programa de 6 meses?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>Las dos empiezan con una valoración integral de tu historia y tus síntomas, y una estrategia terapéutica individualizada. El programa suma seis meses de seguimiento, evaluación de tu evolución mes a mes y ajuste de estrategias paso a paso.</p></details>
+<details><summary>¿Cuánto cuesta?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>La consulta 1:1 cuesta $49,9 en un pago único. El programa de 6 meses cuesta $199,9, que equivale a $33,3 por mes.</p></details>
+<details><summary>¿Para quién es este acompañamiento?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>Para personas que viven con molestias digestivas, inflamación o una enfermedad autoinmune y quieren comprender qué sucede en su organismo, con una estrategia personalizada y basada en evidencia científica.</p></details>
+<details><summary>¿Esto reemplaza mi tratamiento médico?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>No. Este acompañamiento no promete soluciones milagrosas ni sustituye los tratamientos médicos que necesites. Si tienes una urgencia, acude a un servicio de urgencias.</p></details>
 </div>
 </div>
 </section>
@@ -315,6 +430,28 @@ if ('IntersectionObserver' in window) {
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 }
+// Foto progresiva del antes y después
+(function () {
+  const pg = document.getElementById('pg'), range = document.getElementById('pgRange');
+  if (!pg) return;
+  let raf = 0, touched = false;
+  const set = (v) => { v = Math.max(0, Math.min(100, v)); pg.style.setProperty('--pos', v + '%'); range.value = Math.round(100 - v); };
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const tween = (a, b, ms) => new Promise((ok) => { const t0 = performance.now(); const step = (now) => { if (touched) return ok(); const k = Math.min(1, (now - t0) / ms); set(a + (b - a) * ease(k)); k < 1 ? raf = requestAnimationFrame(step) : ok(); }; raf = requestAnimationFrame(step); });
+  const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const stop = () => { touched = true; cancelAnimationFrame(raf); pg.classList.add('ready'); };
+  const play = async () => { set(100); await wait(500); await tween(100, 0, 2600); if (touched) return; await wait(900); await tween(0, 50, 1000); pg.classList.add('ready'); };
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { set(50); pg.classList.add('ready'); }
+  else { set(100); const o = new IntersectionObserver((es) => { if (es[0].isIntersecting) { o.disconnect(); play(); } }, { threshold: 0.45 }); o.observe(pg); }
+  const fromX = (x) => { const r = pg.getBoundingClientRect(); set((x - r.left) / r.width * 100); };
+  let drag = false;
+  pg.addEventListener('pointerdown', (e) => { stop(); drag = true; pg.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') fromX(e.clientX); });
+  pg.addEventListener('pointermove', (e) => { if (drag) fromX(e.clientX); });
+  pg.addEventListener('pointerup', () => { drag = false; });
+  pg.addEventListener('pointercancel', () => { drag = false; });
+  range.addEventListener('input', () => { stop(); set(100 - Number(range.value)); });
+})();
 // Botón del video (reemplazar por el video real cuando esté listo)
 const play = document.getElementById('play');
 if (play) play.addEventListener('click', () => {
