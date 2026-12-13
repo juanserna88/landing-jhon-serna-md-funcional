@@ -576,7 +576,7 @@ a{color:#22244E}a:hover{color:#5276CE}
 </div>
 <div class="rv faq">
 <details><summary>¿La consulta es presencial o virtual?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>Puede ser presencial o virtual, tanto en la consulta 1:1 como en el programa de 6 meses.</p></details>
-<details><summary>¿Qué pasa después de realizar el pago?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>Al realizar el pago recibirás toda la información vía WhatsApp para acceder a la consulta.</p></details>
+<details><summary>¿Qué pasa después de realizar el pago?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>Cuando Mercado Pago confirma el pago, eliges en la agenda en línea el día y la hora de tu cita y ves un video de bienvenida. Además recibirás toda la información vía WhatsApp para acceder a la consulta.</p></details>
 <details><summary>¿Qué diferencia hay entre la consulta 1:1 y el programa de 6 meses?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>Las dos empiezan con una valoración integral de tu historia y tus síntomas, y una estrategia terapéutica individualizada. El programa suma seis meses de seguimiento, evaluación de tu evolución mes a mes y ajuste de estrategias paso a paso.</p></details>
 <details><summary>¿Cuánto cuesta?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>La consulta 1:1 cuesta $49,9 en un pago único. El programa de 6 meses cuesta $199,9, que equivale a $33,3 por mes.</p></details>
 <details><summary>¿Para quién es este acompañamiento?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E5BAE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary><p>Para personas que viven con molestias digestivas, inflamación o una enfermedad autoinmune y quieren comprender qué sucede en su organismo, con una estrategia personalizada y basada en evidencia científica.</p></details>
@@ -619,13 +619,16 @@ a{color:#22244E}a:hover{color:#5276CE}
 <script>
 // ===== CONFIGURACIÓN: pega aquí tus enlaces =====
 const ENLACES = {
-  consulta:   "https://calendly.com/",   // Calendly de la consulta 1:1
-  programa:   "https://calendly.com/",   // Calendly o WhatsApp del programa de 6 meses
+  // Los botones llevan a la página de pago de cada servicio. Después del pago
+  // sigue la agenda en Calendly y luego el video de bienvenida.
+  // Los enlaces de Calendly y de Mercado Pago se configuran en assets/flujo.js
+  consulta:   "pago.html?plan=consulta",   // Consulta 1:1
+  programa:   "pago.html?plan=programa",   // Programa de 6 meses
   terminos:   "#",
   privacidad: "#"
 };
-document.querySelectorAll('a[href="#agendar-consulta"]').forEach(a => { a.href = ENLACES.consulta; });
-document.querySelectorAll('a[href="#agendar-programa"]').forEach(a => { a.href = ENLACES.programa; });
+document.querySelectorAll('a[href="#agendar-consulta"]').forEach(a => { a.href = ENLACES.consulta; a.removeAttribute('target'); });
+document.querySelectorAll('a[href="#agendar-programa"]').forEach(a => { a.href = ENLACES.programa; a.removeAttribute('target'); });
 document.getElementById('lnkTerminos').href = ENLACES.terminos;
 document.getElementById('lnkPrivacidad').href = ENLACES.privacidad;
 // Aparición al hacer scroll
