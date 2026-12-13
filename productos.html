@@ -206,6 +206,20 @@ html.solo .buy .add{flex:1}
 .p-foot input.bad{border-color:#C2410C}
 .seg{margin:0;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);line-height:1.45}
 .prueba{margin:0;font-size:12.5px;line-height:1.5;background:#FFF6E0;border:1px solid #F3DDA0;border-radius:12px;padding:10px 12px;color:#5C4A12}
+.mpck{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;transition:border-color .25s,background-color .25s}
+.mpck:hover{border-color:var(--sky)}
+.mpck input{position:absolute;opacity:0;width:1px;height:1px}
+.mpck .box{width:24px;height:24px;border-radius:7px;border:2px solid #B9B6C9;display:flex;align-items:center;justify-content:center;color:#FFFFFF;transition:background-color .2s,border-color .2s}
+.mpck .box svg{opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+.mpck:has(input:checked){border-color:#00A3E0;background:#F2FAFE}
+.mpck:has(input:checked) .box{background:#00A3E0;border-color:#00A3E0}
+.mpck:has(input:checked) .box svg{opacity:1;transform:none}
+.mpck:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.mpck b{display:block;font-family:Lexend,sans-serif;font-weight:600;font-size:15px}
+.mpck small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.mpck .tag{font:700 11px/1 Lexend,sans-serif;letter-spacing:.04em;color:#00A3E0;background:#E3F4FC;padding:7px 9px;border-radius:999px;white-space:nowrap}
+.mpck.bad{border-color:#C2410C}
+#cSend[aria-disabled="true"]{background:#B9B6C9;cursor:not-allowed;transform:none}
 .ok{padding:40px 6px;text-align:center}
 .ok i{display:inline-flex;width:68px;height:68px;border-radius:50%;background:#E5F3EA;align-items:center;justify-content:center;margin-bottom:16px}
 .ok h3{font-size:22px;margin-bottom:10px}
@@ -312,7 +326,7 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
 <div class="steps-grid">
 <div class="step rv"><b>1</b><h3>Elige según lo que quieres cuidar</h3><p>Filtra por metabolismo, digestión, sueño, defensas o piel, y abre la ficha para ver cómo se toma y qué estudios lo respaldan.</p></div>
 <div class="step rv"><b>2</b><h3>Agrégalo al carrito</h3><p>Ajusta la cantidad de cajas. Cada caja trae 30 sobres, uno por día.</p></div>
-<div class="step rv"><b>3</b><h3>Envía tu pedido</h3><p>Confirmamos contigo la disponibilidad, el pago y el envío a tu ciudad.</p></div>
+<div class="step rv"><b>3</b><h3>Paga con Mercado Pago</h3><p>Recibes la confirmación del pago en tu correo y, cuando despachamos, la guía de envío de la transportadora por WhatsApp.</p></div>
 </div>
 </div>
 </section>
@@ -373,10 +387,11 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
 <div class="row2"><input id="cName" placeholder="Nombre completo" autocomplete="name"><input id="cTel" type="tel" inputmode="numeric" placeholder="WhatsApp" autocomplete="tel-national"></div>
 <div class="row2"><input id="cMail" type="email" placeholder="Correo electrónico" autocomplete="email"><input id="cCity" placeholder="Ciudad" autocomplete="address-level2"></div>
 <input id="cAddr" class="full" placeholder="Dirección de entrega" autocomplete="street-address">
+<label class="mpck" id="cMpWrap"><input type="checkbox" id="cMp" checked><span class="box" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Pagar con Mercado Pago</b><small>Tarjeta débito o crédito, PSE y los demás medios que ofrece Mercado Pago</small></span><span class="tag" aria-hidden="true">Mercado Pago</span></label>
 <button type="button" class="btn btn-dark" id="cSend"></button>
 <p class="p-msg" id="cMsg"></p>
 <p class="seg"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><polyline points="8.5 12 11 14.5 15.5 10"/></svg>Pago procesado por Mercado Pago. Este sitio no guarda los datos de tu tarjeta.</p>
-<p class="prueba" id="cPrueba"><strong>Modo de prueba.</strong> Mercado Pago aún no está conectado: el botón simula un pago aprobado. No se cobra nada.</p>
+<p class="prueba" id="cPrueba"><strong>Modo de prueba.</strong> Mercado Pago aún no está conectado: el botón simula un pago aprobado y te lleva a la página de gracias. No se cobra nada.</p>
 </div>
 </aside>
 </div>
@@ -397,8 +412,8 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
 // así que el servidor o los links deben ser de la cuenta de Mercado Pago del Dr. Jhon.
 const TIENDA = {
   // ventas: false muestra solo el portafolio (sin precios, carrito ni pago). Cambiar a true para vender.
-  ventas: false,
-  precios: { biometa: 100000, essenza: 100000, gulhel: 100000, "star-protect": 100000, prodermio: 100000 },
+  ventas: true,
+  precios: { biometa: 265000, essenza: 265000, gulhel: 265000, "star-protect": 265000, prodermio: 265000 },
   modoPrueba: true,
   mercadoPago: {
     checkout: "",
@@ -602,7 +617,10 @@ function renderCart() {
   $('cTotal').style.fontSize = allPriced ? '' : '16px';
   $('cSend').innerHTML = svg('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>', null, 18) + (allPriced ? 'Pagar ' + fmt(total()) + ' con Mercado Pago' : 'Pagar con Mercado Pago');
   $('cPrueba').style.display = TIENDA.modoPrueba ? '' : 'none';
+  mpState();
 }
+function mpState() { const on = $('cMp').checked; $('cSend').setAttribute('aria-disabled', on ? 'false' : 'true'); $('cMpWrap').classList.remove('bad'); }
+$('cMp').addEventListener('change', mpState);
 $('cList').addEventListener('click', (e) => {
   const q = e.target.closest('[data-q]'); const r = e.target.closest('[data-rm]');
   if (q) { const id = q.dataset.id; cart[id] = Math.max(0, Math.min(24, cart[id] + Number(q.dataset.q))); if (!cart[id]) delete cart[id]; }
@@ -630,16 +648,18 @@ $('cSend').onclick = async () => {
   if (!f.ciudad.value.trim()) bad = bad || f.ciudad;
   if (f.direccion.value.trim().length < 5) bad = bad || f.direccion;
   if (bad) { bad.classList.add('bad'); bad.focus(); msg('Completa tus datos para el envío: nombre, WhatsApp, correo, ciudad y dirección.'); return; }
+  if (!$('cMp').checked) { $('cMpWrap').classList.add('bad'); $('cMp').focus(); msg('Marca Mercado Pago como forma de pago para continuar.'); return; }
   $('cMsg').classList.remove('show');
   const comprador = {}; Object.keys(f).forEach((k) => comprador[k] = f[k].value.trim());
   const items = ids.map((id) => ({ id: id, title: byId[id].name, quantity: cart[id], unit_price: priceOf(id), currency_id: 'COP' }));
   const resumen = items.map((i) => '<li>' + i.title + ' x' + i.quantity + '</li>').join('') + '<li><b>Total: ' + fmt(total()) + '</b></li>';
-  try { sessionStorage.setItem('pedidoJS', JSON.stringify({ items: items, total: total() })); } catch (e) {}
+  const numero = 'JS-' + Date.now().toString(36).toUpperCase().slice(-6);
+  try { sessionStorage.setItem('pedidoJS', JSON.stringify({ numero: numero, items: items, total: total(), comprador: comprador, fecha: new Date().toISOString() })); } catch (e) {}
   const mp = TIENDA.mercadoPago || {};
   if (!TIENDA.modoPrueba && mp.checkout) {
     $('cSend').disabled = true; msg('Abriendo Mercado Pago...');
     try {
-      const r = await fetch(mp.checkout, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items, comprador: comprador }) });
+      const r = await fetch(mp.checkout, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items, comprador: comprador, numero: numero }) });
       const d = await r.json();
       if (d && d.init_point) { location.href = d.init_point; return; }
       throw new Error('sin init_point');
@@ -649,7 +669,7 @@ $('cSend').onclick = async () => {
   if (!TIENDA.modoPrueba && link) { location.href = link; return; }
   if (!TIENDA.modoPrueba) { msg('Por ahora el pago en línea acepta una caja por pedido. Deja una sola caja en el carrito o escríbenos para coordinar.'); return; }
   $('cSend').disabled = true; msg('Procesando pago de prueba...');
-  setTimeout(() => { $('cSend').disabled = false; cart = {}; save(); $('cartN').textContent = 0; showOk(resumen, true); }, 900);
+  setTimeout(() => { cart = {}; save(); location.href = 'gracias.html?prueba=1&collection_status=approved'; }, 900);
 };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if ($('modal').classList.contains('open')) closeModal(); else if ($('drawer').classList.contains('open')) closeCart(); } });
 
@@ -661,6 +681,7 @@ renderCart(); applyFilters();
 (() => {
   const q = new URLSearchParams(location.search); const st = q.get('collection_status') || q.get('status');
   if (!st || !TIENDA.ventas) return;
+  location.replace('gracias.html' + location.search); return;
   if (st === 'approved') { let res = ''; try { const p = JSON.parse(sessionStorage.getItem('pedidoJS') || 'null'); if (p) res = p.items.map((i) => '<li>' + i.title + ' x' + i.quantity + '</li>').join('') + '<li><b>Total: ' + fmt(p.total) + '</b></li>'; } catch (e) {} cart = {}; save(); renderCart(); showOk(res, false); openCart(); }
   else if (st === 'pending' || st === 'in_process') { openCart(); msg('Tu pago está en proceso. Mercado Pago te avisa por correo cuando se apruebe.'); }
   else { openCart(); msg('El pago no se completó y no se hizo ningún cobro. Puedes intentarlo de nuevo.'); }
