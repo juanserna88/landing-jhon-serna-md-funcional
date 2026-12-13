@@ -41,6 +41,12 @@ La agenda está insertada en la página y, cuando el paciente termina de agendar
 
 Al final de `index.html` está el bloque `ENLACES`: los botones de la consulta y del programa llevan a `pago.html`. Ahí también van Términos y Privacidad.
 
+## Portafolio de productos
+
+`productos.html` muestra los 5 productos de la línea Teambiotics con filtros, buscador y una ficha por producto. Las fotos están en `img/productos/`. La sección "Portafolio" de `index.html` lleva a esta página.
+
+Por ahora es solo portafolio: sin precios, carrito ni pago (`ventas: false` en el bloque `TIENDA` de `productos.html`). La página ya tiene listos el carrito y el pago con Mercado Pago (modo de prueba, precio de prueba de 100.000 por caja). Para activarlos: `ventas: true` y conectar el servidor de pago con la cuenta de Mercado Pago del Dr. Jhon.
+
 ## Publicación
 
 Sitio estático, sin compilación, publicado con GitHub Pages en el dominio del archivo `CNAME`.
