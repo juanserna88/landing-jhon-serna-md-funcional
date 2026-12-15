@@ -172,6 +172,13 @@ h1,h2,h3,.lx{font-family:Lexend,sans-serif}
 .play:hover{transform:scale(1.08)}
 .play-l{margin:0;color:#fff;font-size:15px;font-weight:500;letter-spacing:.04em}
 .nota-v{margin:16px 0 0;font-size:14px;color:#5A5C7E;text-align:center}
+.preconsulta{margin:28px auto 0;max-width:960px;background:#fff;border-radius:24px;padding:26px 28px;display:flex;align-items:center;gap:22px;text-align:left;box-shadow:0 18px 40px -18px rgba(34,36,78,.25)}
+.preconsulta .pc-ic{flex:0 0 auto;width:56px;height:56px;border-radius:16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
+.preconsulta .pc-txt{flex:1 1 auto}
+.preconsulta h2{margin:0;font-weight:600;font-size:20px;line-height:1.3}
+.preconsulta p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--texto-2)}
+.preconsulta .b-navy{flex:0 0 auto}
+@media (max-width:720px){.preconsulta{flex-direction:column;text-align:center;padding:26px 22px}.preconsulta .b-navy{width:100%}}
 .sig{background:#fff;padding:72px 24px}
 .sig-grid{max-width:1120px;margin:36px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .sig-card{background:var(--crema);border-radius:22px;padding:30px 26px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
