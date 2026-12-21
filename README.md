@@ -1,19 +1,19 @@
 # Landing page · Dr. Jhon Serna · Medicina Funcional
 
-Página de venta de la consulta médica 1:1 y del programa de acompañamiento de 6 meses.
+Página de venta de los cuatro servicios del portafolio Digestión Vital: valoración personalizada 1:1 (USD 95), atención integral con nutrición (USD 145) y programas Digestión Vital de 3 meses (USD 850) y 6 meses (USD 1.450).
 
 ## Estructura
 
 - `index.html`: la landing completa (estilos y scripts incluidos).
-- Los logos y las fotos principales van incluidos dentro de `index.html`. Las fotos de la sección "Antes y después" y de la galería están en la carpeta `img/` y cargan solo cuando la persona llega a esa parte de la página.
+- Los logos y las fotos principales van incluidos dentro de `index.html`. Las fotos de "Mi proceso" (`img/proceso-*.jpg`), del equipo (`img/equipo-*.jpg`) y de la galería profesional están en la carpeta `img/`.
 
 ## Recorrido después de elegir servicio
 
 | Paso | Página | Qué hace |
 |---|---|---|
-| 1 | `pago.html?plan=consulta` · `pago.html?plan=programa` | Resumen del servicio, datos del paciente (nombre, correo, WhatsApp) y botón de pago con Mercado Pago |
-| 2 | `agenda.html?plan=consulta` · `agenda.html?plan=programa` | Confirma el pago y muestra la agenda de Calendly del servicio |
-| 3 | `bienvenida.html?plan=consulta` · `bienvenida.html?plan=programa` | Video de bienvenida y lo que sigue |
+| 1 | `pago.html?plan=consulta` · `integral` · `dv3` · `dv6` | Resumen del servicio, datos del paciente (nombre, correo, WhatsApp) y botón de pago con Mercado Pago |
+| 2 | `agenda.html?plan=...` (mismos planes) | Confirma el pago y muestra la agenda de Calendly del servicio |
+| 3 | `bienvenida.html?plan=...` (mismos planes) | Video de bienvenida y lo que sigue |
 | Controles | `agenda.html?plan=control` | Agenda de controles para pacientes del programa (sin pago) |
 
 Las páginas comparten `assets/flujo.css` y `assets/flujo.js`. Todo lo que se cambia está en el bloque `CONFIG` al inicio de `assets/flujo.js`:
@@ -21,6 +21,7 @@ Las páginas comparten `assets/flujo.css` y `assets/flujo.js`. Todo lo que se ca
 - `calendly`: enlaces de Calendly de la consulta 1:1, la primera vez del programa y los controles.
 - `mercadoPago`: enlace de pago de cada servicio (vacío mientras no esté conectado).
 - `videoBienvenida`: enlace de YouTube, Vimeo o archivo `.mp4` para cada servicio.
+- `pagoHabilitado` (en `PLANES`): los programas `dv3` y `dv6` están en `false` hasta confirmar la profesional de psicología y coaching; la página de pago muestra el resumen sin dejar pagar. El enlace anterior `plan=programa` abre `dv6`.
 - `modoPrueba`: `true` mientras Mercado Pago no esté conectado; el botón simula un pago aprobado.
 
 ### Al conectar Mercado Pago
@@ -39,7 +40,7 @@ La agenda está insertada en la página y, cuando el paciente termina de agendar
 
 ## Enlaces de la landing
 
-Al final de `index.html` está el bloque `ENLACES`: los botones de la consulta y del programa llevan a `pago.html`. Ahí también van Términos y Privacidad.
+Al final de `index.html` está el bloque `ENLACES`: cada botón de compra de la sección de servicios lleva a `pago.html` con su plan. Ahí también van Términos y Privacidad.
 
 ## Portafolio de productos
 

@@ -15,13 +15,19 @@ const CONFIG = {
   // Si quedan vacíos se usa el modo de prueba.
   mercadoPago: {
     consulta: "",
-    programa: ""
+    integral: "",
+    dv3: "",
+    dv6: ""
   },
 
-  // Agendas de Calendly del Dr. Jhon Serna
+  // Agendas de Calendly del Dr. Jhon Serna.
+  // Pendiente: enlaces propios para la atención integral (consulta con la
+  // médica nutrióloga) y para Digestión Vital de 3 meses.
   calendly: {
     consulta: "https://calendly.com/drjhonsernafuncional/consulta-de-1era-vez-1a1",
-    programa: "https://calendly.com/drjhonsernafuncional/primera-vez-programa",
+    integral: "https://calendly.com/drjhonsernafuncional/consulta-de-1era-vez-1a1",
+    dv3:      "https://calendly.com/drjhonsernafuncional/primera-vez-programa",
+    dv6:      "https://calendly.com/drjhonsernafuncional/primera-vez-programa",
     control:  "https://calendly.com/drjhonsernafuncional/consulta-control-programa"
   },
 
@@ -29,7 +35,9 @@ const CONFIG = {
   // Si queda vacío se muestra el espacio reservado.
   videoBienvenida: {
     consulta: "",
-    programa: ""
+    integral: "",
+    dv3: "",
+    dv6: ""
   },
 
   terminos: "#",
@@ -37,42 +45,87 @@ const CONFIG = {
 };
 
 /* ------------------------- Datos de cada servicio ------------------------- */
+// pagoHabilitado: false muestra el resumen pero no deja pagar. Los programas
+// Digestión Vital quedan así hasta confirmar la profesional de psicología y
+// coaching (nota del portafolio del 21 de diciembre de 2026).
 const PLANES = {
   consulta: {
-    nombre: "Consulta médica 1:1",
-    tipo: "Sesión individual",
-    precio: "$49,9",
-    nota: "Pago único · sesión individual conmigo",
+    nombre: "Valoración personalizada 1:1",
+    tipo: "Medicina funcional",
+    precio: "USD 95",
+    nota: "Pago único",
     incluye: [
-      "Valoración integral de tu historia y tus síntomas",
-      "Estudio de los factores que contribuyen a tu enfermedad",
-      "Estrategia terapéutica individualizada",
-      "Presencial o virtual"
+      "1 consulta de medicina funcional con el Dr. Jhon Serna",
+      "Valoración integral de historia clínica, síntomas y hábitos",
+      "Estrategia terapéutica individualizada basada en evidencia",
+      "Envío de guía de alimentación",
+      "Plan de alimentación estructurado por la médica nutrióloga (sin consulta individual con la nutrióloga)"
     ],
     agenda: "Elige el día y la hora de tu consulta",
-    otro: "programa", otroTexto: "¿Prefieres el acompañamiento de 6 meses?"
+    otro: "integral", otroTexto: "¿Prefieres sumar la consulta con la médica nutrióloga?",
+    pagoHabilitado: true
   },
-  programa: {
-    nombre: "Programa de 6 meses",
-    tipo: "Acompañamiento completo",
-    precio: "$199,9",
-    nota: "6 meses de seguimiento · equivale a $33,3 por mes",
+  integral: {
+    nombre: "Atención integral",
+    tipo: "Medicina + nutrición funcional",
+    precio: "USD 145",
+    nota: "Pago único",
     incluye: [
-      "Valoración integral de tu historia y tus síntomas",
-      "Estrategia terapéutica individualizada",
-      "Seis meses de seguimiento médico personalizado",
-      "Evaluación de tu evolución mes a mes",
-      "Ajuste de estrategias, paso a paso hacia tus objetivos"
+      "1 consulta de medicina funcional",
+      "1 consulta con la médica nutrióloga",
+      "Abordaje médico y nutricional coordinado",
+      "Plan estructurado de alimentación por nuestra médica nutrióloga",
+      "Estrategias de manejo y hábitos individualizadas"
+    ],
+    agenda: "Elige el día y la hora de tu consulta de medicina funcional",
+    otro: "consulta", otroTexto: "¿Prefieres empezar con la valoración 1:1?",
+    pagoHabilitado: true
+  },
+  dv3: {
+    nombre: "Digestión Vital · 3 meses",
+    tipo: "Acompañamiento multidisciplinario",
+    precio: "USD 850",
+    nota: "Valor total · 8 consultas individuales",
+    incluye: [
+      "3 consultas de medicina funcional (una al mes)",
+      "3 consultas con la médica nutrióloga (una al mes)",
+      "2 consultas de psicología y coaching (cada 45 días)",
+      "Plan de alimentación estructurado por nuestra médica nutrióloga",
+      "Comunidad privada en WhatsApp y Facebook",
+      "Fisioterapia integrativa por Zoom cada 15 días (≈ 6)",
+      "3 encuentros grupales por Zoom, uno cada mes"
     ],
     agenda: "Elige el día y la hora de tu primera consulta del programa",
-    otro: "consulta", otroTexto: "¿Prefieres empezar con una consulta 1:1?"
+    otro: "dv6", otroTexto: "¿Prefieres el programa de 6 meses?",
+    meses: 3,
+    pagoHabilitado: false
+  },
+  dv6: {
+    nombre: "Digestión Vital · 6 meses",
+    tipo: "Acompañamiento más completo",
+    precio: "USD 1.450",
+    nota: "Valor total · 13 consultas individuales",
+    incluye: [
+      "6 consultas de medicina funcional (una al mes)",
+      "4 consultas con la médica nutrióloga",
+      "3 consultas de psicología y coaching",
+      "Plan de alimentación estructurado por nuestra médica nutrióloga",
+      "6 meses de comunidad privada en WhatsApp y Facebook",
+      "Fisioterapia integrativa por Zoom cada 15 días (≈ 12)",
+      "6 encuentros grupales por Zoom, uno cada mes"
+    ],
+    agenda: "Elige el día y la hora de tu primera consulta del programa",
+    otro: "dv3", otroTexto: "¿Prefieres el programa de 3 meses?",
+    meses: 6,
+    pagoHabilitado: false
   },
   control: {
     nombre: "Control del programa",
-    tipo: "Pacientes del programa de 6 meses",
+    tipo: "Pacientes de Digestión Vital",
     agenda: "Elige el día y la hora de tu control"
   }
 };
+const PROGRAMAS = ["dv3", "dv6"];
 
 /* ------------------------------- Utilidades ------------------------------- */
 const Q = new URLSearchParams(location.search);
@@ -81,7 +134,8 @@ const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const ICONO_CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg>';
 
 function planActual(permitidos) {
-  const p = (Q.get("plan") || "").toLowerCase();
+  let p = (Q.get("plan") || "").toLowerCase();
+  if (p === "programa") p = "dv6"; // enlaces anteriores al portafolio de 4 servicios
   return permitidos.includes(p) ? p : permitidos[0];
 }
 function guardarPaciente(d) { try { sessionStorage.setItem("jsf_paciente", JSON.stringify(d)); } catch (e) {} }
@@ -102,14 +156,14 @@ function enlacesPie() {
 
 /* =============================== PAGO =============================== */
 function iniciarPago() {
-  const plan = planActual(["consulta", "programa"]);
+  const plan = planActual(["consulta", "integral", "dv3", "dv6"]);
   const d = PLANES[plan];
   document.title = "Pago · " + d.nombre + " · Dr. Jhon Serna";
   pasos(1);
 
   // Resumen
   const r = $("#resumen");
-  r.classList.add(plan === "programa" ? "p" : "c");
+  r.classList.add(PROGRAMAS.includes(plan) ? "p" : "c");
   texto("[data-plan-nombre]", d.nombre);
   texto("[data-plan-tipo]", d.tipo);
   texto("[data-plan-precio]", d.precio);
@@ -128,7 +182,15 @@ function iniciarPago() {
   if (["rejected", "failure", "fallido", "cancelled", "null"].includes(est)) $("#avisoFallo").hidden = false;
 
   const conectado = !!CONFIG.mercadoPago[plan];
-  if (!conectado && CONFIG.modoPrueba) $("#avisoPrueba").classList.add("on");
+  const habilitado = d.pagoHabilitado !== false;
+  if (!habilitado) {
+    const btnNo = $("#btnPagar");
+    btnNo.disabled = true;
+    $("#btnPagarTxt").textContent = "Pago disponible próximamente";
+    const av = $("#avisoPrueba");
+    av.innerHTML = "<strong>Inscripciones en preparación.</strong> El pago en línea de este programa se habilitará cuando el equipo confirme todos sus profesionales. Puedes empezar con la valoración personalizada o la atención integral.";
+    av.classList.add("on");
+  } else if (!conectado && CONFIG.modoPrueba) $("#avisoPrueba").classList.add("on");
 
   const form = $("#formPago");
   const validar = (el) => {
@@ -142,6 +204,7 @@ function iniciarPago() {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!habilitado) return;
     const campos = $$("input[required]:not([type=checkbox])", form);
     const malos = campos.filter(el => !validar(el));
     const acepto = $("#acepto");
@@ -182,7 +245,7 @@ function alertaPagoNoDisponible() {
 
 /* ============================== AGENDA ============================== */
 function iniciarAgenda() {
-  const plan = planActual(["consulta", "programa", "control"]);
+  const plan = planActual(["consulta", "integral", "dv3", "dv6", "control"]);
   const d = PLANES[plan];
   document.title = "Agenda · " + d.nombre + " · Dr. Jhon Serna";
   texto("[data-plan-nombre]", d.nombre);
@@ -196,17 +259,17 @@ function iniciarAgenda() {
   if (plan === "control") {
     // Control de pacientes del programa: el pago ya está incluido
     $(".pasos").hidden = true;
-    $("#eyebrow").textContent = "Programa de 6 meses";
-    pintarEstado(caja, "ok", "Control incluido en tu programa", "Este control hace parte de tu programa de 6 meses. No tienes que pagar de nuevo.");
+    $("#eyebrow").textContent = "Programa Digestión Vital";
+    pintarEstado(caja, "ok", "Control incluido en tu programa", "Este control hace parte de tu programa Digestión Vital. No tienes que pagar de nuevo.");
     abrirCalendly(plan);
     return enlacesPie();
   }
 
   pasos(2);
-  const aprobado = est === "approved" || (CONFIG.modoPrueba && (esPrueba || !est));
+  const aprobado = d.pagoHabilitado !== false && (est === "approved" || (CONFIG.modoPrueba && (esPrueba || !est)));
   if (aprobado) {
     pintarEstado(caja, "ok", "Pago confirmado",
-      esPrueba ? "Pago de prueba aprobado. Cuando Mercado Pago esté conectado aquí verás la confirmación real." : "Recibimos tu pago de " + d.precio + " por la " + d.nombre.toLowerCase() + ". Ahora elige tu cita.",
+      esPrueba ? "Pago de prueba aprobado. Cuando Mercado Pago esté conectado aquí verás la confirmación real." : "Recibimos tu pago de " + d.precio + " por " + d.nombre + ". Ahora elige tu cita.",
       pagoId ? "Referencia de pago: " + pagoId : "");
     abrirCalendly(plan);
   } else if (["pending", "in_process", "authorized"].includes(est)) {
@@ -217,7 +280,7 @@ function iniciarAgenda() {
     $("#accionesEstado").hidden = false;
   } else {
     pintarEstado(caja, "mal", est ? "El pago no se completó" : "Primero confirma tu pago",
-      est ? "Mercado Pago no aprobó el pago. Puedes intentarlo de nuevo con otro medio." : "Para elegir tu cita primero realiza el pago de tu " + d.nombre.toLowerCase() + ".");
+      est ? "Mercado Pago no aprobó el pago. Puedes intentarlo de nuevo con otro medio." : (d.pagoHabilitado === false ? "El pago en línea de " + d.nombre + " todavía no está disponible." : "Para elegir tu cita primero realiza el pago de " + d.nombre + "."));
     $("#bloqueAgenda").hidden = true;
     $("#accionesEstado").hidden = false;
     $("#btnReintentar").href = "pago.html?plan=" + plan;
@@ -275,7 +338,7 @@ function abrirCalendly(plan) {
 
 /* ============================ BIENVENIDA ============================ */
 function iniciarBienvenida() {
-  const plan = planActual(["consulta", "programa", "control"]);
+  const plan = planActual(["consulta", "integral", "dv3", "dv6", "control"]);
   const pac = leerPaciente() || {};
   const nombre = (pac.nombre || "").split(" ")[0];
   if (nombre) $("#saludoTxt").textContent = "Hola, " + nombre + ". Tu cita quedó agendada";
@@ -289,8 +352,10 @@ function iniciarBienvenida() {
     pasos(3);
     montarVideo(CONFIG.videoBienvenida[plan]);
   }
-  if (plan !== "consulta") {
+  if (PROGRAMAS.includes(plan) || plan === "control") {
     $("#bloqueControl").hidden = false;
+    const nMeses = (PLANES[plan] && PLANES[plan].meses) || 6;
+    $$(".meses span").forEach((m, k) => { m.hidden = k >= nMeses; });
     const enlace = new URL("agenda.html?plan=control", location.href).toString();
     $("#enlaceControl").textContent = enlace;
     $("#btnControl").href = "agenda.html?plan=control";
