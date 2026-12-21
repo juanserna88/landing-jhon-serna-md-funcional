@@ -381,7 +381,7 @@ body{padding-bottom:84px}
 .dv-pill:hover{transform:translateY(-2px)}
 .dv-pill.on{background:linear-gradient(135deg,#5276CE,#22244E);color:#FFFFFF;box-shadow:0 6px 14px rgba(62,91,174,.35)}
 .dv6 .dv-pill.on{background:linear-gradient(135deg,#E8B23A,#EF8A6B);color:#22244E;box-shadow:0 6px 14px rgba(232,178,58,.4)}
-.dv-panel{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;min-height:140px}
+.dv-panel{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .dv-panel li{display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:1.35;animation:dvIn .45s ease both}
 .dv-panel li:nth-child(2){animation-delay:.07s}.dv-panel li:nth-child(3){animation-delay:.14s}.dv-panel li:nth-child(4){animation-delay:.21s}
 .dv-panel .dv-dot{width:30px;height:30px;color:#FFFFFF}
@@ -465,7 +465,7 @@ body{padding-bottom:84px}
 .faq-g{display:inline-flex;align-self:flex-start;padding:7px 14px;border-radius:999px;color:#FFFFFF;background:#5276CE;letter-spacing:.08em;font-size:13px}
 .faq-g.g2{background:#E8B23A;color:#22244E}.faq-g.g3{background:#3FB59A}.faq-g.g4{background:#EF8A6B}
 .t-cta{background:linear-gradient(120deg,#FFFFFF,#EAF1FB);border-left:8px solid #E8B23A}
-@media (max-width:760px){.dv-panel{min-height:150px}.dv-tiles{gap:7px}.cmp tbody th{white-space:normal}}
+@media (max-width:760px){.dv-tiles{gap:7px}.cmp tbody th{white-space:normal}}
 @media (prefers-reduced-motion:reduce){.sv.dv::before{animation:none}.dv-bar i{transform:none;transition:none}.dv-panel li{animation:none}}
 </style>
 </head>
@@ -1216,8 +1216,8 @@ if (play) play.addEventListener('click', () => {
     card.querySelectorAll('[data-count]').forEach(el => {
       const to = +el.dataset.count, miles = el.dataset.fmt === 'miles';
       if (reduce) { el.textContent = fmt(to, miles); return; }
-      const t0 = performance.now(), ms = 1300;
-      const step = (now) => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * e), miles); if (k < 1) requestAnimationFrame(step); };
+      let t0 = 0; const ms = 1300;
+      const step = (now) => { if (!t0) t0 = now; const k = Math.max(0, Math.min(1, (now - t0) / ms)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * e), miles); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     });
   }
