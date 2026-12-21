@@ -1219,6 +1219,7 @@ if (play) play.addEventListener('click', () => {
       let t0 = 0; const ms = 1300;
       const step = (now) => { if (!t0) t0 = now; const k = Math.max(0, Math.min(1, (now - t0) / ms)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * e), miles); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
+      setTimeout(() => { el.textContent = fmt(to, miles); }, ms + 400);
     });
   }
   const cards = document.querySelectorAll('.sv.dv');
