@@ -467,6 +467,16 @@ body{padding-bottom:84px}
 .t-cta{background:linear-gradient(120deg,#FFFFFF,#EAF1FB);border-left:8px solid #E8B23A}
 @media (max-width:760px){.dv-tiles{gap:7px}.cmp tbody th{white-space:normal}}
 @media (prefers-reduced-motion:reduce){.sv.dv::before{animation:none}.dv-bar i{transform:none;transition:none}.dv-panel li{animation:none}}
+
+.mp{padding:12px 12px 0;box-shadow:0 10px 30px rgba(34,36,78,.08)}
+.mp-ph{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#F4F0E8}
+.mp-ph::before{content:"";position:absolute;inset:-24px;background:var(--bg) center/cover no-repeat;filter:blur(22px) saturate(1.1);opacity:.5}
+.mp .mp-ph img{position:relative;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;background:transparent}
+.mp figcaption{padding-left:8px;padding-right:8px}
+@media(max-width:700px){.mp{padding:8px 8px 0}.mp-ph{border-radius:12px}}
+.eq-ph{width:156px;height:156px;object-position:center 30%;box-shadow:0 0 0 6px #FFFFFF,0 0 0 9px #A5C4EB,0 12px 28px rgba(34,36,78,.14);margin:6px 0 10px 6px}
+.eq:nth-child(2) .eq-ph{box-shadow:0 0 0 6px #FFFFFF,0 0 0 9px #E8B23A,0 12px 28px rgba(34,36,78,.14)}
+.eq:nth-child(3) .eq-ph{box-shadow:0 0 0 6px #FFFFFF,0 0 0 9px #3FB59A,0 12px 28px rgba(34,36,78,.14)}
 </style>
 </head>
 <body>
@@ -708,12 +718,12 @@ body{padding-bottom:84px}
 <h2 class="sec-h2">Mi propio camino como paciente.</h2>
 </div>
 <div class="st mp-grid">
-<figure class="rv mp"><img src="img/proceso-1.jpg" alt="Dr. Jhon Serna con la mano en la frente" width="640" height="800" loading="lazy" decoding="async" style="object-position: center 30%"><figcaption><strong>Una etapa de mi historia como paciente</strong><span>El dolor y el cansancio formaron parte de mi experiencia personal y me ayudaron a comprender la importancia de escuchar a cada paciente.</span></figcaption></figure>
-<figure class="rv mp"><img src="img/proceso-2.jpg" alt="Dr. Jhon Serna corriendo la Media Maratón de Manizales" width="640" height="800" loading="lazy" decoding="async"><figcaption><strong>Media Maratón de Manizales</strong><span>Participación en la Media Maratón de Manizales. El deporte forma parte de mi vida personal y de las actividades que disfruto.</span></figcaption></figure>
-<figure class="rv mp"><img src="img/proceso-3.jpg" alt="Dr. Jhon Serna durante una hospitalización" width="450" height="800" loading="lazy" decoding="async" style="object-position: center 35%"><figcaption><strong>Hospitalización</strong><span>Durante una hospitalización recibí tratamiento médico por vía intravenosa. Esta experiencia forma parte de mi trayectoria como paciente y de mi perspectiva profesional.</span></figcaption></figure>
-<figure class="rv mp"><img src="img/proceso-4.jpg" alt="Dr. Jhon Serna recostado en una almohada" width="675" height="900" loading="lazy" decoding="async"><figcaption><strong>Un momento de descanso</strong><span>Un momento de descanso durante la enfermedad. Mi experiencia con el dolor y la fatiga reforzó la importancia de la escucha y la atención individualizada.</span></figcaption></figure>
-<figure class="rv mp"><img src="img/proceso-5.jpg" alt="Dr. Jhon Serna con su medalla de la Maratón de Medellín" width="456" height="832" loading="lazy" decoding="async" style="object-position: center 30%"><figcaption><strong>Maratón de Medellín</strong><span>Medalla de la Maratón de Medellín. Un recuerdo de mi participación deportiva, de la constancia y del valor de mis metas personales.</span></figcaption></figure>
-<figure class="rv mp"><img src="img/proceso-6.jpg" alt="Tazón de frutas con granola" width="794" height="960" loading="lazy" decoding="async"><figcaption><strong>Mi alimentación cotidiana</strong><span>Una imagen de mi alimentación cotidiana. La nutrición es parte del enfoque integral de salud y debe adaptarse a las circunstancias de cada persona.</span></figcaption></figure>
+<figure class="rv mp"><div class="mp-ph" style="--bg:url(img/proceso-1.jpg)"><img src="img/proceso-1.jpg" alt="Dr. Jhon Serna con la mano en la frente" width="640" height="800" loading="lazy" decoding="async"></div><figcaption><strong>Una etapa de mi historia como paciente</strong><span>El dolor y el cansancio formaron parte de mi experiencia personal y me ayudaron a comprender la importancia de escuchar a cada paciente.</span></figcaption></figure>
+<figure class="rv mp"><div class="mp-ph" style="--bg:url(img/proceso-2.jpg)"><img src="img/proceso-2.jpg" alt="Dr. Jhon Serna corriendo la Media Maratón de Manizales" width="640" height="800" loading="lazy" decoding="async"></div><figcaption><strong>Media Maratón de Manizales</strong><span>Participación en la Media Maratón de Manizales. El deporte forma parte de mi vida personal y de las actividades que disfruto.</span></figcaption></figure>
+<figure class="rv mp"><div class="mp-ph" style="--bg:url(img/proceso-3.jpg)"><img src="img/proceso-3.jpg" alt="Dr. Jhon Serna durante una hospitalización" width="450" height="800" loading="lazy" decoding="async"></div><figcaption><strong>Hospitalización</strong><span>Durante una hospitalización recibí tratamiento médico por vía intravenosa. Esta experiencia forma parte de mi trayectoria como paciente y de mi perspectiva profesional.</span></figcaption></figure>
+<figure class="rv mp"><div class="mp-ph" style="--bg:url(img/proceso-4.jpg)"><img src="img/proceso-4.jpg" alt="Dr. Jhon Serna recostado en una almohada" width="675" height="900" loading="lazy" decoding="async"></div><figcaption><strong>Un momento de descanso</strong><span>Un momento de descanso durante la enfermedad. Mi experiencia con el dolor y la fatiga reforzó la importancia de la escucha y la atención individualizada.</span></figcaption></figure>
+<figure class="rv mp"><div class="mp-ph" style="--bg:url(img/proceso-5.jpg)"><img src="img/proceso-5.jpg" alt="Dr. Jhon Serna con su medalla de la Maratón de Medellín" width="456" height="832" loading="lazy" decoding="async"></div><figcaption><strong>Maratón de Medellín</strong><span>Medalla de la Maratón de Medellín. Un recuerdo de mi participación deportiva, de la constancia y del valor de mis metas personales.</span></figcaption></figure>
+<figure class="rv mp"><div class="mp-ph" style="--bg:url(img/proceso-6.jpg)"><img src="img/proceso-6.jpg" alt="Tazón de frutas con granola" width="794" height="960" loading="lazy" decoding="async"></div><figcaption><strong>Mi alimentación cotidiana</strong><span>Una imagen de mi alimentación cotidiana. La nutrición es parte del enfoque integral de salud y debe adaptarse a las circunstancias de cada persona.</span></figcaption></figure>
 </div>
 <p class="rv mp-q">«Mi historia forma parte de quien soy como médico. Me recuerda la importancia de escuchar con empatía, acompañar con responsabilidad y respetar el proceso de cada persona. Es una experiencia individual, no una demostración de eficacia ni una promesa de resultados».</p>
 <p class="rv" style="margin: 22px auto 0; max-width: 760px; text-align: center; font-size: 14px; line-height: 1.6; color: #4A4C70">Estas fotos son de mi propio proceso como paciente. Cada caso es distinto: los resultados dependen de cada persona y este acompañamiento no reemplaza el tratamiento médico que necesites.</p>
@@ -729,7 +739,7 @@ body{padding-bottom:84px}
 </div>
 <div class="st eq-grid">
 <article class="rv lift eq">
-<img class="eq-ph" src="img/dr-retrato.jpg" alt="Dr. Jhon Alexander Serna Zuluaga" width="132" height="132" loading="lazy" decoding="async">
+<img class="eq-ph" src="img/dr-retrato.jpg" alt="Dr. Jhon Alexander Serna Zuluaga" width="156" height="156" loading="lazy" decoding="async">
 <h3>Dr. Jhon Alexander Serna Zuluaga</h3>
 <p class="eq-r">Médico · Medicina funcional</p>
 <p>Médico de la Universidad de Manizales, con formación en medicina funcional en la Academia de Medicina Funcional (AMF) y en el IFM, y educación continua en la Universidad del Rosario.</p>
@@ -738,7 +748,7 @@ body{padding-bottom:84px}
 <a class="more" href="#trayectoria">Ver trayectoria completa</a>
 </article>
 <article class="rv lift eq">
-<img class="eq-ph" src="img/equipo-isabella.jpg" alt="Dra. Isabella Ríos Carvajalino" width="132" height="132" loading="lazy" decoding="async">
+<img class="eq-ph" src="img/equipo-isabella.jpg" alt="Dra. Isabella Ríos Carvajalino" width="156" height="156" loading="lazy" decoding="async">
 <h3>Dra. Isabella Ríos Carvajalino</h3>
 <p class="eq-r">Médica nutrióloga · Nutrición funcional</p>
 <p>Médica cirujana con formación en medicina funcional, nutrición y patologías digestivas. Experiencia clínica en urgencias, hospitalización y consulta externa.</p>
@@ -748,7 +758,7 @@ body{padding-bottom:84px}
 <p class="eq-dv">Diseño de planes de alimentación estructurados, valoración médica nutricional en los servicios que la incluyen y educación sobre hábitos alimentarios.</p>
 </article>
 <article class="rv lift eq">
-<img class="eq-ph" src="img/equipo-paula.jpg" alt="Paula Andrea Carvajal Tamayo" width="132" height="132" loading="lazy" decoding="async">
+<img class="eq-ph" src="img/equipo-paula.jpg" alt="Paula Andrea Carvajal Tamayo" width="156" height="156" loading="lazy" decoding="async">
 <h3>Paula Andrea Carvajal Tamayo</h3>
 <p class="eq-r">Fisioterapeuta integrativa</p>
 <p>Fisioterapeuta con enfoque en movimiento, dolor persistente y bienestar integral. Fundadora de FisioVid, con experiencia en espacios grupales de movimiento terapéutico.</p>
