@@ -181,7 +181,9 @@ const ESTADOS: Record<string, string> = {
 };
 
 async function registrar(orden: Obj): Promise<Obj | null> {
-  const ref = String(orden.external_reference ?? ''), st = ESTADOS[orden.status];
+  const ref = String(orden.external_reference ?? '');
+  // "waiting_retry": la tarjeta fue rechazada y la persona puede intentar con otro medio.
+  const st = orden.status_detail === 'waiting_retry' ? 'rejected' : ESTADOS[orden.status];
   if (!UUID.test(ref) || !st) return null; // cobro ajeno a esta página, u orden sin pago
   const pago = orden.transactions?.payments?.at(-1);
   const pedido = await rpc('jsf_registrar_pago', {
