@@ -601,6 +601,50 @@ img.qz-d{inset:8%;width:84%;height:84%;border-radius:50%;object-fit:cover;object
 @media (min-width:861px){.qz.vivo .qz-p,.qz.quieto .qz-p{position:sticky;top:118px}.qz.vivo .qz-v,.qz.quieto .qz-v{display:block}.qz.vivo .qz-l{gap:20px}.qz.vivo .qz-l li:nth-child(n){min-height:92px;padding:30px 28px}}
 @media (max-width:860px){.qz-f img{display:block}.qz-l li:nth-child(n){padding:22px 18px;gap:16px}}
 @media (prefers-reduced-motion:reduce){.qz *{transition:none !important}}
+/* ===== Programas y consultas con color y movimiento (27 dic 2026) ===== */
+.pr{overflow:hidden;box-shadow:0 0 0 1px rgba(165,196,235,.35),0 22px 44px rgba(10,14,50,.28);--p:#00319D;--pc:#E6EFFB;--pl:#C5D7F1}
+#plan-dv3{--p:#17706F;--pc:#E1F0EF;--pl:#A9D3D0}#plan-consulta{--p:#3E5BAE;--pc:#EAF0FA;--pl:#C5D7F1}#plan-integral{--p:#17706F;--pc:#E1F0EF;--pl:#A9D3D0}
+.pr-top{margin:-34px -34px 0;padding:30px 34px 28px}
+#plan-dv6 .pr-top{background:linear-gradient(125deg,#00319D 0%,#1F48AB 55%,#3E5BAE 100%)}#plan-dv3 .pr-top{background:linear-gradient(125deg,#125B5A 0%,#17706F 100%)}
+#plan-consulta .pr-top{background:linear-gradient(125deg,#A5C4EB 0%,#C5D7F1 100%)}#plan-integral .pr-top{background:linear-gradient(125deg,#A9D3D0 0%,#CBE4E2 100%)}
+.pr.pr.pr:not(.pr-c) .pr-top :is(.pr-n,.pr-p,.pr-k){color:#FFFFFF}.pr.pr.pr:not(.pr-c) .pr-top :is(.pr-m,.pr-d,.pr-p span){color:#E6EFFB}
+.pr.pr.pr:not(.pr-c) .pr-k span{background:#FFFFFF;border-color:#FFFFFF;color:var(--p)}
+.pr-c .pr-top :is(.pr-n,.pr-p,.pr-k,.pr-d,.pr-p span){color:var(--navy)}
+.e-med{--e:#00319D;--ec:#E6EFFB}.e-nut{--e:#17706F;--ec:#E1F0EF}.e-men,.e-fis{--e:#3E5BAE;--ec:#DFE8F8}.e-gru{--e:#22244E;--ec:#DCE3F2}
+.pr .pr-l{border-top:0;margin-top:14px}.pr .pr-l .t :is(dt,dd){color:var(--p)}.pr .pr-l .t dd{font-size:24px}
+.pr .pr-l .s dt{color:var(--navy);padding-left:0}.pr .pr-l .s dd{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--e)}
+.pips{display:flex;gap:5px}.pips i{width:13px;height:13px;border-radius:50%;background:var(--e)}
+.vivo-p .pips i{transform:scale(0);transition:transform .5s cubic-bezier(.2,.9,.25,1.5);transition-delay:calc(var(--i)*.13s + .15s)}.vivo-p .on2 .pips i{transform:none}
+.mes{background:#FFFFFF;border-radius:16px;padding:20px 20px 18px;border:1px solid var(--pl)}
+.pr .mes .mes-h{color:var(--p);font-family:Lexend,sans-serif;font-size:16px}
+.mes:not(.listo) :is(.mes-b,.mes-t){display:none}
+.pr.pr.pr .mes .mes-b{position:relative;display:flex;justify-content:space-between;border:0;border-radius:0;overflow:visible;margin:16px 0 0}
+.mes-b::before,.mes-b::after{content:"";position:absolute;left:20px;right:20px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--pl)}
+.mes-b::after{background:var(--p);transform-origin:left;transform:scaleX(var(--av,0));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pr.pr.pr .mes .mes-b button{position:relative;z-index:1;width:44px;height:auto;aspect-ratio:1;flex:0 1 44px;min-width:0;padding:0;border:2px solid var(--pl);border-radius:50%;background:#FFFFFF;color:var(--p);font:600 16px/1 Lexend,sans-serif;transition:background-color .35s,color .35s,border-color .35s,transform .45s cubic-bezier(.2,.9,.25,1.4),box-shadow .35s}
+.pr.pr.pr .mes .mes-b button.ya{background:var(--pc);border-color:var(--p)}
+.pr.pr.pr .mes .mes-b button:hover{border-color:var(--p)}
+.pr.pr.pr .mes .mes-b button[aria-pressed="true"]{background:var(--p);border-color:var(--p);color:#FFFFFF;transform:scale(1.14);box-shadow:0 0 0 5px var(--pc)}
+.mes-t{margin:18px 0 0;font-family:Lexend,sans-serif;font-weight:600;font-size:19px;color:var(--p)}
+.pr .mes .mes-l{margin:12px 0 14px;min-height:0;display:grid;gap:8px}
+.pr .mes .mes-l li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--ec);line-height:1.4}
+.pr .mes .mes-l li::before{display:none}
+.mi{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--e,var(--p));color:#FFFFFF}.mi svg{width:21px;height:21px}
+@keyframes mesin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.mes.listo .mes-l li{animation:mesin .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.09s)}
+.pr.pr.pr .mes-n{color:var(--gris)}
+.pr .btn-sv{background:var(--p)}.pr .btn-sv:hover{color:#FFFFFF;filter:brightness(1.12)}
+.pr.pr.pr .pr-end .cupo{color:var(--p)}
+/* Consultas: cada paso se enciende en orden */
+.pr-c{--pn:#FFFFFF}.pr-c ul{position:relative;border-top:0;margin-top:20px;display:grid;gap:6px}
+.pr-c ul::before,.pr-c ul::after{content:"";position:absolute;left:27px;top:30px;bottom:30px;width:3px;border-radius:3px;background:var(--pl)}
+.pr-c ul::after{background:var(--p);transform-origin:top;transform:scaleY(var(--av,1));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pr-c li{position:relative;z-index:1;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:center;padding:10px;border:0;border-radius:14px;transition:background-color .35s}
+.pr-c li .mi{transition:background-color .4s,color .4s,transform .5s cubic-bezier(.2,.9,.25,1.4);box-shadow:0 0 0 4px #FFFFFF}
+.vivo-p.pr-c li:not(.ya) .mi{background:var(--pl);color:var(--p);transform:scale(.86)}
+.vivo-p.pr-c li.act{background:var(--pc)}.vivo-p.pr-c li.act .mi{transform:scale(1.08)}
+@media (max-width:640px){.pr-top{margin:-28px -20px 0;padding:24px 20px}.mes{padding:16px 12px}.pr.pr.pr .mes .mes-b button{flex-basis:42px}.pips{gap:4px}.pips i{width:11px;height:11px}}
+@media (prefers-reduced-motion:reduce){.pr *,.pr *::before,.pr *::after{transition:none !important;animation:none !important}}
 </style>
 </head>
 <body>
@@ -707,41 +751,19 @@ img.qz-d{inset:8%;width:84%;height:84%;border-radius:50%;object-fit:cover;object
 </div>
 <div class="sv-sub rv"><h3>Programas Digestión Vital</h3><p>Los cambios requieren tiempo, acompañamiento y seguimiento.</p></div>
 <div class="pr-grid">
-<article class="rv pr" id="plan-dv3">
-<p class="pr-k">Digestión Vital </p>
-<h4 class="pr-n">Programa de 3 meses</h4>
-<p class="pr-m">Acompañamiento multidisciplinario</p>
-<p class="pr-p"><small>USD</small>949<span>Valor total del programa</span></p>
-<p class="pr-d">Construye hábitos saludables con el apoyo coordinado de nuestro equipo.</p>
-<dl class="pr-l">
-<div class="t"><dt>Consultas individuales</dt><dd>8</dd></div>
-<div class="s"><dt>Medicina funcional</dt><dd>3</dd></div>
-<div class="s"><dt>Médica nutrióloga</dt><dd>3</dd></div>
-<div class="s"><dt>Salud mental y emocional</dt><dd>2</dd></div>
-<div><dt>Plan de alimentación estructurado</dt><dd>Incluido</dd></div>
-<div><dt>Fisioterapia integrativa por Zoom, cada 15 días</dt><dd>≈ 6</dd></div>
-<div><dt>Encuentros grupales por Zoom, uno al mes</dt><dd>3</dd></div>
-<div><dt>Comunidad privada en WhatsApp y Facebook</dt><dd>3 meses</dd></div>
-</dl>
-<div class="mes" data-dv="dv3">
-<p class="mes-h">Así se ve cada mes</p>
-<div class="mes-b" role="group" aria-label="Elige un mes del programa"><button type="button" data-m="1" aria-pressed="true" aria-label="Mes 1">Mes 1</button><button type="button" data-m="2" aria-pressed="false" aria-label="Mes 2">Mes 2</button><button type="button" data-m="3" aria-pressed="false" aria-label="Mes 3">Mes 3</button></div>
-<ul class="mes-l" aria-live="polite"></ul>
-<p class="mes-n">Salud mental y emocional: 2 consultas, una cada 45 días.</p>
-</div>
-<div class="pr-end"><p class="cupo">Cupos limitados por mes</p><a href="#pagar-dv3" class="btn btn-sv">Quiero empezar mi proceso</a></div>
-</article>
 <article class="rv pr" id="plan-dv6">
+<div class="pr-top">
 <p class="pr-k">Digestión Vital <span>Acompañamiento más completo</span></p>
 <h4 class="pr-n">Programa de 6 meses</h4>
 <p class="pr-m">Acompañamiento multidisciplinario</p>
 <p class="pr-p"><small>USD</small>1.999<span>Valor total del programa</span></p>
 <p class="pr-d">Seis meses de seguimiento para evaluar tu evolución, ajustar estrategias y consolidar hábitos.</p>
+</div>
 <dl class="pr-l">
 <div class="t"><dt>Consultas individuales</dt><dd>13</dd></div>
-<div class="s"><dt>Medicina funcional</dt><dd>6</dd></div>
-<div class="s"><dt>Médica nutrióloga</dt><dd>4</dd></div>
-<div class="s"><dt>Salud mental y emocional</dt><dd>3</dd></div>
+<div class="s e-med"><dt>Medicina funcional</dt><dd><span class="pips" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></span>6</dd></div>
+<div class="s e-nut"><dt>Médica nutrióloga</dt><dd><span class="pips" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span>4</dd></div>
+<div class="s e-men"><dt>Salud mental y emocional</dt><dd><span class="pips" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span>3</dd></div>
 <div><dt>Plan de alimentación estructurado</dt><dd>Incluido</dd></div>
 <div><dt>Fisioterapia integrativa por Zoom, cada 15 días</dt><dd>≈ 12</dd></div>
 <div><dt>Encuentros grupales por Zoom, uno al mes</dt><dd>6</dd></div>
@@ -750,29 +772,61 @@ img.qz-d{inset:8%;width:84%;height:84%;border-radius:50%;object-fit:cover;object
 <div class="mes" data-dv="dv6">
 <p class="mes-h">Así se ve cada mes</p>
 <div class="mes-b" role="group" aria-label="Elige un mes del programa"><button type="button" data-m="1" aria-pressed="true" aria-label="Mes 1">1</button><button type="button" data-m="2" aria-pressed="false" aria-label="Mes 2">2</button><button type="button" data-m="3" aria-pressed="false" aria-label="Mes 3">3</button><button type="button" data-m="4" aria-pressed="false" aria-label="Mes 4">4</button><button type="button" data-m="5" aria-pressed="false" aria-label="Mes 5">5</button><button type="button" data-m="6" aria-pressed="false" aria-label="Mes 6">6</button></div>
-<ul class="mes-l" aria-live="polite"></ul>
+<p class="mes-t">Mes 1 de 6</p>
+<ul class="mes-l"><li class="e-med"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span><span>Consulta de medicina funcional, cada mes</span></li><li class="e-fis"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M4 11l5-3 4 1.500 2.500 3.500H20M12.500 9.500 11 14.500l4 2.500v5M11 14.500 9 18l-4 1.500"/></svg></span><span>Fisioterapia integrativa por Zoom, cada 15 días</span></li><li class="e-gru"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.200"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 5.200a3.200 3.200 0 0 1 0 5.800M18 14.400c2.200.8 3.500 2.900 3.500 5.600"/></svg></span><span>Encuentro grupal cada mes: medicina funcional (meses 1 y 4); médica nutrióloga (meses 2 y 5); salud mental y emocional (meses 3 y 6)</span></li></ul>
 <p class="mes-n">Médica nutrióloga: 4 consultas. Salud mental y emocional: 3 consultas, a lo largo de los seis meses.</p>
 </div>
-<div class="pr-end"><p class="cupo">Cupos limitados por mes</p><a href="#pagar-dv6" class="btn btn-sv">Quiero mi cupo en el programa</a></div>
+<div class="pr-end"><p class="cupo">Cupos limitados por mes</p><a href="pago.html?plan=dv6" data-pagar="dv6" class="btn btn-sv">Quiero mi cupo en el programa</a></div>
+</article>
+<article class="rv pr" id="plan-dv3">
+<div class="pr-top">
+<p class="pr-k">Digestión Vital </p>
+<h4 class="pr-n">Programa de 3 meses</h4>
+<p class="pr-m">Acompañamiento multidisciplinario</p>
+<p class="pr-p"><small>USD</small>949<span>Valor total del programa</span></p>
+<p class="pr-d">Construye hábitos saludables con el apoyo coordinado de nuestro equipo.</p>
+</div>
+<dl class="pr-l">
+<div class="t"><dt>Consultas individuales</dt><dd>8</dd></div>
+<div class="s e-med"><dt>Medicina funcional</dt><dd><span class="pips" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span>3</dd></div>
+<div class="s e-nut"><dt>Médica nutrióloga</dt><dd><span class="pips" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span>3</dd></div>
+<div class="s e-men"><dt>Salud mental y emocional</dt><dd><span class="pips" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i></span>2</dd></div>
+<div><dt>Plan de alimentación estructurado</dt><dd>Incluido</dd></div>
+<div><dt>Fisioterapia integrativa por Zoom, cada 15 días</dt><dd>≈ 6</dd></div>
+<div><dt>Encuentros grupales por Zoom, uno al mes</dt><dd>3</dd></div>
+<div><dt>Comunidad privada en WhatsApp y Facebook</dt><dd>3 meses</dd></div>
+</dl>
+<div class="mes" data-dv="dv3">
+<p class="mes-h">Así se ve cada mes</p>
+<div class="mes-b" role="group" aria-label="Elige un mes del programa"><button type="button" data-m="1" aria-pressed="true" aria-label="Mes 1">1</button><button type="button" data-m="2" aria-pressed="false" aria-label="Mes 2">2</button><button type="button" data-m="3" aria-pressed="false" aria-label="Mes 3">3</button></div>
+<p class="mes-t">Mes 1 de 3</p>
+<ul class="mes-l"><li class="e-med"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span><span>Consulta de medicina funcional, cada mes</span></li><li class="e-nut"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-1.500-1.300-3-1.700-4.500-1.400C4.800 6.100 3.500 8.500 3.500 11.500c0 4.500 3 9.500 6 9.500 1 0 1.600-.5 2.500-.5s1.500.5 2.500.5c3 0 6-5 6-9.500 0-3-1.300-5.400-4-5.900C15 5.300 13.500 5.700 12 7zM12 7c0-2 1-4 3-4.500"/></svg></span><span>Consulta con la médica nutrióloga, cada mes</span></li><li class="e-fis"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M4 11l5-3 4 1.500 2.500 3.500H20M12.500 9.500 11 14.500l4 2.500v5M11 14.500 9 18l-4 1.500"/></svg></span><span>Fisioterapia integrativa por Zoom, cada 15 días</span></li><li class="e-gru"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.200"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 5.200a3.200 3.200 0 0 1 0 5.800M18 14.400c2.200.8 3.500 2.900 3.500 5.600"/></svg></span><span>Encuentro grupal cada mes: medicina funcional (mes 1); médica nutrióloga (mes 2); salud mental y emocional (mes 3)</span></li></ul>
+<p class="mes-n">Salud mental y emocional: 2 consultas, una cada 45 días.</p>
+</div>
+<div class="pr-end"><p class="cupo">Cupos limitados por mes</p><a href="pago.html?plan=dv3" data-pagar="dv3" class="btn btn-sv">Quiero empezar mi proceso</a></div>
 </article>
 </div>
 <div class="sv-sub rv"><h3>Consultas individuales</h3><p>Si prefieres empezar por una primera valoración.</p></div>
 <div class="pr-grid">
 <article class="rv pr pr-c" id="plan-consulta">
+<div class="pr-top">
 <p class="pr-k">Medicina funcional · 1:1</p>
 <h4 class="pr-n">Valoración personalizada</h4>
 <p class="pr-p"><small>USD</small>99<span>Pago único</span></p>
 <p class="pr-d">Comprende tu salud y comienza con una estrategia personalizada.</p>
-<ul><li>1 consulta de medicina funcional con el Dr. Jhon Serna</li><li>Valoración integral de historia clínica, síntomas y hábitos</li><li>Estrategia terapéutica individualizada basada en evidencia</li><li>Envío de guía de alimentación</li></ul>
-<div class="pr-end"><p class="cupo">Cupos limitados por mes</p><a href="#pagar-consulta" class="btn btn-sv">Quiero mi cupo</a></div>
+</div>
+<ul><li><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span><span>1 consulta de medicina funcional con el Dr. Jhon Serna</span></li><li><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.500h6V4M9 10h6M9 14h6M9 18h3"/></svg></span><span>Valoración integral de historia clínica, síntomas y hábitos</span></li><li><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>Estrategia terapéutica individualizada basada en evidencia</span></li><li><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-1.500-1.300-3-1.700-4.500-1.400C4.800 6.100 3.500 8.500 3.500 11.500c0 4.500 3 9.500 6 9.500 1 0 1.600-.5 2.500-.5s1.500.5 2.500.5c3 0 6-5 6-9.500 0-3-1.300-5.400-4-5.900C15 5.300 13.500 5.700 12 7zM12 7c0-2 1-4 3-4.500"/></svg></span><span>Envío de guía de alimentación</span></li></ul>
+<div class="pr-end"><p class="cupo">Cupos limitados por mes</p><a href="pago.html?plan=consulta" data-pagar="consulta" class="btn btn-sv">Quiero mi cupo</a></div>
 </article>
 <article class="rv pr pr-c" id="plan-integral">
+<div class="pr-top">
 <p class="pr-k">Medicina + nutrición funcional</p>
 <h4 class="pr-n">Atención integral</h4>
 <p class="pr-p"><small>USD</small>199<span>Pago único</span></p>
 <p class="pr-d">Dos profesionales trabajando juntos por tu bienestar.</p>
-<ul><li>2 consultas: una de medicina funcional y una con la médica nutrióloga</li><li>Abordaje médico y nutricional coordinado</li><li>Plan estructurado de alimentación por nuestra médica nutrióloga, adaptado a tus necesidades</li><li>Estrategias de manejo y hábitos individualizadas</li></ul>
-<div class="pr-end"><p class="cupo">Cupos limitados por mes</p><a href="#pagar-integral" class="btn btn-sv">Reservar mi cupo</a></div>
+</div>
+<ul><li><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span><span>2 consultas: una de medicina funcional y una con la médica nutrióloga</span></li><li><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.200"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 5.200a3.200 3.200 0 0 1 0 5.800M18 14.400c2.200.8 3.500 2.900 3.500 5.600"/></svg></span><span>Abordaje médico y nutricional coordinado</span></li><li><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-1.500-1.300-3-1.700-4.500-1.400C4.800 6.100 3.500 8.500 3.500 11.500c0 4.500 3 9.500 6 9.500 1 0 1.600-.5 2.500-.5s1.500.5 2.500.5c3 0 6-5 6-9.500 0-3-1.300-5.400-4-5.900C15 5.300 13.500 5.700 12 7zM12 7c0-2 1-4 3-4.500"/></svg></span><span>Plan estructurado de alimentación por nuestra médica nutrióloga, adaptado a tus necesidades</span></li><li><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M19 5l-1.700 1.700M6.700 17.300 5 19"/></svg></span><span>Estrategias de manejo y hábitos individualizadas</span></li></ul>
+<div class="pr-end"><p class="cupo">Cupos limitados por mes</p><a href="pago.html?plan=integral" data-pagar="integral" class="btn btn-sv">Reservar mi cupo</a></div>
 </article>
 </div>
 <div class="sv-rest">
@@ -802,17 +856,17 @@ img.qz-d{inset:8%;width:84%;height:84%;border-radius:50%;object-fit:cover;object
 <h2 class="sec-h2">Compara los cuatro servicios</h2>
 </div>
 <div class="rv cmp-wrap"><table class="cmp" id="cmp">
-<thead><tr><th scope="col">Incluye</th><th scope="col">1:1<small>Medicina funcional</small></th><th scope="col">Integral<small>Medicina + nutrición</small></th><th scope="col">3 meses<small>Digestión Vital</small></th><th scope="col" class="dest">6 meses<small>Digestión Vital</small></th></tr></thead><tbody>
-<tr class="r-precio"><th scope="row">Precio total</th><td><small>USD</small>99</td><td><small>USD</small>199</td><td><small>USD</small>949</td><td class="dest"><small>USD</small>1.999</td></tr>
-<tr class=""><th scope="row">Medicina funcional</th><td>1</td><td>1</td><td>3</td><td class="dest">6</td></tr>
-<tr class=""><th scope="row">Médica nutrióloga</th><td><span class="na" aria-label="No incluye">—</span></td><td>1</td><td>3</td><td class="dest">4</td></tr>
-<tr class=""><th scope="row">Salud mental y emocional</th><td><span class="na" aria-label="No incluye">—</span></td><td><span class="na" aria-label="No incluye">—</span></td><td>2</td><td class="dest">3</td></tr>
-<tr class=""><th scope="row">Guía de alimentación</th><td><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td><td><span class="na" aria-label="No incluye">—</span></td><td><span class="na" aria-label="No incluye">—</span></td><td class="dest"><span class="na" aria-label="No incluye">—</span></td></tr>
-<tr class=""><th scope="row">Plan de alimentación</th><td><span class="na" aria-label="No incluye">—</span></td><td><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td><td><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td><td class="dest"><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td></tr>
-<tr class=""><th scope="row">Fisioterapia grupal</th><td><span class="na" aria-label="No incluye">—</span></td><td><span class="na" aria-label="No incluye">—</span></td><td>≈ 6</td><td class="dest">≈ 12</td></tr>
-<tr class=""><th scope="row">Encuentros mensuales</th><td><span class="na" aria-label="No incluye">—</span></td><td><span class="na" aria-label="No incluye">—</span></td><td>3</td><td class="dest">6</td></tr>
-<tr class=""><th scope="row">Comunidad privada</th><td><span class="na" aria-label="No incluye">—</span></td><td><span class="na" aria-label="No incluye">—</span></td><td><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td><td class="dest"><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td></tr>
-<tr class="r-tot"><th scope="row">Consultas individuales</th><td>1</td><td>2</td><td>8</td><td class="dest">13</td></tr>
+<thead><tr><th scope="col">Incluye</th><th scope="col" class="dest">6 meses<small>Digestión Vital</small></th><th scope="col">3 meses<small>Digestión Vital</small></th><th scope="col">1:1<small>Medicina funcional</small></th><th scope="col">Integral<small>Medicina + nutrición</small></th></tr></thead><tbody>
+<tr class="r-precio"><th scope="row">Precio total</th><td class="dest"><small>USD</small>1.999</td><td><small>USD</small>949</td><td><small>USD</small>99</td><td><small>USD</small>199</td></tr>
+<tr class=""><th scope="row">Medicina funcional</th><td class="dest">6</td><td>3</td><td>1</td><td>1</td></tr>
+<tr class=""><th scope="row">Médica nutrióloga</th><td class="dest">4</td><td>3</td><td><span class="na" aria-label="No incluye">—</span></td><td>1</td></tr>
+<tr class=""><th scope="row">Salud mental y emocional</th><td class="dest">3</td><td>2</td><td><span class="na" aria-label="No incluye">—</span></td><td><span class="na" aria-label="No incluye">—</span></td></tr>
+<tr class=""><th scope="row">Guía de alimentación</th><td class="dest"><span class="na" aria-label="No incluye">—</span></td><td><span class="na" aria-label="No incluye">—</span></td><td><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td><td><span class="na" aria-label="No incluye">—</span></td></tr>
+<tr class=""><th scope="row">Plan de alimentación</th><td class="dest"><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td><td><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td><td><span class="na" aria-label="No incluye">—</span></td><td><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td></tr>
+<tr class=""><th scope="row">Fisioterapia grupal</th><td class="dest">≈ 12</td><td>≈ 6</td><td><span class="na" aria-label="No incluye">—</span></td><td><span class="na" aria-label="No incluye">—</span></td></tr>
+<tr class=""><th scope="row">Encuentros mensuales</th><td class="dest">6</td><td>3</td><td><span class="na" aria-label="No incluye">—</span></td><td><span class="na" aria-label="No incluye">—</span></td></tr>
+<tr class=""><th scope="row">Comunidad privada</th><td class="dest"><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td><td><span role="img" aria-label="Incluido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></span></td><td><span class="na" aria-label="No incluye">—</span></td><td><span class="na" aria-label="No incluye">—</span></td></tr>
+<tr class="r-tot"><th scope="row">Consultas individuales</th><td class="dest">13</td><td>8</td><td>1</td><td>2</td></tr>
 </tbody></table></div>
 <p class="cmp-hint" aria-hidden="true">Desliza la tabla para ver las cuatro columnas</p>
 <div class="rv" style="margin-top: 28px; display: flex; align-items: center; gap: 18px 26px; flex-wrap: wrap"><a href="#servicios" class="btn btn-n">Quiero mi cupo<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><span style="color:#3E5BAE"><p class="cupo">Cupos limitados por mes</p></span></div>
@@ -1105,7 +1159,7 @@ const ENLACES = {
   terminos:   "#",
   privacidad: "#"
 };
-["consulta","integral","dv3","dv6"].forEach(k => document.querySelectorAll('a[href="#pagar-' + k + '"]').forEach(a => { a.href = ENLACES[k]; }));
+["consulta","integral","dv3","dv6"].forEach(k => document.querySelectorAll('a[data-pagar="' + k + '"]').forEach(a => { a.href = ENLACES[k]; }));
 document.getElementById('lnkTerminos').href = ENLACES.terminos;
 document.getElementById('lnkPrivacidad').href = ENLACES.privacidad;
 // Menciones a términos y privacidad: se vuelven enlace cuando esas páginas existan
@@ -1338,20 +1392,45 @@ if (play) play.addEventListener('click', () => {
 })();
 </script>
 <script>
-// Programas Digestión Vital: qué trae cada mes
+// Programas y consultas: recorrido mes a mes y pasos que se encienden al llegar
 (function(){
   const ENC = ['medicina funcional', 'médica nutrióloga', 'salud mental y emocional'];
+  const quieto = !('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const alVer = (el, u, f) => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); f(); } }, { threshold: u }).observe(el);
   document.querySelectorAll('.mes').forEach(box => {
-    const plan = box.dataset.dv, lista = box.querySelector('.mes-l'), bs = [...box.querySelectorAll('.mes-b button')];
+    const plan = box.dataset.dv, lista = box.querySelector('.mes-l'), barra = box.querySelector('.mes-b'), bs = [...barra.children], tit = box.querySelector('.mes-t');
+    // Los íconos salen de la lista que ya está en la página
+    const ico = {}; ['e-med', 'e-nut', 'e-fis', 'e-gru'].forEach(c => { const x = lista.querySelector('.' + c + ' .mi'); if (x) ico[c] = x.outerHTML; });
+    const n = bs.length;
+    let reloj = 0;
     const ver = (m) => {
-      const it = ['Consulta de medicina funcional'];
-      if (plan === 'dv3') it.push('Consulta con la médica nutrióloga');
-      it.push('Fisioterapia integrativa por Zoom, cada 15 días', 'Encuentro grupal: ' + ENC[(m - 1) % 3]);
-      bs.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
-      lista.innerHTML = it.map(t => '<li>' + t + '</li>').join('');
+      const it = [['e-med', 'Consulta de medicina funcional']];
+      if (plan === 'dv3') it.push(['e-nut', 'Consulta con la médica nutrióloga']);
+      it.push(['e-fis', 'Fisioterapia integrativa por Zoom, cada 15 días'], ['e-gru', 'Encuentro grupal: ' + ENC[(m - 1) % 3]]);
+      bs.forEach(b => { b.setAttribute('aria-pressed', String(+b.dataset.m === m)); b.classList.toggle('ya', +b.dataset.m < m); });
+      barra.style.setProperty('--av', (m - 1) / (n - 1));
+      tit.textContent = 'Mes ' + m + ' de ' + n;
+      lista.innerHTML = it.map((t, i) => '<li class="' + t[0] + '" style="--i:' + i + '">' + ico[t[0]] + '<span>' + t[1] + '</span></li>').join('');
     };
-    bs.forEach(b => b.addEventListener('click', () => ver(+b.dataset.m)));
-    ver(1);
+    const parar = () => { clearInterval(reloj); reloj = 0; };
+    bs.forEach(b => b.addEventListener('click', () => { parar(); lista.setAttribute('aria-live', 'polite'); ver(+b.dataset.m); }));
+    let tocado = false;
+    ['pointerdown', 'focusin', 'pointerenter'].forEach(ev => box.addEventListener(ev, () => { tocado = true; parar(); }));
+    ver(1); box.classList.add('listo');
+    // Recorre los meses una sola vez al llegar; se detiene al tocar o pasar el mouse
+    if (!quieto) alVer(box, .7, () => { if (tocado) return; let m = 1; reloj = setInterval(() => { ver(++m); if (m >= n) parar(); }, n > 3 ? 1900 : 3200); });
+  });
+  if (quieto) return;
+  document.querySelectorAll('.pr-l').forEach(l => { l.closest('.pr').classList.add('vivo-p'); l.querySelectorAll('.s').forEach(f => alVer(f, .9, () => f.classList.add('on2'))); });
+  document.querySelectorAll('.pr-c').forEach(c => {
+    const ul = c.querySelector('ul'), ls = [...ul.children];
+    let k = -1, reloj = 0;
+    const act = (i) => ls.forEach((l, j) => l.classList.toggle('act', j === i));
+    const paso = () => { k++; if (k >= ls.length) { clearInterval(reloj); act(-1); return; } ls[k].classList.add('ya'); act(k); ul.style.setProperty('--av', k / (ls.length - 1)); };
+    const todo = () => { clearInterval(reloj); k = ls.length; ls.forEach(l => l.classList.add('ya')); ul.style.setProperty('--av', 1); };
+    ul.style.setProperty('--av', 0); c.classList.add('vivo-p');
+    alVer(ul, .5, () => { if (k < 0) { paso(); reloj = setInterval(paso, 1100); } });
+    ls.forEach((l, i) => { l.addEventListener('click', () => { todo(); act(i); }); l.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { todo(); act(i); } }); });
   });
 })();
 // Enfoque: mapa de conexiones del organismo
