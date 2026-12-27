@@ -272,3 +272,12 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
 .op:not(.bl){background:var(--cielo)}.op:not(.bl) .ops figure{border-top-color:#C5D7F1}
 .lb small{color:var(--marca)}
 .band{background:var(--marca)}.band p{color:#D3E1F5}.band .btn{color:var(--marca)}
+
+/* ===== Ritmo de color (27 dic 2026): celeste, crema y verde azulado suave por secciones ===== */
+:root{--agua:#17706F;--agua-c:#E1F0EF;--agua-l:#A9D3D0}
+.promo{background:var(--agua-c);border-color:#CFE4E2}.promo dt{color:var(--agua)}
+.shop-head h2,.steps h2,.op h2,.ds h2{color:var(--marca)}
+.step:nth-child(2) b{color:var(--agua)}.step:nth-child(2){border-top-color:var(--agua-l)}
+.envio svg{color:var(--agua)}
+.ds:nth-of-type(even){background:var(--tint)}.ds:nth-of-type(even) :is(.fa div,.lb li){border-bottom-color:rgba(34,36,78,.12)}
+.band{background:linear-gradient(110deg,#00319D 0%,#00319D 45%,#3E5BAE 100%)}

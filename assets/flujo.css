@@ -242,3 +242,13 @@ h1,h2,h3,.lx{font-family:Lexend,sans-serif}
 .resumen.c .precio{color:#00319D}
 .b-navy,.preconsulta .pc-ic,.sig-card .ic{background:#00319D}.b-borde{color:#00319D;border-color:#00319D}.b-borde:hover{background:#00319D}
 .control{background:#00319D}.b-blanco{color:#00319D}.b-blanco:hover{background:#A5C4EB;color:#22244E}
+
+/* ===== Ritmo de color (27 dic 2026) ===== */
+.titulo,.preconsulta h2,.sig-card h3{color:#00319D}
+.hero-b{background:linear-gradient(180deg,#F4F0E8 0%,#D6E4F8 100%)}
+.play{color:#00319D}
+.sig-card:nth-child(1){background:#E6EFFB}.sig-card:nth-child(2){background:#E1F0EF}.sig-card:nth-child(3){background:#D6E4F8}
+.sig-card:nth-child(2) .ic{background:#17706F}.sig-card:nth-child(2) h3{color:#17706F}
+.control .deco{background:#3E5BAE !important;opacity:.45}
+.cierre{background:#E1F0EF}
+.sigue{background:#E1F0EF}
