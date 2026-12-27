@@ -140,7 +140,11 @@ function montarCarrito() {
     '<p class="prueba" id="cPrueba"><strong>Modo de prueba.</strong> Mercado Pago aún no está conectado: el botón simula un pago aprobado. No se cobra nada ni se despacha.</p>' +
     '</form></div></aside></div>' +
     '<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span></div>');
-  $('cDepto').addEventListener('change', renderCart);
+  // Recuerda a dónde se envía: en la próxima visita el envío aparece ya calculado
+  try { const l = JSON.parse(localStorage.getItem('envioJS') || '{}'); if (DEPTOS.includes(l.depto)) $('cDepto').value = l.depto; $('cCity').value = l.ciudad || ''; } catch (e) {}
+  const recordar = () => { try { localStorage.setItem('envioJS', JSON.stringify({ depto: $('cDepto').value, ciudad: $('cCity').value.trim() })); } catch (e) {} };
+  $('cDepto').addEventListener('change', () => { recordar(); renderCart(); });
+  $('cCity').addEventListener('change', recordar);
   $('cList').addEventListener('click', (e) => {
     const q = e.target.closest('[data-q]'), r = e.target.closest('[data-rm]');
     if (q) { const id = q.dataset.id; cart[id] = Math.max(0, Math.min(24, cart[id] + Number(q.dataset.q))); if (!cart[id]) delete cart[id]; }
@@ -168,11 +172,12 @@ function renderCart() {
   if (!c.n) { $('cList').innerHTML = '<div class="p-empty"><p>Tu carrito está vacío.</p><p><a href="productos.html">Ver los productos</a></p></div>'; return; }
   $('cList').innerHTML = c.ids.map((id) => { const p = byId[id]; return '<div class="line" style="--tint:' + p.tint + '"><div class="th"><img src="' + img(p.imgs[1]) + '" alt=""></div><div><h3>' + p.name + '</h3><small>' + fmt(priceOf(id)) + ' por caja</small><div class="qty"><button type="button" data-q="-1" data-id="' + id + '" aria-label="Quitar una caja de ' + p.name + '">' + svg('<path d="M5 12h14"/>', null, 14) + '</button><output>' + cart[id] + '</output><button type="button" data-q="1" data-id="' + id + '" aria-label="Agregar una caja de ' + p.name + '">' + svg('<path d="M12 5v14M5 12h14"/>', null, 14) + '</button></div></div><button type="button" class="rm" data-rm="' + id + '" aria-label="Quitar ' + p.name + ' del carrito">' + svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', null, 18) + '</button></div>'; }).join('');
   $('cPromo').textContent = textoPromo(c.n);
-  const env = c.envio === 0 ? 'Gratis' : c.envio != null ? fmt(c.envio) : 'Por confirmar';
+  const depto = $('cDepto').value;
+  const env = c.envio === 0 ? 'Gratis' : c.envio != null ? fmt(c.envio) : depto ? 'Por confirmar' : 'Elige tu departamento';
   $('cSumas').innerHTML = '<div><dt>' + c.n + (c.n === 1 ? ' caja' : ' cajas') + '</dt><dd>' + fmt(c.subtotal) + '</dd></div>' +
     (c.pct ? '<div><dt>Descuento del ' + c.pct + ' %</dt><dd>-' + fmt(c.descuento) + '</dd></div>' : '') +
-    '<div><dt>Envío</dt><dd>' + env + '</dd></div><div class="t"><dt>Total' + (c.envio == null ? ' sin envío' : '') + '</dt><dd>' + fmt(c.total) + '</dd></div>' +
-    (c.envio == null ? '<p>El envío se calcula según tu dirección.</p>' : '');
+    '<div><dt>Envío' + (depto ? ' a ' + depto : '') + '</dt><dd>' + env + '</dd></div><div class="t"><dt>Total' + (c.envio == null ? ' sin envío' : '') + '</dt><dd>' + fmt(c.total) + '</dd></div>' +
+    (c.envio == null ? '<p>' + (depto ? 'Todavía no tenemos la tarifa para tu departamento.' : 'Elige tu departamento y el envío se suma automáticamente.') + '</p>' : '');
   $('cSend').textContent = 'Pagar ' + fmt(c.total) + ' con Mercado Pago';
   $('cPrueba').hidden = !TIENDA.modoPrueba;
 }
