@@ -69,4 +69,6 @@ En el bloque `TIENDA` de `assets/tienda.js` se cambian los precios de respaldo, 
 
 ## Publicación
 
+Al cambiar un archivo de `assets/`, sube también el número `?v=` con el que lo llaman las páginas, para que los navegadores no usen la copia guardada.
+
 Sitio estático, sin compilación, publicado con GitHub Pages en el dominio del archivo `CNAME`.
