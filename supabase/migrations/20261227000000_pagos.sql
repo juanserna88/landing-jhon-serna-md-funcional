@@ -22,6 +22,16 @@ insert into public.catalogo (id, tipo, nombre, usd, cop) values
   ('star-protect', 'producto', 'Star Protect DK',              null, 265000),
   ('prodermio',    'producto', 'Prodermio',                    null, 265000);
 
+-- Descuento por número de cajas y tarifas de envío por departamento (pesos).
+-- "otros" es la tarifa de los departamentos sin valor propio; null = por confirmar (no deja pagar).
+create table public.tienda (
+  id boolean primary key default true check (id),
+  promos jsonb not null,
+  envio jsonb not null
+);
+insert into public.tienda (promos, envio) values
+  ('[{"desde":3,"pct":20},{"desde":2,"pct":10}]', '{"gratisDesde":2,"tarifas":{},"otros":null}');
+
 create table public.trm (
   desde date primary key,
   hasta date not null,
@@ -39,10 +49,13 @@ create table public.pedidos (
   nombre text not null,
   correo text not null,
   telefono text not null,
+  departamento text,
   ciudad text,
   direccion text,
   total_usd numeric(10,2),
   trm numeric(12,4),
+  descuento_cop integer not null default 0,
+  envio_cop integer not null default 0,
   total_cop integer not null check (total_cop > 0),
   estado text not null default 'pendiente'
     check (estado in ('pendiente','en_proceso','rechazado','aprobado','devuelto')),
@@ -67,17 +80,20 @@ create table public.pagos (
 create index pagos_pedido_idx on public.pagos (pedido_id);
 
 alter table public.catalogo enable row level security;
+alter table public.tienda enable row level security;
 alter table public.trm enable row level security;
 alter table public.pedidos enable row level security;
 alter table public.pagos enable row level security;
-revoke all on public.catalogo, public.trm, public.pedidos, public.pagos from public, anon, authenticated;
+revoke all on public.catalogo, public.tienda, public.trm, public.pedidos, public.pagos from public, anon, authenticated;
 revoke all on sequence public.pedidos_numero_seq from public, anon, authenticated;
-grant select, insert, update on public.catalogo, public.trm, public.pedidos, public.pagos to service_role;
+grant select, insert, update on public.catalogo, public.tienda, public.trm, public.pedidos, public.pagos to service_role;
 grant usage on sequence public.pedidos_numero_seq to service_role;
 
 create function public.jsf_catalogo() returns jsonb
 language sql stable set search_path = '' as $$
-  select coalesce(jsonb_agg(to_jsonb(c)), '[]'::jsonb) from public.catalogo c where c.activo
+  select jsonb_build_object(
+    'items', (select coalesce(jsonb_agg(to_jsonb(c)), '[]'::jsonb) from public.catalogo c where c.activo),
+    'tienda', (select jsonb_build_object('promos', t.promos, 'envio', t.envio) from public.tienda t))
 $$;
 
 create function public.jsf_trm(p_dia date) returns jsonb
@@ -100,9 +116,9 @@ begin
       where correo = p->>'correo' and creado_at > now() - interval '1 hour') >= 15 then
     return null;
   end if;
-  insert into public.pedidos (tipo, plan, items, nombre, correo, telefono, ciudad, direccion, total_usd, trm, total_cop)
-  values (p->>'tipo', p->>'plan', p->'items', p->>'nombre', p->>'correo', p->>'telefono', p->>'ciudad',
-          p->>'direccion', (p->>'total_usd')::numeric, (p->>'trm')::numeric, (p->>'total_cop')::integer)
+  insert into public.pedidos (tipo, plan, items, nombre, correo, telefono, departamento, ciudad, direccion, total_usd, trm, descuento_cop, envio_cop, total_cop)
+  values (p->>'tipo', p->>'plan', p->'items', p->>'nombre', p->>'correo', p->>'telefono', p->>'departamento', p->>'ciudad',
+          p->>'direccion', (p->>'total_usd')::numeric, (p->>'trm')::numeric, (p->>'descuento_cop')::integer, (p->>'envio_cop')::integer, (p->>'total_cop')::integer)
   returning * into r;
   return to_jsonb(r);
 end $$;

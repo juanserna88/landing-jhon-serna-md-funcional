@@ -10,6 +10,8 @@
 // Los avisos no se creen por su contenido: solo se toma el número de pago y se
 // consulta en Mercado Pago con la credencial de la cuenta.
 
+import { correoBienvenida } from './correo-bienvenida.js';
+
 const env = (k: string) => Deno.env.get(k) ?? '';
 const SUPABASE_URL = env('SUPABASE_URL');
 const CLAVE = JSON.parse(env('SUPABASE_SECRET_KEYS') || '{}').default || env('SUPABASE_SERVICE_ROLE_KEY');
@@ -71,7 +73,7 @@ const vigente = (t: Trm, hoy: string) => Date.parse(hoy) - Date.parse(t.hasta) <
 const enPesos = (usd: number, trm: number) => Math.round(usd * trm);
 
 async function precios() {
-  const catalogo: Item[] = await rpc('jsf_catalogo');
+  const { items: catalogo, tienda }: { items: Item[]; tienda: Obj } = await rpc('jsf_catalogo');
   let trm: Trm | null = null;
   try { trm = await trmDeHoy(); } catch (e) { if (!(e instanceof ErrorCliente)) throw e; }
   const items: Obj = {};
@@ -79,7 +81,7 @@ async function precios() {
     const cop = c.usd != null ? (trm ? enPesos(Number(c.usd), Number(trm.valor)) : null) : c.cop;
     items[c.id] = { tipo: c.tipo, nombre: c.nombre, usd: c.usd, cop };
   }
-  return { trm, items };
+  return { trm, items, tienda };
 }
 
 /* ------------------------------- Pedido ------------------------------- */
@@ -89,18 +91,18 @@ async function crear(b: Obj) {
   const c = b.comprador ?? {};
   const comprador = {
     nombre: limpio(c.nombre, 120), correo: limpio(c.correo, 200).toLowerCase(), telefono: limpio(c.telefono, 30),
-    ciudad: limpio(c.ciudad, 120), direccion: limpio(c.direccion, 250),
+    departamento: limpio(c.departamento, 60), ciudad: limpio(c.ciudad, 120), direccion: limpio(c.direccion, 250),
   };
   if (comprador.nombre.length < 3 || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(comprador.correo) ||
     comprador.telefono.replace(/\D/g, '').length < 7) throw new ErrorCliente('datos_incompletos');
 
-  const { trm, items: catalogo } = await precios();
+  const { trm, items: catalogo, tienda } = await precios();
   const esServicio = typeof b.plan === 'string';
   const pedidos: { id: string; cantidad: number }[] = esServicio
     ? [{ id: b.plan, cantidad: 1 }]
     : (Array.isArray(b.items) ? b.items : []).map((i: Obj) => ({ id: String(i?.id), cantidad: Number(i?.cantidad) }));
   if (!pedidos.length || new Set(pedidos.map((i) => i.id)).size !== pedidos.length) throw new ErrorCliente('carrito_invalido');
-  if (!esServicio && (!comprador.ciudad || comprador.direccion.length < 5)) throw new ErrorCliente('datos_incompletos');
+  if (!esServicio && (!comprador.departamento || !comprador.ciudad || comprador.direccion.length < 5)) throw new ErrorCliente('datos_incompletos');
 
   const items = pedidos.map(({ id, cantidad }) => {
     const p = Object.hasOwn(catalogo, id) ? catalogo[id] : null;
@@ -109,14 +111,27 @@ async function crear(b: Obj) {
     if (p.cop == null) throw new ErrorCliente('trm_no_disponible', 503);
     return { id, nombre: p.nombre, cantidad, precio_cop: p.cop };
   });
-  const total = items.reduce((a, i) => a + i.cantidad * i.precio_cop, 0);
+  const subtotal = items.reduce((a, i) => a + i.cantidad * i.precio_cop, 0);
+  const cajas = items.reduce((a, i) => a + i.cantidad, 0);
+  let descuento = 0, envio = 0;
+  if (!esServicio) {
+    const pct = Math.max(0, ...tienda.promos.filter((p: Obj) => cajas >= p.desde).map((p: Obj) => p.pct));
+    descuento = Math.round(subtotal * pct / 100);
+    if (cajas < tienda.envio.gratisDesde) {
+      const tarifas = tienda.envio.tarifas;
+      const t = Object.hasOwn(tarifas, comprador.departamento) ? tarifas[comprador.departamento] : tienda.envio.otros;
+      if (t == null) throw new ErrorCliente('envio_por_confirmar');
+      envio = t;
+    }
+  }
+  const total = subtotal - descuento + envio;
   // La persona siempre paga el valor que vio: si cambió, se le muestra el nuevo.
   if (Number(b.total_visto) !== total) throw new ErrorCliente('precio_cambio', 409, { total });
 
   const pedido = await rpc('jsf_crear_pedido', {
     p: {
-      ...comprador, ciudad: comprador.ciudad || null, direccion: comprador.direccion || null,
-      tipo: esServicio ? 'servicio' : 'producto', plan: esServicio ? b.plan : null, items, total_cop: total,
+      ...comprador, departamento: comprador.departamento || null, ciudad: comprador.ciudad || null, direccion: comprador.direccion || null,
+      tipo: esServicio ? 'servicio' : 'producto', plan: esServicio ? b.plan : null, items, descuento_cop: descuento, envio_cop: envio, total_cop: total,
       total_usd: esServicio ? catalogo[b.plan].usd : null, trm: esServicio ? trm!.valor : null,
     },
   });
@@ -128,7 +143,11 @@ async function crear(b: Obj) {
     method: 'POST',
     headers: { 'X-Idempotency-Key': pedido.id },
     body: JSON.stringify({
-      items: items.map((i) => ({ id: i.id, title: `${i.nombre} · Dr. Jhon Serna`, quantity: i.cantidad, unit_price: i.precio_cop, currency_id: 'COP' })),
+      // Una sola línea con el total: así descuento y envío no dependen de redondeos por caja.
+      items: [{
+        id: pedido.numero, quantity: 1, unit_price: total, currency_id: 'COP',
+        title: `${items.map((i) => i.nombre + (esServicio ? '' : ` x${i.cantidad}`)).join(', ')} · Dr. Jhon Serna`.slice(0, 250),
+      }],
       payer: { name: nombre, surname: apellidos.join(' '), email: comprador.correo },
       external_reference: pedido.id,
       notification_url: `${SUPABASE_URL}/functions/v1/pagos/aviso?source_news=webhooks`,
@@ -186,7 +205,7 @@ async function estado(b: Obj) {
   // Sin datos personales: quien tenga el enlace solo ve la compra.
   return {
     estado: pedido.estado, tipo: pedido.tipo, plan: pedido.plan, numero: pedido.numero, items: pedido.items,
-    total: pedido.total_cop, referencia: pedido.mp_pago_id, fecha: pedido.creado_at, correo_enviado: !!pedido.correo_enviado_at,
+    descuento: pedido.descuento_cop, envio: pedido.envio_cop, total: pedido.total_cop, referencia: pedido.mp_pago_id, fecha: pedido.creado_at, correo_enviado: !!pedido.correo_enviado_at,
   };
 }
 
@@ -199,20 +218,24 @@ async function correos(p: Obj) {
   if (!llave || !de || !jhon) { console.warn('correo sin configurar, pedido', p.numero); return; }
   if (!await rpc('jsf_correo_reservar', { p_id: p.id })) return;
   const lista = p.items.map((i: Obj) => `<li>${esc(i.nombre)}${p.tipo === 'producto' ? ` × ${i.cantidad}` : ''}: ${pesos(i.cantidad * i.precio_cop)}</li>`).join('');
-  const agenda = `${SITIO}/agenda.html?plan=${p.plan}&pedido=${p.id}`;
   const marco = (h: string) => `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#22244E;max-width:560px">${h}</div>`;
-  const compra = `<p><b>Pedido ${esc(p.numero)}</b></p><ul>${lista}</ul><p><b>Total: ${pesos(p.total_cop)}</b><br>Referencia de Mercado Pago: ${esc(p.mp_pago_id)}</p>`;
-  const envio = p.tipo === 'producto' ? `<p>Envío a: ${esc(p.direccion)}, ${esc(p.ciudad)}</p>` : '';
-  const sigue = p.tipo === 'servicio'
-    ? `<p>Si aún no has elegido tu cita, puedes hacerlo aquí:</p><p><a href="${agenda}" style="background:#22244E;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none">Elegir día y hora</a></p>`
-    : `${envio}<p>Cuando la transportadora recoja tu pedido te escribimos por WhatsApp con el número de guía.</p>`;
+  const compra = `<p><b>Pedido ${esc(p.numero)}</b></p><ul>${lista}${p.descuento_cop ? `<li>Descuento: -${pesos(p.descuento_cop)}</li>` : ''}${p.envio_cop ? `<li>Envío: ${pesos(p.envio_cop)}</li>` : ''}</ul><p><b>Total: ${pesos(p.total_cop)}</b><br>Referencia de Mercado Pago: ${esc(p.mp_pago_id)}</p>`;
+  const envio = p.tipo === 'producto' ? `<p>Envío a: ${esc(p.direccion)}, ${esc(p.ciudad)}, ${esc(p.departamento)}</p>` : '';
+  const paciente = p.tipo === 'servicio'
+    ? correoBienvenida({
+      servicio: p.items[0].nombre, programa: ['dv3', 'dv6'].includes(p.plan), nombre: p.nombre, valor: pesos(p.total_cop),
+      referencia: p.mp_pago_id, agenda: `${SITIO}/agenda.html?plan=${p.plan}&pedido=${p.id}`,
+    })
+    : {
+      asunto: `Confirmamos tu pago, pedido ${p.numero}`,
+      html: marco(`<p>Hola ${esc(p.nombre.split(' ')[0])},</p><p>Recibimos tu pago.</p>${compra}${envio}<p>Cuando la transportadora recoja tu pedido te escribimos por WhatsApp con el número de guía.</p><p>Dr. Jhon Serna<br>Medicina Funcional</p>`),
+    };
   try {
     const r = await fetch(`${RESEND_API}/emails/batch`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${llave}`, 'Content-Type': 'application/json', 'Idempotency-Key': `pedido-${p.id}` },
       body: JSON.stringify([
-        { from: de, to: [p.correo], reply_to: jhon, subject: `Confirmamos tu pago, pedido ${p.numero}`,
-          html: marco(`<p>Hola ${esc(p.nombre.split(' ')[0])},</p><p>Recibimos tu pago.</p>${compra}${sigue}<p>Dr. Jhon Serna<br>Medicina Funcional</p>`) },
+        { from: de, to: [p.correo], reply_to: jhon, subject: paciente.asunto, html: paciente.html },
         { from: de, to: [jhon], reply_to: p.correo, subject: `Pago aprobado: ${p.numero} · ${pesos(p.total_cop)}`,
           html: marco(`<p>Nuevo pago aprobado.</p>${compra}<p>${esc(p.nombre)}<br>${esc(p.correo)}<br>${esc(p.telefono)}</p>${envio}`) },
       ]),

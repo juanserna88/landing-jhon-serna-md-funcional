@@ -26,8 +26,8 @@ Las páginas comparten `assets/flujo.css` y `assets/flujo.js`. Todo lo que se ca
 
 Usa Supabase y Mercado Pago Checkout Pro, con el mismo esquema de MedON. Todo está en `supabase/`:
 
-- `migrations/`: tablas `catalogo` (precios), `pedidos`, `pagos` y `trm`. Ninguna se puede leer desde la página.
-- `functions/pagos/`: da los precios en pesos, crea el pago, recibe los avisos de Mercado Pago y confirma cada pedido.
+- `migrations/`: tablas `catalogo` (precios), `tienda` (descuentos y envío), `pedidos`, `pagos` y `trm`. Ninguna se puede leer desde la página.
+- `functions/pagos/`: da los precios en pesos, crea el pago, recibe los avisos de Mercado Pago y confirma cada pedido. `correo-bienvenida.js` arma el correo que recibe el paciente; ahí se completan el WhatsApp y los enlaces de controles.
 
 Los servicios están en USD y se cobran en pesos con la TRM oficial del día (datos.gov.co). El paciente ve el valor en pesos antes de pagar y el enlace vence en 24 horas. La agenda solo se abre si el servidor confirma el pago en Mercado Pago.
 
@@ -39,6 +39,8 @@ Para conectarlo, en la cuenta de Supabase del Dr. Jhon:
    - `RESEND_API_KEY`, `CORREO_REMITENTE` y `CORREO_AVISOS`: correos de confirmación al paciente y al Dr. Jhon. Sin ellos se cobra igual, pero no salen correos.
 3. Hacer una compra de prueba con credenciales y comprador de prueba de Mercado Pago.
 4. Pegar la dirección de la función en `servidor`, en `assets/pagos.js`. Desde ese momento la página cobra de verdad.
+
+Falta definir las tarifas de envío de una sola caja: van en `tienda.envio`, en `tarifas` por departamento o en `otros` para el resto. Mientras estén vacías, solo se pueden pagar pedidos de 2 cajas o más, que tienen envío gratis.
 
 Para cambiar un precio o suspender un servicio se edita su fila en `catalogo` (`usd`, `cop`, `activo`). Los precios en USD escritos en la landing y en `assets/flujo.js` se cambian aparte.
 

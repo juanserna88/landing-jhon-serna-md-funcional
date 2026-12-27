@@ -171,7 +171,7 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
       $('gSeal').className = 'seal'; $('gSeal').innerHTML = sello;
       $('gEye').textContent = 'Pago confirmado'; $('gTitle').textContent = 'Gracias por tu pago';
       $('gLead').textContent = 'Tu pedido quedó confirmado. Ya empezamos a prepararlo para enviarlo a tu ciudad.'; $('gNext').hidden = false;
-      p = Object.assign({}, p, { numero: real.numero, total: real.total, fecha: real.fecha, items: real.items.map((i) => ({ title: i.nombre, quantity: i.cantidad, unit_price: i.precio_cop })) });
+      p = Object.assign({}, p, { numero: real.numero, descuento: real.descuento, envio: real.envio, total: real.total, fecha: real.fecha, items: real.items.map((i) => ({ title: i.nombre, quantity: i.cantidad, unit_price: i.precio_cop })) });
     }
   }
 
@@ -195,7 +195,7 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
   if (nombre) $('gTitle').textContent = 'Gracias por tu pago, ' + nombre;
   $('gNum').textContent = p.numero || q.get('payment_id') || '';
   try { $('gFecha').textContent = new Date(p.fecha || Date.now()).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
-  $('gItems').innerHTML = (p.items || []).map((i) => '<li><span>' + esc(i.title) + ' × ' + i.quantity + '</span><span>' + fmt(i.unit_price * i.quantity) + '</span></li>').join('') + '<li class="tot"><span>Total pagado</span><span>' + fmt(p.total) + '</span></li>';
+  $('gItems').innerHTML = (p.items || []).map((i) => '<li><span>' + esc(i.title) + ' × ' + i.quantity + '</span><span>' + fmt(i.unit_price * i.quantity) + '</span></li>').join('') + (p.descuento ? '<li><span>Descuento</span><span>-' + fmt(p.descuento) + '</span></li>' : '') + (p.envio ? '<li><span>Envío</span><span>' + fmt(p.envio) + '</span></li>' : '') + '<li class="tot"><span>Total pagado</span><span>' + fmt(p.total) + '</span></li>';
   if (c.direccion) $('gShip').innerHTML = 'Envío a <b>' + esc(c.nombre) + '</b>, ' + esc(c.direccion) + ', ' + esc(c.ciudad) + '.';
   $('gOrder').hidden = false;
   if (real && !real.correo_enviado) $('gMailTxt').closest('li').hidden = true;

@@ -6,10 +6,8 @@
    ===================================================================== */
 // ventas: false muestra solo el portafolio (sin precios, carrito ni pago).
 // precios: pesos colombianos por caja.
-// modoPrueba: true mientras Mercado Pago no esté conectado. El botón simula un pago aprobado y no cobra nada.
-// mercadoPago.checkout: dirección del servidor que crea el pago con la cuenta de Mercado Pago del Dr. Jhon.
-//   Recibe por POST {items, comprador, numero, descuento, envio} y responde {init_point}. El servidor debe
-//   volver a calcular precio, descuento y envío: lo que llega del navegador no es de fiar.
+// El servidor de pagos se conecta en assets/pagos.js. Mientras esté vacío, el botón simula un pago aprobado.
+// Con servidor, precios, promos y envío salen de Supabase (tablas catalogo y tienda) y lo de aquí es solo respaldo.
 // promos: descuento sobre el total según el número de cajas (vale la más alta que se cumpla).
 // envio.gratisDesde: número de cajas desde el que el envío es gratis.
 // envio.tarifas: valor en pesos por departamento, por ejemplo { "Caldas": 9000, "Bogotá D.C.": 14000 }.
@@ -19,8 +17,7 @@
 const TIENDA = {
   ventas: true,
   precios: { biometa: 265000, essenza: 265000, gulhel: 265000, "star-protect": 265000, prodermio: 265000 },
-  modoPrueba: true,
-  mercadoPago: { checkout: "" },
+  modoPrueba: !PAGOS.servidor,
   promos: [{ desde: 3, pct: 20 }, { desde: 2, pct: 10 }],
   envio: { gratisDesde: 2, tarifas: {}, otros: null },
   suscripcion: false,
@@ -99,17 +96,10 @@ const BAG = '<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>';
 const CHECK = '<path d="M5 12l5 5 9-10"/>';
 const FLECHA = '<path d="M5 12h14M13 6l6 6-6 6"/>';
 const CAMION = '<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>';
-const DEPTOS = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bolívar','Boyacá','Caldas','Caquetá','Casanare','Cauca','Cesar','Chocó','Córdoba','Cundinamarca','Guainía','Guaviare','Huila','La Guajira','Magdalena','Meta','Nariño','Norte de Santander','Putumayo','Quindío','Risaralda','San Andrés y Providencia','Santander','Sucre','Tolima','Valle del Cauca','Vaupés','Vichada'];
 
 /* ---------- Cuentas: descuento por cantidad y envío ---------- */
-const pctPara = (n) => { const p = TIENDA.promos.filter((x) => n >= x.desde).sort((a, b) => b.pct - a.pct)[0]; return p ? p.pct : 0; };
-function envioPara(n, depto) {
-  if (n >= TIENDA.envio.gratisDesde) return 0;
-  const t = TIENDA.envio.tarifas[depto];
-  return t != null ? t : (depto ? TIENDA.envio.otros : null); // null = por confirmar
-}
 function cuentas(items, depto) { // items: { id: cajas }
-  const ids = Object.keys(items).filter((k) => byId[k] && items[k] > 0);
+  const ids = Object.keys(items).filter((k) => byId[k] && items[k] > 0 && priceOf(k) != null);
   const n = ids.reduce((a, k) => a + items[k], 0);
   const subtotal = ids.reduce((a, k) => a + priceOf(k) * items[k], 0);
   const pct = pctPara(n), descuento = Math.round(subtotal * pct / 100);
@@ -202,17 +192,20 @@ async function pagar(e) {
   const items = c.ids.map((id) => ({ id: id, title: byId[id].name, quantity: cart[id], unit_price: priceOf(id), currency_id: 'COP' }));
   const numero = 'JS-' + Date.now().toString(36).toUpperCase().slice(-6);
   try { sessionStorage.setItem('pedidoJS', JSON.stringify({ numero: numero, items: items, pct: c.pct, descuento: c.descuento, envio: c.envio, total: c.total, comprador: comprador, fecha: new Date().toISOString() })); } catch (err) {}
-  const mp = TIENDA.mercadoPago || {};
   $('cSend').disabled = true;
   if (TIENDA.modoPrueba) { msg('Procesando pago de prueba...'); setTimeout(() => { location.href = 'gracias.html?prueba=1&collection_status=approved'; }, 900); return; }
-  if (!mp.checkout || c.envio == null) { $('cSend').disabled = false; msg('El pago en línea todavía no está disponible para este pedido. Inténtalo de nuevo más tarde.'); return; }
-  msg('Abriendo Mercado Pago...');
   try {
-    const r = await fetch(mp.checkout, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items, comprador: comprador, numero: numero, descuento: c.descuento, envio: c.envio }) });
-    const d = await r.json();
-    if (d && d.init_point) { location.href = d.init_point; return; }
-    throw new Error('sin init_point');
-  } catch (err) { $('cSend').disabled = false; msg('No pudimos abrir Mercado Pago. Intenta de nuevo en un momento.'); }
+    if (c.envio == null) { const x = new Error(); x.codigo = 'envio_por_confirmar'; throw x; }
+    msg('Abriendo Mercado Pago...');
+    const r = await pagosApi('crear', { items: c.ids.map((id) => ({ id: id, cantidad: cart[id] })), total_visto: c.total, comprador: Object.assign({ telefono: comprador.tel }, comprador) });
+    location.href = r.url;
+  } catch (err) {
+    $('cSend').disabled = false;
+    if (err.codigo === 'precio_cambio') { await cargarTienda(); msg('El valor se actualizó. Revisa el nuevo total antes de pagar.'); } else msg(pagosMensaje(err));
+  }
+}
+async function cargarTienda() {
+  try { await pagosTienda(); renderCart(); } catch (e) {}
 }
 
 /* ---------- Opiniones reales sobre la consulta (perfil de Doctoralia) ---------- */
@@ -279,6 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const q = new URLSearchParams(location.search);
   if ((q.get('collection_status') || q.get('status')) && TIENDA.ventas) { location.replace('gracias.html' + location.search); return; }
   montarCarrito(); renderCart();
+  if (PAGOS.servidor) cargarTienda();
   const prod = document.body.dataset.producto;
   if (prod) iniciarProducto(prod); else iniciarCatalogo();
 });

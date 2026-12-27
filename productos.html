@@ -407,7 +407,8 @@ const TIENDA = {
   // ventas: false muestra solo el portafolio (sin precios, carrito ni pago). Cambiar a true para vender.
   ventas: true,
   precios: { biometa: 265000, essenza: 265000, gulhel: 265000, "star-protect": 265000, prodermio: 265000 },
-  modoPrueba: !PAGOS.servidor
+  modoPrueba: !PAGOS.servidor,
+  promos: [], envio: { gratisDesde: 2, tarifas: {}, otros: null } // se reemplazan con los de Supabase al conectar
 };
 
 if (!TIENDA.ventas) document.documentElement.classList.add('solo');
@@ -590,6 +591,10 @@ $('modal').addEventListener('click', (e) => { if (e.target.closest('[data-close]
 // Carrito
 function units() { return Object.values(cart).reduce((a, b) => a + b, 0); }
 function total() { return Object.keys(cart).filter((k) => byId[k]).reduce((a, id) => a + (priceOf(id) || 0) * cart[id], 0); }
+// Con servidor: descuento por cajas y envío (null = tarifa por confirmar)
+const envioHoy = () => TIENDA.modoPrueba || !units() ? 0 : envioPara(units(), $('cDepto') ? $('cDepto').value : '');
+const descuentoHoy = () => Math.round(total() * pctPara(units()) / 100);
+const aPagar = () => total() - descuentoHoy() + (envioHoy() || 0);
 function renderCart() {
   const ids = Object.keys(cart).filter((k) => byId[k] && cart[k] > 0);
   $('cartN').textContent = units();
@@ -600,11 +605,11 @@ function renderCart() {
   $('cFoot').style.display = '';
   $('cList').innerHTML = ids.map((id) => { const p = byId[id]; return '<div class="line" style="--tint:' + p.tint + '"><div class="th"><img src="' + img(p.imgs[1]) + '" alt=""></div><div><h3>' + p.name + '</h3><small>' + (priceOf(id) != null ? fmt(priceOf(id)) + ' por caja' : 'Precio por confirmar') + '</small><div class="qty"><button type="button" data-q="-1" data-id="' + id + '" aria-label="Quitar una caja de ' + p.name + '">' + svg('<path d="M5 12h14"/>', null, 14) + '</button><output>' + cart[id] + '</output><button type="button" data-q="1" data-id="' + id + '" aria-label="Agregar una caja de ' + p.name + '">' + svg('<path d="M12 5v14M5 12h14"/>', null, 14) + '</button></div></div><button type="button" class="rm" data-rm="' + id + '" aria-label="Quitar ' + p.name + ' del carrito">' + svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', null, 18) + '</button></div>'; }).join('');
   const n = units();
-  $('cUnits').textContent = n === 1 ? '1 caja' : n + ' cajas';
+  $('cUnits').textContent = (n === 1 ? '1 caja' : n + ' cajas') + (descuentoHoy() ? ' · ' + pctPara(n) + ' % de descuento' : '');
   const allPriced = ids.every((id) => priceOf(id) != null);
-  $('cTotal').textContent = allPriced ? fmt(total()) : 'Total por confirmar';
+  $('cTotal').textContent = allPriced ? fmt(aPagar()) + (envioHoy() == null ? ' + envío' : '') : 'Total por confirmar';
   $('cTotal').style.fontSize = allPriced ? '' : '16px';
-  $('cSend').innerHTML = svg('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>', null, 18) + (allPriced ? 'Pagar ' + fmt(total()) + ' con Mercado Pago' : 'Pagar con Mercado Pago');
+  $('cSend').innerHTML = svg('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>', null, 18) + (allPriced ? 'Pagar ' + fmt(aPagar()) + ' con Mercado Pago' : 'Pagar con Mercado Pago');
   $('cPrueba').style.display = TIENDA.modoPrueba ? '' : 'none';
   mpState();
 }
@@ -646,9 +651,11 @@ $('cSend').onclick = async () => {
   try { sessionStorage.setItem('pedidoJS', JSON.stringify({ numero: numero, items: items, total: total(), comprador: comprador, fecha: new Date().toISOString() })); } catch (e) {}
   if (!TIENDA.modoPrueba) {
     if (ids.some((id) => priceOf(id) == null)) { msg('Uno de los productos no está disponible para pago en línea. Quítalo del carrito para continuar.'); return; }
+    if (!$('cDepto').value) { $('cDepto').focus(); msg('Elige tu departamento para calcular el envío.'); return; }
+    if (envioHoy() == null) { msg(pagosMensaje({ codigo: 'envio_por_confirmar' })); return; }
     $('cSend').disabled = true; msg('Abriendo Mercado Pago...');
     try {
-      const r = await pagosApi('crear', { items: ids.map((id) => ({ id: id, cantidad: cart[id] })), total_visto: total(), comprador: { nombre: comprador.nombre, correo: comprador.correo, telefono: comprador.tel, ciudad: comprador.ciudad, direccion: comprador.direccion } });
+      const r = await pagosApi('crear', { items: ids.map((id) => ({ id: id, cantidad: cart[id] })), total_visto: aPagar(), comprador: { departamento: $('cDepto').value, nombre: comprador.nombre, correo: comprador.correo, telefono: comprador.tel, ciudad: comprador.ciudad, direccion: comprador.direccion } });
       location.href = r.url;
     } catch (e) {
       $('cSend').disabled = false;
@@ -668,14 +675,16 @@ const h = location.hash.slice(1); if (byId[h]) setTimeout(() => openModal(h), 40
 renderCart(); applyFilters();
 async function cargarPrecios() {
   try {
-    const p = await pagosApi('precios');
-    TIENDA.precios = {};
-    Object.keys(p.items).forEach((id) => { if (p.items[id].tipo === 'producto') TIENDA.precios[id] = p.items[id].cop; });
+    await pagosTienda();
     document.querySelectorAll('.card').forEach((el) => { const v = el.querySelector('.price'); if (v) v.outerHTML = priceHTML(el.dataset.id); });
     renderCart(); applyFilters();
   } catch (e) {}
 }
-if (PAGOS.servidor) cargarPrecios();
+if (PAGOS.servidor) {
+  $('cCity').parentElement.insertAdjacentHTML('afterend', '<select id="cDepto" style="width:100%;padding:13px 14px;border:1.5px solid #ECE7DC;border-radius:14px;background:#fff;color:#22244E;font:inherit" aria-label="Departamento"><option value="">Departamento</option>' + DEPTOS.map((d) => '<option>' + d + '</option>').join('') + '</select>');
+  $('cDepto').addEventListener('change', renderCart);
+  cargarPrecios();
+}
 // Regreso desde Mercado Pago: productos.html?collection_status=approved
 (() => {
   const q = new URLSearchParams(location.search); const st = q.get('collection_status') || q.get('status');
