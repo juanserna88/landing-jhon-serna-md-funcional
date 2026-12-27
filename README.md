@@ -23,7 +23,7 @@ Las páginas comparten `assets/flujo.css` y `assets/flujo.js`. Todo lo que se ca
 - `pagoHabilitado` (en `PLANES`) y `modoPrueba`: solo cuentan mientras no haya servidor de pagos. El enlace anterior `plan=programa` abre `dv6`.
 - `whatsapp`: número de contacto con indicativo; vacío no muestra enlace.
 - `calendly.controlNutricion` y `calendly.controlEmocional`: agendas de control pendientes. Se abren con `agenda.html?plan=control&con=nutricion` y `&con=emocional`.
-- Los programas `dv3` y `dv6` están en `pagoHabilitado: false` hasta que el Dr. Jhon apruebe abrir el pago; la página de pago muestra el resumen sin dejar pagar.
+- Los programas `dv3` y `dv6` están en `pagoHabilitado: false` solo para el modo de prueba. Al conectar el servidor quedan a la venta; para impedirlo, poner `activo` en `false` en su fila de `catalogo`.
 
 ### Servidor de pagos
 

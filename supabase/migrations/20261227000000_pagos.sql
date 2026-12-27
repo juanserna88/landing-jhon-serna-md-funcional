@@ -16,11 +16,11 @@ insert into public.catalogo (id, tipo, nombre, usd, cop) values
   ('integral',     'servicio', 'Atención integral',            199,  null),
   ('dv3',          'servicio', 'Digestión Vital · 3 meses',    949,  null),
   ('dv6',          'servicio', 'Digestión Vital · 6 meses',    1999, null),
-  ('biometa',      'producto', 'Biometa',                      null, 265000),
-  ('essenza',      'producto', 'Essenza',                      null, 265000),
-  ('gulhel',       'producto', 'Gulhel',                       null, 265000),
-  ('star-protect', 'producto', 'Star Protect DK',              null, 265000),
-  ('prodermio',    'producto', 'Prodermio',                    null, 265000);
+  ('biometa',      'producto', 'Biometa',                      null, 264900),
+  ('essenza',      'producto', 'Essenza',                      null, 264900),
+  ('gulhel',       'producto', 'Gulhel',                       null, 264900),
+  ('star-protect', 'producto', 'Star Protect DK',              null, 264900),
+  ('prodermio',    'producto', 'Prodermio',                    null, 264900);
 
 -- Descuento por número de cajas y tarifas de envío por departamento (pesos).
 -- "otros" es la tarifa de los departamentos sin valor propio; null = por confirmar (no deja pagar).

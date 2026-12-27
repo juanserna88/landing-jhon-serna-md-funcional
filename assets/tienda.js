@@ -16,7 +16,7 @@
 // testimonios: opiniones reales de cada producto, con permiso: { biometa: [{ t: "...", n: "Nombre" }] }.
 const TIENDA = {
   ventas: true,
-  precios: { biometa: 265000, essenza: 265000, gulhel: 265000, "star-protect": 265000, prodermio: 265000 },
+  precios: { biometa: 264900, essenza: 264900, gulhel: 264900, "star-protect": 264900, prodermio: 264900 },
   modoPrueba: !PAGOS.servidor,
   promos: [{ desde: 3, pct: 20 }, { desde: 2, pct: 10 }],
   envio: { gratisDesde: 2, tarifas: {}, otros: null },
