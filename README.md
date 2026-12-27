@@ -19,20 +19,30 @@ Página de venta de los cuatro servicios del portafolio Digestión Vital: valora
 Las páginas comparten `assets/flujo.css` y `assets/flujo.js`. Todo lo que se cambia está en el bloque `CONFIG` al inicio de `assets/flujo.js`:
 
 - `calendly`: enlaces de Calendly de la consulta 1:1, la primera vez del programa y los controles.
-- `mercadoPago`: enlace de pago de cada servicio (vacío mientras no esté conectado).
 - `videoBienvenida`: enlace de YouTube, Vimeo o archivo `.mp4` para cada servicio.
-- `pagoHabilitado` (en `PLANES`): los programas `dv3` y `dv6` están en `false` hasta confirmar la profesional de psicología y coaching; la página de pago muestra el resumen sin dejar pagar. El enlace anterior `plan=programa` abre `dv6`.
-- `modoPrueba`: `true` mientras Mercado Pago no esté conectado; el botón simula un pago aprobado.
+- `pagoHabilitado` (en `PLANES`) y `modoPrueba`: solo cuentan mientras no haya servidor de pagos. El enlace anterior `plan=programa` abre `dv6`.
 
-### Al conectar Mercado Pago
+### Servidor de pagos
 
-1. En cada preferencia o link de pago, configurar las URL de regreso:
-   - Aprobado: `https://drjhonsernafuncional.com/agenda.html?plan=consulta` (o `plan=programa`)
-   - Pendiente: la misma URL de la agenda (la página muestra "pago en proceso")
-   - Rechazado: `https://drjhonsernafuncional.com/pago.html?plan=consulta&estado=fallido`
-   - Activar el regreso automático (`auto_return: approved`).
-2. Pegar el enlace de pago en `CONFIG.mercadoPago` y cambiar `modoPrueba` a `false`.
-3. La agenda lee el estado que Mercado Pago agrega a la URL (`collection_status`, `payment_id`). Para confirmar cada pago de forma segura hace falta además un servidor que reciba las notificaciones (webhook) de Mercado Pago.
+Usa Supabase y Mercado Pago Checkout Pro, con el mismo esquema de MedON. Todo está en `supabase/`:
+
+- `migrations/`: tablas `catalogo` (precios), `pedidos`, `pagos` y `trm`. Ninguna se puede leer desde la página.
+- `functions/pagos/`: da los precios en pesos, crea el pago, recibe los avisos de Mercado Pago y confirma cada pedido.
+
+Los servicios están en USD y se cobran en pesos con la TRM oficial del día (datos.gov.co). El paciente ve el valor en pesos antes de pagar y el enlace vence en 24 horas. La agenda solo se abre si el servidor confirma el pago en Mercado Pago.
+
+Para conectarlo, en la cuenta de Supabase del Dr. Jhon:
+
+1. Crear el proyecto, aplicar la migración y desplegar la función `pagos` con `verify_jwt` desactivado (ver `supabase/config.toml`).
+2. Guardar los secretos en Supabase, nunca en este repositorio, que es público:
+   - `MP_ACCESS_TOKEN`: credencial de la cuenta de Mercado Pago del Dr. Jhon.
+   - `RESEND_API_KEY`, `CORREO_REMITENTE` y `CORREO_AVISOS`: correos de confirmación al paciente y al Dr. Jhon. Sin ellos se cobra igual, pero no salen correos.
+3. Hacer una compra de prueba con credenciales y comprador de prueba de Mercado Pago.
+4. Pegar la dirección de la función en `servidor`, en `assets/pagos.js`. Desde ese momento la página cobra de verdad.
+
+Para cambiar un precio o suspender un servicio se edita su fila en `catalogo` (`usd`, `cop`, `activo`). Los precios en USD escritos en la landing y en `assets/flujo.js` se cambian aparte.
+
+El plan gratuito de Supabase pausa los proyectos con poca actividad durante 7 días; con el proyecto en pausa no se puede cobrar.
 
 ### Al agendar en Calendly
 
@@ -46,7 +56,7 @@ Al final de `index.html` está el bloque `ENLACES`: cada botón de compra de la 
 
 `productos.html` muestra los 5 productos de la línea Teambiotics con filtros, buscador y una ficha por producto. Las fotos están en `img/productos/`. La sección "Portafolio" de `index.html` lleva a esta página.
 
-Por ahora es solo portafolio: sin precios, carrito ni pago (`ventas: false` en el bloque `TIENDA` de `productos.html`). La página ya tiene listos el carrito y el pago con Mercado Pago (modo de prueba, precio de prueba de 100.000 por caja). Para activarlos: `ventas: true` y conectar el servidor de pago con la cuenta de Mercado Pago del Dr. Jhon.
+El carrito usa el mismo servidor de pagos. Con el servidor conectado, los precios salen de `catalogo`; mientras tanto funciona en modo de prueba. `ventas: false` en `TIENDA` deja la página solo como portafolio.
 
 ## Publicación
 

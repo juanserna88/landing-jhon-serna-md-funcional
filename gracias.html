@@ -147,15 +147,33 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
 </div>
 </footer>
 
+<script src="assets/pagos.js"></script>
 <script>
-(() => {
+(async () => {
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = (v) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(v).replace(/\s/g, '');
   const q = new URLSearchParams(location.search);
-  const st = q.get('collection_status') || q.get('status') || 'approved';
-  const prueba = q.get('prueba') === '1';
+  let st = q.get('collection_status') || q.get('status') || 'approved';
+  const prueba = !PAGOS.servidor && q.get('prueba') === '1';
   let p = null; try { p = JSON.parse(sessionStorage.getItem('pedidoJS') || 'null'); } catch (e) {}
+
+  // Con servidor, la confirmación la da el servidor y no la dirección de la página.
+  let real = null;
+  if (PAGOS.servidor) {
+    const sello = $('gSeal').innerHTML; $('gSeal').className = 'seal wait'; $('gSeal').innerHTML = '';
+    $('gEye').textContent = 'Un momento'; $('gTitle').textContent = 'Confirmando tu pago';
+    $('gLead').textContent = 'Esto toma unos segundos.'; $('gNext').hidden = true;
+    try { real = await pagosEstado(q.get('pedido'), st === 'approved'); }
+    catch (e) { $('gTitle').textContent = 'No pudimos consultar tu pago'; $('gLead').textContent = 'Si ya pagaste, no pagues de nuevo. Recarga esta página en un momento.'; return; }
+    st = real.estado === 'aprobado' ? 'approved' : real.estado === 'en_proceso' || (real.estado === 'pendiente' && ['approved', 'pending', 'in_process'].includes(st)) ? 'pending' : 'rejected';
+    if (st === 'approved') {
+      $('gSeal').className = 'seal'; $('gSeal').innerHTML = sello;
+      $('gEye').textContent = 'Pago confirmado'; $('gTitle').textContent = 'Gracias por tu pago';
+      $('gLead').textContent = 'Tu pedido quedó confirmado. Ya empezamos a prepararlo para enviarlo a tu ciudad.'; $('gNext').hidden = false;
+      p = Object.assign({}, p, { numero: real.numero, total: real.total, fecha: real.fecha, items: real.items.map((i) => ({ title: i.nombre, quantity: i.cantidad, unit_price: i.precio_cop })) });
+    }
+  }
 
   if (st === 'pending' || st === 'in_process') {
     $('gSeal').className = 'seal wait'; $('gSeal').innerHTML = '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
@@ -180,6 +198,7 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
   $('gItems').innerHTML = (p.items || []).map((i) => '<li><span>' + esc(i.title) + ' × ' + i.quantity + '</span><span>' + fmt(i.unit_price * i.quantity) + '</span></li>').join('') + '<li class="tot"><span>Total pagado</span><span>' + fmt(p.total) + '</span></li>';
   if (c.direccion) $('gShip').innerHTML = 'Envío a <b>' + esc(c.nombre) + '</b>, ' + esc(c.direccion) + ', ' + esc(c.ciudad) + '.';
   $('gOrder').hidden = false;
+  if (real && !real.correo_enviado) $('gMailTxt').closest('li').hidden = true;
   if (c.correo) $('gMailTxt').innerHTML = 'Te enviamos el resumen de tu pedido a <b>' + esc(c.correo) + '</b>. Si no lo ves, revisa la carpeta de correo no deseado.';
   if (c.tel) $('gWaTxt').innerHTML = 'Cuando la transportadora recoja tu pedido, te escribimos al <b>' + esc(c.tel) + '</b> con el número de guía para que sigas tu envío.';
 

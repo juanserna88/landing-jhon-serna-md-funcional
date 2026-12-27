@@ -5,20 +5,10 @@
    CONFIGURACIÓN: todo lo que se cambia está en este bloque.
    ===================================================================== */
 const CONFIG = {
-  // Mientras Mercado Pago no esté conectado, el botón de pago simula un pago
-  // aprobado para poder revisar el flujo completo. Cuando se conecte
-  // Mercado Pago, cambiar a false: la agenda solo se abrirá si Mercado Pago
-  // devuelve el pago como aprobado.
+  // Sin servidor de pagos (assets/pagos.js) el botón simula un pago aprobado
+  // para revisar el recorrido. Con servidor, esto no tiene efecto: la agenda
+  // solo se abre cuando el servidor confirma el pago en Mercado Pago.
   modoPrueba: true,
-
-  // Enlaces de pago de Mercado Pago (link de pago o init_point de Checkout Pro).
-  // Si quedan vacíos se usa el modo de prueba.
-  mercadoPago: {
-    consulta: "",
-    integral: "",
-    dv3: "",
-    dv6: ""
-  },
 
   // Agendas de Calendly del Dr. Jhon Serna.
   // Pendiente: enlaces propios para la atención integral (consulta con la
@@ -45,9 +35,8 @@ const CONFIG = {
 };
 
 /* ------------------------- Datos de cada servicio ------------------------- */
-// pagoHabilitado: false muestra el resumen pero no deja pagar. Los programas
-// Digestión Vital quedan así hasta confirmar la profesional de psicología y
-// coaching (nota del portafolio del 21 de diciembre de 2026).
+// pagoHabilitado solo cuenta en modo de prueba. Con el servidor de pagos
+// conectado, manda la columna "activo" de la tabla catalogo en Supabase.
 const PLANES = {
   consulta: {
     nombre: "Valoración personalizada 1:1",
@@ -181,16 +170,42 @@ function iniciarPago() {
   const est = (Q.get("estado") || Q.get("status") || Q.get("collection_status") || "").toLowerCase();
   if (["rejected", "failure", "fallido", "cancelled", "null"].includes(est)) $("#avisoFallo").hidden = false;
 
-  const conectado = !!CONFIG.mercadoPago[plan];
-  const habilitado = d.pagoHabilitado !== false;
-  if (!habilitado) {
+  const conectado = !!PAGOS.servidor;
+  let habilitado = conectado || d.pagoHabilitado !== false;
+  let totalCop = null;
+  const noDisponible = () => {
+    habilitado = false;
     const btnNo = $("#btnPagar");
     btnNo.disabled = true;
     $("#btnPagarTxt").textContent = "Pago disponible próximamente";
     const av = $("#avisoPrueba");
     av.innerHTML = "<strong>Inscripciones en preparación.</strong> El pago en línea de este programa se habilitará cuando el equipo confirme todos sus profesionales. Puedes empezar con la valoración personalizada o la atención integral.";
     av.classList.add("on");
-  } else if (!conectado && CONFIG.modoPrueba) $("#avisoPrueba").classList.add("on");
+  };
+  const mostrarCop = (cop, trm) => {
+    totalCop = cop;
+    texto("[data-plan-nota]", "Hoy: " + pesosCOP(cop) + (trm ? " · TRM $" + new Intl.NumberFormat("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(trm.valor) : ""));
+    texto(".total strong", pesosCOP(cop));
+    $("#btnPagarTxt").textContent = "Pagar " + pesosCOP(cop) + " con Mercado Pago";
+  };
+  const cargarPrecio = async () => {
+    const btn = $("#btnPagar");
+    btn.disabled = true;
+    $("#btnPagarTxt").textContent = "Consultando el valor en pesos…";
+    try {
+      const p = await pagosApi("precios");
+      if (!p.items[plan]) return noDisponible();
+      if (p.items[plan].cop == null) { const e = new Error(); e.codigo = "trm_no_disponible"; throw e; }
+      mostrarCop(p.items[plan].cop, p.trm);
+    } catch (e) {
+      $("#btnPagarTxt").textContent = "Reintentar";
+      avisoPago("No pudimos preparar el pago", e.codigo ? pagosMensaje(e) : "Revisa tu conexión e inténtalo de nuevo.");
+    }
+    btn.disabled = false;
+  };
+  if (conectado) cargarPrecio();
+  else if (!habilitado) noDisponible();
+  else if (CONFIG.modoPrueba) $("#avisoPrueba").classList.add("on");
 
   const form = $("#formPago");
   const validar = (el) => {
@@ -202,9 +217,10 @@ function iniciarPago() {
   $$("input[required]:not([type=checkbox])", form).forEach(el => el.addEventListener("blur", () => validar(el)));
   $$("input:not([type=checkbox])", form).forEach(el => el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") validar(el); }));
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!habilitado) return;
+    if (conectado && totalCop == null) { $("#avisoFallo").hidden = true; return cargarPrecio(); }
     const campos = $$("input[required]:not([type=checkbox])", form);
     const malos = campos.filter(el => !validar(el));
     const acepto = $("#acepto");
@@ -225,8 +241,22 @@ function iniciarPago() {
     $("#btnPagarTxt").textContent = conectado ? "Abriendo Mercado Pago…" : "Procesando pago de prueba…";
 
     if (conectado) {
-      // Integración real: Mercado Pago devuelve a agenda.html con el estado del pago
-      location.href = CONFIG.mercadoPago[plan];
+      try {
+        const r = await pagosApi("crear", {
+          plan, total_visto: totalCop,
+          comprador: { nombre: $("#nombre").value, correo: $("#correo").value, telefono: $("#indicativo").value + " " + $("#whatsapp").value }
+        });
+        location.href = r.url;
+      } catch (err) {
+        btn.disabled = false; btn.classList.remove("cargando");
+        if (err.codigo === "precio_cambio") {
+          mostrarCop(err.datos.total);
+          avisoPago("El valor en pesos cambió", "La tasa de cambio se actualizó. El nuevo total es " + pesosCOP(err.datos.total) + ". Si estás de acuerdo, continúa con el pago.");
+        } else {
+          $("#btnPagarTxt").textContent = "Pagar " + pesosCOP(totalCop) + " con Mercado Pago";
+          avisoPago("No pudimos abrir el pago", pagosMensaje(err));
+        }
+      }
     } else if (CONFIG.modoPrueba) {
       setTimeout(() => { location.href = "agenda.html?plan=" + plan + "&status=approved&prueba=1"; }, 1400);
     } else {
@@ -236,6 +266,13 @@ function iniciarPago() {
     }
   });
   enlacesPie();
+}
+function avisoPago(titulo, detalle) {
+  const a = $("#avisoFallo");
+  a.hidden = false;
+  $(".e-t", a).textContent = titulo;
+  $("#avisoFalloTxt").textContent = detalle;
+  a.scrollIntoView({ block: "center" });
 }
 function alertaPagoNoDisponible() {
   const a = $("#avisoFallo");
@@ -266,6 +303,7 @@ function iniciarAgenda() {
   }
 
   pasos(2);
+  if (PAGOS.servidor) { enlacesPie(); return agendaVerificada(plan, d); }
   const aprobado = d.pagoHabilitado !== false && (est === "approved" || (CONFIG.modoPrueba && (esPrueba || !est)));
   if (aprobado) {
     pintarEstado(caja, "ok", "Pago confirmado",
@@ -286,6 +324,38 @@ function iniciarAgenda() {
     $("#btnReintentar").href = "pago.html?plan=" + plan;
   }
   enlacesPie();
+}
+
+// Con servidor: la dirección de la página no prueba nada, decide el servidor.
+async function agendaVerificada(plan, d) {
+  const caja = $("#estado");
+  const pedido = Q.get("pedido");
+  const cerrar = (tipo, titulo, detalle) => {
+    pintarEstado(caja, tipo, titulo, detalle);
+    $("#accionesEstado").hidden = false;
+    $("#btnReintentar").href = "pago.html?plan=" + plan;
+  };
+  $("#bloqueAgenda").hidden = true;
+  if (!pedido) return cerrar("mal", "Primero confirma tu pago", "Para elegir tu cita primero realiza el pago de " + d.nombre + ". Si ya pagaste, abre el enlace del correo de confirmación.");
+  pintarEstado(caja, "pend", "Confirmando tu pago", "Esto toma unos segundos.");
+  let p;
+  try { p = await pagosEstado(pedido, Q.get("collection_status") === "approved"); }
+  catch (e) {
+    cerrar("pend", "No pudimos consultar tu pago", "Si ya pagaste, no pagues de nuevo. Recarga esta página en un momento.");
+    $("#btnReintentar").href = location.href; $("#btnReintentar").textContent = "Volver a consultar";
+    return;
+  }
+  if (p.tipo !== "servicio") return cerrar("mal", "Este pedido no incluye una cita", "El pago corresponde a productos.");
+  if (p.plan !== plan) { location.replace("agenda.html?plan=" + p.plan + "&pedido=" + encodeURIComponent(pedido)); return; }
+  if (p.estado === "aprobado") {
+    pintarEstado(caja, "ok", "Pago confirmado", "Recibimos tu pago de " + pesosCOP(p.total) + " por " + d.nombre + ". Ahora elige tu cita.", "Pedido " + p.numero + " · Referencia de pago: " + p.referencia);
+    $("#bloqueAgenda").hidden = false;
+    abrirCalendly(plan);
+  } else if (p.estado === "en_proceso" || (p.estado === "pendiente" && ["approved", "pending", "in_process"].includes(Q.get("collection_status")))) {
+    cerrar("pend", "Tu pago está en proceso", "Mercado Pago aún no confirma el pago. No pagues de nuevo: guarda esta página y vuelve a abrirla cuando se apruebe para elegir tu cita. Si pagaste en efectivo puede tardar.");
+    $("#btnReintentar").href = location.href; $("#btnReintentar").textContent = "Volver a consultar";
+  } else if (p.estado === "devuelto") cerrar("mal", "Este pago fue devuelto", "Para agendar necesitas un nuevo pago.");
+  else cerrar("mal", "El pago no se completó", "Mercado Pago no aprobó el pago. Puedes intentarlo de nuevo con otro medio.");
 }
 
 function pintarEstado(caja, tipo, titulo, detalle, ref) {

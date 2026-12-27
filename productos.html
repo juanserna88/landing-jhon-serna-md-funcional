@@ -398,27 +398,16 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
 
 <div class="toast" id="toast" role="status" aria-live="polite"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i><span id="toastT"></span></div>
 
+<script src="assets/pagos.js"></script>
 <script>
 // ===== CONFIGURACIÓN DE LA TIENDA =====
-// Para activar la venta: ventas: true, y conectar Mercado Pago (ver modoPrueba y mercadoPago abajo).
-// precios: valor en pesos colombianos por caja (100.000 es un precio de prueba).
-// modoPrueba: true mientras Mercado Pago no esté conectado. El botón simula un pago aprobado y no cobra nada.
-// mercadoPago.checkout: dirección del servidor que crea el pago de Checkout Pro con la cuenta de Mercado Pago
-//   del Dr. Jhon. Recibe por POST {items:[{id,title,quantity,unit_price}], comprador:{...}} y responde {init_point}.
-//   Es la opción para carritos con varios productos.
-// mercadoPago.links: link de pago de Mercado Pago de cada producto (una caja). Se usa cuando el carrito
-//   tiene un solo producto y una sola caja y no hay servidor.
-// La confirmación de cada pago la envía Mercado Pago al correo de la cuenta que recibe el dinero,
-// así que el servidor o los links deben ser de la cuenta de Mercado Pago del Dr. Jhon.
+// El servidor de pagos se conecta en assets/pagos.js. Mientras esté vacío, el botón simula un pago.
+// Con servidor, los precios y los productos disponibles salen de la tabla catalogo de Supabase.
 const TIENDA = {
   // ventas: false muestra solo el portafolio (sin precios, carrito ni pago). Cambiar a true para vender.
   ventas: true,
   precios: { biometa: 265000, essenza: 265000, gulhel: 265000, "star-protect": 265000, prodermio: 265000 },
-  modoPrueba: true,
-  mercadoPago: {
-    checkout: "",
-    links: { biometa: "", essenza: "", gulhel: "", "star-protect": "", prodermio: "" }
-  }
+  modoPrueba: !PAGOS.servidor
 };
 
 if (!TIENDA.ventas) document.documentElement.classList.add('solo');
@@ -655,19 +644,19 @@ $('cSend').onclick = async () => {
   const resumen = items.map((i) => '<li>' + i.title + ' x' + i.quantity + '</li>').join('') + '<li><b>Total: ' + fmt(total()) + '</b></li>';
   const numero = 'JS-' + Date.now().toString(36).toUpperCase().slice(-6);
   try { sessionStorage.setItem('pedidoJS', JSON.stringify({ numero: numero, items: items, total: total(), comprador: comprador, fecha: new Date().toISOString() })); } catch (e) {}
-  const mp = TIENDA.mercadoPago || {};
-  if (!TIENDA.modoPrueba && mp.checkout) {
+  if (!TIENDA.modoPrueba) {
+    if (ids.some((id) => priceOf(id) == null)) { msg('Uno de los productos no está disponible para pago en línea. Quítalo del carrito para continuar.'); return; }
     $('cSend').disabled = true; msg('Abriendo Mercado Pago...');
     try {
-      const r = await fetch(mp.checkout, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items, comprador: comprador, numero: numero }) });
-      const d = await r.json();
-      if (d && d.init_point) { location.href = d.init_point; return; }
-      throw new Error('sin init_point');
-    } catch (e) { $('cSend').disabled = false; msg('No pudimos abrir Mercado Pago. Intenta de nuevo en un momento.'); return; }
+      const r = await pagosApi('crear', { items: ids.map((id) => ({ id: id, cantidad: cart[id] })), total_visto: total(), comprador: { nombre: comprador.nombre, correo: comprador.correo, telefono: comprador.tel, ciudad: comprador.ciudad, direccion: comprador.direccion } });
+      location.href = r.url;
+    } catch (e) {
+      $('cSend').disabled = false;
+      if (e.codigo === 'precio_cambio') { await cargarPrecios(); msg('El precio se actualizó. Revisa el nuevo total antes de pagar.'); }
+      else msg(pagosMensaje(e));
+    }
+    return;
   }
-  const link = mp.links && ids.length === 1 && cart[ids[0]] === 1 ? mp.links[ids[0]] : '';
-  if (!TIENDA.modoPrueba && link) { location.href = link; return; }
-  if (!TIENDA.modoPrueba) { msg('Por ahora el pago en línea acepta una caja por pedido. Deja una sola caja en el carrito o escríbenos para coordinar.'); return; }
   $('cSend').disabled = true; msg('Procesando pago de prueba...');
   setTimeout(() => { cart = {}; save(); location.href = 'gracias.html?prueba=1&collection_status=approved'; }, 900);
 };
@@ -677,6 +666,16 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if ($('m
 const h = location.hash.slice(1); if (byId[h]) setTimeout(() => openModal(h), 400);
 
 renderCart(); applyFilters();
+async function cargarPrecios() {
+  try {
+    const p = await pagosApi('precios');
+    TIENDA.precios = {};
+    Object.keys(p.items).forEach((id) => { if (p.items[id].tipo === 'producto') TIENDA.precios[id] = p.items[id].cop; });
+    document.querySelectorAll('.card').forEach((el) => { const v = el.querySelector('.price'); if (v) v.outerHTML = priceHTML(el.dataset.id); });
+    renderCart(); applyFilters();
+  } catch (e) {}
+}
+if (PAGOS.servidor) cargarPrecios();
 // Regreso desde Mercado Pago: productos.html?collection_status=approved
 (() => {
   const q = new URLSearchParams(location.search); const st = q.get('collection_status') || q.get('status');

@@ -1,0 +1,4 @@
+# Mercado Pago y la página llaman a la función sin sesión de usuario.
+# La función valida cada pago consultándolo en Mercado Pago.
+[functions.pagos]
+verify_jwt = false
