@@ -215,6 +215,10 @@ async function estado(b: Obj) {
     // Por si el aviso de Mercado Pago se demora o se pierde
     try { await procesarOrden(pedido.mp_orden_id); } catch (e) { console.error('conciliación', id, e); }
     pedido = await rpc('jsf_pedido', { p_id: id });
+  } else if (pedido.estado === 'aprobado' && !pedido.correo_enviado_at) {
+    // Si el correo falló al aprobarse el pago, se reintenta cuando la persona vuelve a su enlace
+    await correos(pedido);
+    pedido = await rpc('jsf_pedido', { p_id: id });
   }
   // Sin datos personales: quien tenga el enlace solo ve la compra.
   return {
