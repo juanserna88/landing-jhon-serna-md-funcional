@@ -30,7 +30,7 @@ Las páginas comparten `assets/flujo.css` y `assets/flujo.js`. Todo lo que se ca
 Usa Supabase y Mercado Pago Checkout Pro (API de Orders). Todo está en `supabase/`:
 
 - `migrations/`: tablas `catalogo` (precios), `tienda` (descuentos y envío), `pedidos`, `pagos` y `trm`. Ninguna se puede leer desde la página.
-- `functions/pagos/`: da los precios en pesos, crea el pago, recibe los avisos de Mercado Pago y confirma cada pedido. `correo-bienvenida.js` arma el correo que recibe el paciente; ahí se completan el WhatsApp y los enlaces de controles.
+- `functions/pagos/`: en Supabase queda instalado un archivo corto que importa `index.ts` de una versión fija de este repositorio (la del commit que aparece en su dirección). Para actualizar el servidor se sube el cambio y se vuelve a instalar con el commit nuevo. da los precios en pesos, crea el pago, recibe los avisos de Mercado Pago y confirma cada pedido. `correo-bienvenida.js` arma el correo que recibe el paciente; ahí se completan el WhatsApp y los enlaces de controles.
 
 Los servicios están en USD y se cobran en pesos con la TRM oficial del día (datos.gov.co). El paciente ve el valor en pesos antes de pagar y el enlace vence en 24 horas. La agenda solo se abre si el servidor confirma el pago en Mercado Pago.
 

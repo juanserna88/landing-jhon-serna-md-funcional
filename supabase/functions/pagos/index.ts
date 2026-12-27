@@ -139,7 +139,7 @@ async function crear(b: Obj) {
 
   const regreso = esServicio ? `${SITIO}/agenda.html?plan=${b.plan}&pedido=${pedido.id}` : `${SITIO}/gracias.html?pedido=${pedido.id}`;
   const [nombre, ...apellidos] = comprador.nombre.split(' ');
-  const monto = total.toFixed(2);
+  const monto = String(total); // en pesos colombianos Mercado Pago no acepta decimales
   const r = await mp('/v1/orders', {
     method: 'POST',
     headers: { 'X-Idempotency-Key': pedido.id },
