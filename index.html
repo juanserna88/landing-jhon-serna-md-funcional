@@ -577,6 +577,30 @@ h1,h2,h3{text-wrap:balance}
 .faq-g.g2,.faq-g.g4{color:var(--agua)}.faq details{border-color:#E2DCCB}.faq details{background:#F3F8FE;border-color:var(--cielo-l)}
 .faq .g2~details{background:#EDF6F5;border-color:var(--agua-l)}.faq .g3~details{background:#F3F8FE;border-color:var(--cielo-l)}.faq .g4~details{background:#EDF6F5;border-color:var(--agua-l)}
 .faq details[open]{background:#FFFFFF !important}
+/* ===== Preguntas que se muestran al bajar (27 dic 2026). Sin script o con movimiento reducido se ven todas, quietas. ===== */
+.qz .q1{--t:#00319D;--tc:#E6EFFB}.qz .q2{--t:#17706F;--tc:#E1F0EF}.qz .q3{--t:#3E5BAE;--tc:#DFE8F8}.qz .q4{--t:#22244E;--tc:#DCE3F2}.qz .q5{--t:#17706F;--tc:#E1F0EF}
+.qz-l{border:0;display:grid;gap:16px}
+.qz-l li:nth-child(n){border:0;border-radius:20px;padding:26px 26px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;align-items:center;background:var(--tc);color:var(--navy);cursor:default}
+.qz-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#FFFFFF;color:var(--t)}.qz-ic svg{width:30px;height:30px}
+.qz-f{display:flex;align-items:center;gap:18px;margin-top:26px}.qz-f img{display:none;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 18%;flex:none;box-shadow:0 0 0 4px var(--agua-l)}
+.qz-f b{display:inline}
+.qz-v{position:relative;width:min(280px,38vh);aspect-ratio:1;margin-top:34px;border-radius:50%;background:var(--tc,#E6EFFB);display:none}
+.qz-r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.qz-r circle{fill:none;stroke:#FFFFFF;stroke-width:7}
+.qz-r .qz-a{stroke:var(--t,#00319D);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--av,0));transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1),stroke .5s}
+.qz-d{position:absolute;inset:25%;width:50%;height:50%;color:var(--t);opacity:0;transform:scale(.6) rotate(-14deg);transition:opacity .45s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+img.qz-d{inset:8%;width:84%;height:84%;border-radius:50%;object-fit:cover;object-position:center 18%}
+.qz-v[data-q="1"] .qz-d.q1,.qz-v[data-q="2"] .qz-d.q2,.qz-v[data-q="3"] .qz-d.q3,.qz-v[data-q="4"] .qz-d.q4,.qz-v[data-q="5"] .qz-d.q5{opacity:1;transform:none}
+.qz-v[data-q="1"]{--t:#00319D;--tc:#E6EFFB}.qz-v[data-q="2"],.qz-v[data-q="5"]{--t:#17706F;--tc:#D3E9E7}.qz-v[data-q="3"]{--t:#3E5BAE;--tc:#DFE8F8}.qz-v[data-q="4"]{--t:#22244E;--tc:#D3DDF1}
+.qz.vivo .qz-v{transition:background-color .5s}
+.qz.vivo .qz-l li{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1),background-color .45s,color .45s,box-shadow .45s}
+.qz.vivo .qz-ic{transition:transform .6s cubic-bezier(.2,.9,.25,1.25)}
+.qz.vivo .qz-f{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.qz.vivo .qz-l li:not(.ve){opacity:0;transform:translateY(60px) scale(.96)}.qz.vivo .qz-f:not(.ve){opacity:0;transform:translateY(40px)}
+.qz.vivo .qz-l li.act{background:var(--t);color:#FFFFFF;box-shadow:0 18px 36px rgba(34,36,78,.2);transform:scale(1.02)}
+.qz.vivo .qz-l li.act .qz-ic{transform:scale(1.1)}
+@media (min-width:861px){.qz.vivo .qz-p,.qz.quieto .qz-p{position:sticky;top:118px}.qz.vivo .qz-v,.qz.quieto .qz-v{display:block}.qz.vivo .qz-l{gap:20px}.qz.vivo .qz-l li:nth-child(n){min-height:92px;padding:30px 28px}}
+@media (max-width:860px){.qz-f img{display:block}.qz-l li:nth-child(n){padding:22px 18px;gap:16px}}
+@media (prefers-reduced-motion:reduce){.qz *{transition:none !important}}
 </style>
 </head>
 <body>
@@ -640,16 +664,26 @@ h1,h2,h3{text-wrap:balance}
 <div><h3>Mi experiencia como paciente inspira mi práctica médica.</h3><p>Conoce nuestras consultas individuales y programas de acompañamiento integral Digestión Vital.</p><p class="cupo">Cupos limitados por mes</p></div>
 <a href="#servicios" class="btn btn-w">Explora nuestras modalidades de atención<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
-<div class="qz">
+<div class="qz" id="qz">
+<div class="qz-p">
 <h2 class="rv sec-h2">Ahora quiero preguntarte algo.</h2>
-<div class="rv">
+<div class="qz-v" aria-hidden="true">
+<svg class="qz-r" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95"/><circle class="qz-a" cx="100" cy="100" r="95" pathLength="100"/></svg>
+<svg class="qz-d q1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2.4"/><path d="M3.2 4v4.2a1.3 1.3 0 0 0 2.6 0V4M4.5 9.5V20M20 20V4c-1.6 1-2.2 3-2.2 5.2 0 1.6.6 2.8 2.2 2.8"/></svg>
+<svg class="qz-d q2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+<svg class="qz-d q3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3v4.2c0 2-1 3-2.6 4.4C5 13.200 4 14.700 4 16.600 4 19.400 6.200 21 9 21c6.200 0 11-3.900 11-10.300C20 7.700 18.300 6 16.200 6c-2 0-3.200 1.300-3.200 3.200V3"/><path d="M8 16.500c2.800.6 5.800-.6 7.500-3"/></svg>
+<svg class="qz-d q4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.600 4.500 5.400V12c0 4.700 3.200 7.800 7.500 9.400 4.300-1.600 7.500-4.700 7.500-9.400V5.400z"/><path d="M7.500 12.200h2l1.600-3.400 2.100 6 1.500-2.600h1.800"/></svg>
+<img class="qz-d q5" src="img/dr-sonriendo.jpg" alt="" loading="lazy" decoding="async">
+</div>
+</div>
+<div>
 <ul class="qz-l">
-<li>¿Hace cuánto tiempo no disfrutas de una comida sin preocuparte por cómo te vas a sentir después?</li>
-<li>¿Has consultado a diferentes médicos, recibido múltiples tratamientos y, a pesar de todo, sigues sin sentirte bien?</li>
-<li>¿Has normalizado vivir con molestias digestivas, inflamación abdominal o restricciones alimentarias?</li>
-<li>¿O quizás estás enfrentando una enfermedad autoinmune y quieres comprender mejor qué está sucediendo en tu organismo?</li>
+<li class="q1"><span class="qz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2.4"/><path d="M3.2 4v4.2a1.3 1.3 0 0 0 2.6 0V4M4.5 9.5V20M20 20V4c-1.6 1-2.2 3-2.2 5.2 0 1.6.6 2.8 2.2 2.8"/></svg></span><span>¿Hace cuánto tiempo no disfrutas de una comida sin preocuparte por cómo te vas a sentir después?</span></li>
+<li class="q2"><span class="qz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span><span>¿Has consultado a diferentes médicos, recibido múltiples tratamientos y, a pesar de todo, sigues sin sentirte bien?</span></li>
+<li class="q3"><span class="qz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3v4.2c0 2-1 3-2.6 4.4C5 13.200 4 14.700 4 16.600 4 19.400 6.200 21 9 21c6.200 0 11-3.900 11-10.300C20 7.700 18.300 6 16.200 6c-2 0-3.200 1.300-3.200 3.200V3"/><path d="M8 16.500c2.800.6 5.800-.6 7.500-3"/></svg></span><span>¿Has normalizado vivir con molestias digestivas, inflamación abdominal o restricciones alimentarias?</span></li>
+<li class="q4"><span class="qz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.600 4.500 5.400V12c0 4.700 3.200 7.800 7.500 9.400 4.300-1.600 7.500-4.700 7.500-9.400V5.400z"/><path d="M7.500 12.200h2l1.600-3.400 2.100 6 1.500-2.600h1.800"/></svg></span><span>¿O quizás estás enfrentando una enfermedad autoinmune y quieres comprender mejor qué está sucediendo en tu organismo?</span></li>
 </ul>
-<p class="qz-f">Sé lo frustrante que puede llegar a ser. <b>Porque yo también estuve en tu lugar.</b></p>
+<p class="qz-f q5"><img src="img/dr-sonriendo.jpg" alt="" loading="lazy" decoding="async"><span>Sé lo frustrante que puede llegar a ser. <b>Porque yo también estuve en tu lugar.</b></span></p>
 </div>
 </div>
 <div class="causa">
@@ -1094,6 +1128,45 @@ if ('IntersectionObserver' in window) {
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 }
+// Preguntas al visitante: cada una aparece al bajar y se enciende al pasar por el centro (o al tocarla)
+(function () {
+  const qz = document.getElementById('qz');
+  if (!qz) return;
+  const v = qz.querySelector('.qz-v'), items = [...qz.querySelectorAll('.qz-l li'), qz.querySelector('.qz-f')];
+  const quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (quieto || !('IntersectionObserver' in window)) { v.dataset.q = 5; v.style.setProperty('--av', 100); qz.classList.add('quieto'); return; }
+  let act = -1, raf = 0;
+  const encender = (n) => {
+    if (n === act) return;
+    act = n;
+    items.forEach((el, i) => el.classList.toggle('act', i === n));
+    v.dataset.q = n + 1; v.style.setProperty('--av', Math.min(100, (n + 1) * 25));
+  };
+  const mirar = () => {
+    raf = 0;
+    const alto = window.innerHeight, foco = alto * .56, caja = qz.getBoundingClientRect();
+    if (caja.bottom < 0) items.forEach((el) => el.classList.add('ve'));
+    if (caja.top > alto || caja.bottom < 0) return;
+    let mejor = 0, d = Infinity;
+    items.forEach((el, i) => {
+      const r = el.getBoundingClientRect(), x = Math.abs((r.top + r.bottom) / 2 - foco);
+      if (r.top < alto * .86) el.classList.add('ve');
+      if (x < d) { d = x; mejor = i; }
+    });
+    encender(mejor);
+  };
+  const pedir = () => { if (!raf) raf = requestAnimationFrame(mirar); };
+  mirar(); encender(Math.max(0, act));
+  qz.classList.add('vivo');
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  items.forEach((el, i) => {
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') encender(i); });
+    el.addEventListener('click', () => encender(i));
+    // Si algo la salta (enlace directo, buscador del navegador), igual se muestra
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { el.classList.add('ve'); o.disconnect(); } }, { threshold: .35 }).observe(el);
+  });
+})();
 // Foto progresiva del proceso
 (function () {
   const pg = document.getElementById('pg'), range = document.getElementById('pgRange');
