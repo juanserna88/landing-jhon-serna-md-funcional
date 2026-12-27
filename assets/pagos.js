@@ -1,13 +1,7 @@
 /* Conexión con el servidor de pagos (Supabase + Mercado Pago).
-   servidor vacío: la página sigue en modo de prueba y no cobra nada.
-   Para cobrar: "https://REFERENCIA.supabase.co/functions/v1/pagos" */
-const PAGOS = { servidor: "" };
-/* Ensayo: abrir cualquier página con ?ensayo=1 conecta el servidor solo en esa
-   pestaña, para hacer compras de prueba antes de abrir los pagos a todos. */
-try {
-  if (new URLSearchParams(location.search).get("ensayo") === "1") sessionStorage.setItem("jsf_ensayo", "1");
-  if (sessionStorage.getItem("jsf_ensayo") === "1") PAGOS.servidor = "https://ixubupfghimixhtiftgd.supabase.co/functions/v1/pagos";
-} catch (e) {}
+   Con esta dirección los pagos son REALES para todos los visitantes.
+   Dejar servidor vacío ("") vuelve la página al modo de prueba, sin cobros. */
+const PAGOS = { servidor: "https://ixubupfghimixhtiftgd.supabase.co/functions/v1/pagos" };
 
 async function pagosApi(ruta, datos) {
   const r = await fetch(PAGOS.servidor + "/" + ruta, datos
