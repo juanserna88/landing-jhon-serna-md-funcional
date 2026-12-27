@@ -1,6 +1,6 @@
 # Landing page · Dr. Jhon Serna · Medicina Funcional
 
-Página de venta de los cuatro servicios del portafolio Digestión Vital: valoración personalizada 1:1 (USD 95), atención integral con nutrición (USD 145) y programas Digestión Vital de 3 meses (USD 850) y 6 meses (USD 1.450).
+Página de venta de los cuatro servicios del portafolio Digestión Vital: valoración personalizada 1:1 (USD 99), atención integral con nutrición (USD 199) y programas Digestión Vital de 3 meses (USD 949) y 6 meses (USD 1.999).
 
 ## Estructura
 
@@ -21,6 +21,9 @@ Las páginas comparten `assets/flujo.css` y `assets/flujo.js`. Todo lo que se ca
 - `calendly`: enlaces de Calendly de la consulta 1:1, la primera vez del programa y los controles.
 - `videoBienvenida`: enlace de YouTube, Vimeo o archivo `.mp4` para cada servicio.
 - `pagoHabilitado` (en `PLANES`) y `modoPrueba`: solo cuentan mientras no haya servidor de pagos. El enlace anterior `plan=programa` abre `dv6`.
+- `whatsapp`: número de contacto con indicativo; vacío no muestra enlace.
+- `calendly.controlNutricion` y `calendly.controlEmocional`: agendas de control pendientes. Se abren con `agenda.html?plan=control&con=nutricion` y `&con=emocional`.
+- Los programas `dv3` y `dv6` están en `pagoHabilitado: false` hasta que el Dr. Jhon apruebe abrir el pago; la página de pago muestra el resumen sin dejar pagar.
 
 ### Servidor de pagos
 
@@ -56,9 +59,13 @@ Al final de `index.html` está el bloque `ENLACES`: cada botón de compra de la 
 
 ## Portafolio de productos
 
-`productos.html` muestra los 5 productos de la línea Teambiotics con filtros, buscador y una ficha por producto. Las fotos están en `img/productos/`. La sección "Portafolio" de `index.html` lleva a esta página.
+- `productos.html`: catálogo con filtros y buscador.
+- `biometa.html`, `gulhel.html`, `essenza.html`, `star-protect.html`, `prodermio.html`: una página por producto, para la publicidad.
+- `assets/tienda.js` y `assets/tienda.css`: datos de los productos, precios, promociones, carrito y estilos. Todas las páginas de la tienda los comparten.
 
 El carrito usa el mismo servidor de pagos. Con el servidor conectado, los precios salen de `catalogo`; mientras tanto funciona en modo de prueba. `ventas: false` en `TIENDA` deja la página solo como portafolio.
+
+En el bloque `TIENDA` de `assets/tienda.js` se cambian los precios de respaldo, las promociones (2 cajas 10 %, 3 o más 20 %), el envío (gratis desde 2 cajas), la suscripción mensual (`suscripcion: false`) y los testimonios de cada producto.
 
 ## Publicación
 

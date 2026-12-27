@@ -18,7 +18,11 @@ const CONFIG = {
     integral: "https://calendly.com/drjhonsernafuncional/consulta-de-1era-vez-1a1",
     dv3:      "https://calendly.com/drjhonsernafuncional/primera-vez-programa",
     dv6:      "https://calendly.com/drjhonsernafuncional/primera-vez-programa",
-    control:  "https://calendly.com/drjhonsernafuncional/consulta-control-programa"
+    control:  "https://calendly.com/drjhonsernafuncional/consulta-control-programa",
+    // Controles con cada profesional (enlaces pendientes, enero de 2027).
+    // Se abren con agenda.html?plan=control&con=nutricion y &con=emocional.
+    controlNutricion: "",
+    controlEmocional: ""
   },
 
   // Video de bienvenida: enlace de YouTube, Vimeo o un archivo .mp4.
@@ -29,6 +33,10 @@ const CONFIG = {
     dv3: "",
     dv6: ""
   },
+
+  // WhatsApp de contacto para dudas, con indicativo y sin signos: "573001234567".
+  // Vacío: no se muestra ningún enlace.
+  whatsapp: "",
 
   terminos: "#",
   privacidad: "#"
@@ -41,14 +49,13 @@ const PLANES = {
   consulta: {
     nombre: "Valoración personalizada 1:1",
     tipo: "Medicina funcional",
-    precio: "USD 95",
+    precio: "USD 99",
     nota: "Pago único",
     incluye: [
       "1 consulta de medicina funcional con el Dr. Jhon Serna",
       "Valoración integral de historia clínica, síntomas y hábitos",
       "Estrategia terapéutica individualizada basada en evidencia",
-      "Envío de guía de alimentación",
-      "Plan de alimentación estructurado por la médica nutrióloga (sin consulta individual con la nutrióloga)"
+      "Envío de guía de alimentación"
     ],
     agenda: "Elige el día y la hora de tu consulta",
     otro: "integral", otroTexto: "¿Prefieres sumar la consulta con la médica nutrióloga?",
@@ -57,7 +64,7 @@ const PLANES = {
   integral: {
     nombre: "Atención integral",
     tipo: "Medicina + nutrición funcional",
-    precio: "USD 145",
+    precio: "USD 199",
     nota: "Pago único",
     incluye: [
       "1 consulta de medicina funcional",
@@ -73,37 +80,37 @@ const PLANES = {
   dv3: {
     nombre: "Digestión Vital · 3 meses",
     tipo: "Acompañamiento multidisciplinario",
-    precio: "USD 850",
+    precio: "USD 949",
     nota: "Valor total · 8 consultas individuales",
     incluye: [
       "3 consultas de medicina funcional (una al mes)",
       "3 consultas con la médica nutrióloga (una al mes)",
-      "2 consultas de psicología y coaching (cada 45 días)",
+      "2 consultas de salud mental y emocional (una cada 45 días)",
       "Plan de alimentación estructurado por nuestra médica nutrióloga",
       "Comunidad privada en WhatsApp y Facebook",
       "Fisioterapia integrativa por Zoom cada 15 días (≈ 6)",
       "3 encuentros grupales por Zoom, uno cada mes"
     ],
-    agenda: "Elige el día y la hora de tu primera consulta del programa",
+    agenda: "Elige el día y la hora de tus citas",
     otro: "dv6", otroTexto: "¿Prefieres el programa de 6 meses?",
     meses: 3,
     pagoHabilitado: false
   },
   dv6: {
     nombre: "Digestión Vital · 6 meses",
-    tipo: "Acompañamiento más completo",
-    precio: "USD 1.450",
+    tipo: "Acompañamiento multidisciplinario",
+    precio: "USD 1.999",
     nota: "Valor total · 13 consultas individuales",
     incluye: [
       "6 consultas de medicina funcional (una al mes)",
       "4 consultas con la médica nutrióloga",
-      "3 consultas de psicología y coaching",
+      "3 consultas de salud mental y emocional",
       "Plan de alimentación estructurado por nuestra médica nutrióloga",
       "6 meses de comunidad privada en WhatsApp y Facebook",
       "Fisioterapia integrativa por Zoom cada 15 días (≈ 12)",
       "6 encuentros grupales por Zoom, uno cada mes"
     ],
-    agenda: "Elige el día y la hora de tu primera consulta del programa",
+    agenda: "Elige el día y la hora de tus citas",
     otro: "dv3", otroTexto: "¿Prefieres el programa de 3 meses?",
     meses: 6,
     pagoHabilitado: false
@@ -141,6 +148,8 @@ function pasos(n) {
 function enlacesPie() {
   const t = $("#lnkTerminos"), p = $("#lnkPrivacidad");
   if (t) t.href = CONFIG.terminos; if (p) p.href = CONFIG.privacidad;
+  const w = $("#lnkWhatsapp");
+  if (w && CONFIG.whatsapp) { w.href = "https://wa.me/" + CONFIG.whatsapp; w.hidden = false; }
 }
 
 /* =============================== PAGO =============================== */
@@ -179,7 +188,7 @@ function iniciarPago() {
     btnNo.disabled = true;
     $("#btnPagarTxt").textContent = "Pago disponible próximamente";
     const av = $("#avisoPrueba");
-    av.innerHTML = "<strong>Inscripciones en preparación.</strong> El pago en línea de este programa se habilitará cuando el equipo confirme todos sus profesionales. Puedes empezar con la valoración personalizada o la atención integral.";
+    av.innerHTML = "<strong>Inscripciones en preparación.</strong> El pago en línea de este programa se habilitará muy pronto. Mientras tanto, puedes empezar con la valoración personalizada o la atención integral.";
     av.classList.add("on");
   };
   const mostrarCop = (cop, trm) => {
@@ -298,7 +307,16 @@ function iniciarAgenda() {
     $(".pasos").hidden = true;
     $("#eyebrow").textContent = "Programa Digestión Vital";
     pintarEstado(caja, "ok", "Control incluido en tu programa", "Este control hace parte de tu programa Digestión Vital. No tienes que pagar de nuevo.");
-    abrirCalendly(plan);
+    const con = { nutricion: ["controlNutricion", "nutrición funcional"], emocional: ["controlEmocional", "salud mental y emocional"] }[Q.get("con")];
+    if (con) {
+      texto("[data-agenda-titulo]", "Elige el día y la hora de tu control de " + con[1]);
+      if (!CONFIG.calendly[con[0]]) {
+        pintarEstado(caja, "pend", "Agenda en preparación", "La agenda de " + con[1] + " estará disponible muy pronto. Te enviaremos el enlace a tu correo.");
+        $("#bloqueAgenda").hidden = true;
+        return enlacesPie();
+      }
+    }
+    abrirCalendly(con ? con[0] : plan, plan);
     return enlacesPie();
   }
 
@@ -372,7 +390,7 @@ function pintarEstado(caja, tipo, titulo, detalle, ref) {
   caja.hidden = false;
 }
 
-function abrirCalendly(plan) {
+function abrirCalendly(plan, regreso) {
   const pac = leerPaciente() || {};
   const url = new URL(CONFIG.calendly[plan]);
   url.searchParams.set("hide_gdpr_banner", "1");
@@ -381,7 +399,7 @@ function abrirCalendly(plan) {
   if (pac.nombre) url.searchParams.set("name", pac.nombre);
   if (pac.correo) url.searchParams.set("email", pac.correo);
 
-  const destino = "bienvenida.html?plan=" + plan;
+  const destino = "bienvenida.html?plan=" + (regreso || plan);
   $("#linkYaAgende").href = destino;
   $("#linkCalendlyDirecto").href = url.toString();
 
@@ -398,7 +416,7 @@ function abrirCalendly(plan) {
     if (e.origin !== "https://calendly.com" || !e.data || typeof e.data.event !== "string") return;
     if (e.data.event === "calendly.event_type_viewed") $("#cargandoCal").classList.add("fuera");
     if (e.data.event === "calendly.event_scheduled") {
-      try { sessionStorage.setItem("jsf_agendado", plan); } catch (err) {}
+      try { sessionStorage.setItem("jsf_agendado", regreso || plan); } catch (err) {}
       $("#listo").classList.add("on");
       setTimeout(() => { location.href = destino; }, 2200);
     }

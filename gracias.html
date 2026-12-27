@@ -87,7 +87,7 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
 <nav class="hdr-nav" aria-label="Principal">
 <a href="index.html" class="navl">Inicio</a>
 <a href="productos.html" class="navl">Productos</a>
-<a href="index.html#modalidades" class="navl">Consulta</a>
+<a href="index.html#servicios" class="navl">Consulta</a>
 </nav>
 </div>
 </header>
@@ -195,8 +195,8 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
   if (nombre) $('gTitle').textContent = 'Gracias por tu pago, ' + nombre;
   $('gNum').textContent = p.numero || q.get('payment_id') || '';
   try { $('gFecha').textContent = new Date(p.fecha || Date.now()).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
-  $('gItems').innerHTML = (p.items || []).map((i) => '<li><span>' + esc(i.title) + ' × ' + i.quantity + '</span><span>' + fmt(i.unit_price * i.quantity) + '</span></li>').join('') + (p.descuento ? '<li><span>Descuento</span><span>-' + fmt(p.descuento) + '</span></li>' : '') + (p.envio ? '<li><span>Envío</span><span>' + fmt(p.envio) + '</span></li>' : '') + '<li class="tot"><span>Total pagado</span><span>' + fmt(p.total) + '</span></li>';
-  if (c.direccion) $('gShip').innerHTML = 'Envío a <b>' + esc(c.nombre) + '</b>, ' + esc(c.direccion) + ', ' + esc(c.ciudad) + '.';
+  $('gItems').innerHTML = (p.items || []).map((i) => '<li><span>' + esc(i.title) + ' × ' + i.quantity + '</span><span>' + fmt(i.unit_price * i.quantity) + '</span></li>').join('') + (p.descuento ? '<li><span>Descuento' + (p.pct ? ' del ' + Number(p.pct) + ' %' : '') + '</span><span>-' + fmt(p.descuento) + '</span></li>' : '') + (p.envio !== undefined ? '<li><span>Envío</span><span>' + (p.envio === 0 ? 'Gratis' : p.envio ? fmt(p.envio) : 'Por confirmar') + '</span></li>' : '') + '<li class="tot"><span>Total' + (p.envio === null ? ' sin envío' : ' pagado') + '</span><span>' + fmt(p.total) + '</span></li>';
+  if (c.direccion) $('gShip').innerHTML = 'Envío a <b>' + esc(c.nombre) + '</b>, ' + esc(c.direccion) + ', ' + esc(c.ciudad) + (c.departamento ? ', ' + esc(c.departamento) : '') + '.';
   $('gOrder').hidden = false;
   if (real && !real.correo_enviado) $('gMailTxt').closest('li').hidden = true;
   if (c.correo) $('gMailTxt').innerHTML = 'Te enviamos el resumen de tu pedido a <b>' + esc(c.correo) + '</b>. Si no lo ves, revisa la carpeta de correo no deseado.';

@@ -12,10 +12,10 @@ create table public.catalogo (
 );
 
 insert into public.catalogo (id, tipo, nombre, usd, cop) values
-  ('consulta',     'servicio', 'Valoración personalizada 1:1', 95,   null),
-  ('integral',     'servicio', 'Atención integral',            145,  null),
-  ('dv3',          'servicio', 'Digestión Vital · 3 meses',    850,  null),
-  ('dv6',          'servicio', 'Digestión Vital · 6 meses',    1450, null),
+  ('consulta',     'servicio', 'Valoración personalizada 1:1', 99,   null),
+  ('integral',     'servicio', 'Atención integral',            199,  null),
+  ('dv3',          'servicio', 'Digestión Vital · 3 meses',    949,  null),
+  ('dv6',          'servicio', 'Digestión Vital · 6 meses',    1999, null),
   ('biometa',      'producto', 'Biometa',                      null, 265000),
   ('essenza',      'producto', 'Essenza',                      null, 265000),
   ('gulhel',       'producto', 'Gulhel',                       null, 265000),
