@@ -147,7 +147,7 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
 </div>
 </footer>
 
-<script src="assets/pagos.js?v=20261227f"></script>
+<script src="assets/pagos.js?v=20261227h"></script>
 <script>
 (async () => {
   const $ = (id) => document.getElementById(id);
@@ -177,8 +177,9 @@ footer{background:#1A1B3D;color:var(--sky);padding:40px 24px}
 
   if (st === 'pending' || st === 'in_process') {
     $('gSeal').className = 'seal wait'; $('gSeal').innerHTML = '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-    $('gEye').textContent = 'Pago en proceso'; $('gTitle').textContent = 'Tu pago se está procesando';
-    $('gLead').textContent = 'Mercado Pago te avisa por correo cuando se apruebe. Apenas se confirme, preparamos tu pedido.';
+    $('gEye').textContent = 'Pago en proceso'; $('gTitle').textContent = real ? 'Estamos confirmando tu pago' : 'Tu pago se está procesando';
+    $('gLead').textContent = real ? 'No cierres esta página ni pagues de nuevo. Con PSE o Nequi suele tardar menos de un minuto y aquí verás la confirmación sola. Si pagaste en efectivo puede tardar unas horas.' : 'Mercado Pago te avisa por correo cuando se apruebe. Apenas se confirme, preparamos tu pedido.';
+    if (real) pagosVigilar(q.get('pedido'));
     $('gNext').hidden = true; document.title = 'Pago en proceso · Dr. Jhon Serna'; return;
   }
   if (st !== 'approved') {

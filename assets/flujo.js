@@ -370,8 +370,9 @@ async function agendaVerificada(plan, d) {
     $("#bloqueAgenda").hidden = false;
     abrirCalendly(plan);
   } else if (p.estado === "en_proceso" || (p.estado === "pendiente" && ["approved", "pending", "in_process"].includes(Q.get("collection_status")))) {
-    cerrar("pend", "Tu pago está en proceso", "Mercado Pago aún no confirma el pago. No pagues de nuevo: guarda esta página y vuelve a abrirla cuando se apruebe para elegir tu cita. Si pagaste en efectivo puede tardar.");
-    $("#btnReintentar").href = location.href; $("#btnReintentar").textContent = "Volver a consultar";
+    cerrar("pend", "Estamos confirmando tu pago", "No cierres esta página ni pagues de nuevo. Con PSE o Nequi suele tardar menos de un minuto y aquí se abrirá sola la agenda para elegir tu cita. Si pagaste en efectivo puede tardar unas horas: guarda esta página y vuelve a abrirla después.");
+    $("#accionesEstado").hidden = true; caja.classList.add("espera"); caja.setAttribute("role", "status");
+    pagosVigilar(pedido);
   } else if (p.estado === "devuelto") cerrar("mal", "Este pago fue devuelto", "Para agendar necesitas un nuevo pago.");
   else cerrar("mal", "El pago no se completó", "Mercado Pago no aprobó el pago. Puedes intentarlo de nuevo con otro medio.");
 }

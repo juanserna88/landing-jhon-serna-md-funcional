@@ -26,6 +26,26 @@ async function pagosEstado(pedido, esperar) {
     await new Promise((ok) => setTimeout(ok, 2500));
   }
 }
+/* Con el pago en proceso (PSE y Nequi tardan unos segundos), la página sigue
+   preguntando sola y se actualiza apenas haya respuesta: cada 4 s los primeros
+   2 minutos, luego cada 20 s hasta media hora, y al volver a la pestaña. */
+function pagosVigilar(pedido) {
+  const inicio = Date.now();
+  let reloj = 0, ocupado = false, fin = false;
+  const mirar = async () => {
+    if (ocupado || fin) return;
+    clearTimeout(reloj); ocupado = true;
+    try {
+      const d = await pagosApi("estado", { pedido: pedido });
+      if (["aprobado", "rechazado", "devuelto"].includes(d.estado)) { fin = true; location.reload(); return; }
+    } catch (e) {}
+    ocupado = false;
+    const t = Date.now() - inicio;
+    if (t < 1800000) reloj = setTimeout(mirar, t < 120000 ? 4000 : 20000);
+  };
+  reloj = setTimeout(mirar, 3000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) mirar(); });
+}
 function pagosMensaje(e) {
   return {
     datos_incompletos: "Revisa tus datos: falta algo o el correo no es válido.",

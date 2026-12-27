@@ -135,6 +135,7 @@ h1,h2,h3,.lx{font-family:Lexend,sans-serif}
 .estado .e-d{margin-top:4px;font-size:15px;line-height:1.5;color:var(--texto-2)}
 .estado.ok{background:#fff;border:1.5px solid #CDE6D6}.estado.ok .e-ic{background:var(--ok)}
 .estado.pend{background:#FFFBF0;border:1.5px solid #F1DDAA}.estado.pend .e-ic{background:var(--aviso)}
+.estado.espera .e-ic svg{animation:spin 2.4s linear infinite}
 .estado.mal{background:#FFF6F5;border:1.5px solid #F1C9C4}.estado.mal .e-ic{background:var(--error)}
 .check-draw path,.check-draw polyline{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s ease .45s forwards}
 .ref{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--azul);background:#EAF1FB;padding:3px 10px;border-radius:999px}
@@ -233,7 +234,7 @@ h1,h2,h3,.lx{font-family:Lexend,sans-serif}
   .meses{gap:5px}.meses span{font-size:10.5px}
 }
 @media (max-width:420px){.brand{--h:34px}}
-@media (prefers-reduced-motion:reduce){.in,.dot,.pbox::after,.play,.pasos li.actual .n,.estado .e-ic,.listo .e-ic{animation:none !important}.check-draw path,.check-draw polyline{animation:none;stroke-dashoffset:0}.btn:hover,.sig-card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.estado.espera .e-ic svg{animation:none}.in,.dot,.pbox::after,.play,.pasos li.actual .n,.estado .e-ic,.listo .e-ic{animation:none !important}.check-draw path,.check-draw polyline{animation:none;stroke-dashoffset:0}.btn:hover,.sig-card:hover{transform:none}}
 
 /* ===== Color de marca (27 dic 2026): azul del logo como acento ===== */
 .pasos li.actual{color:#00319D}.pasos li.actual .n{background:#00319D;border-color:#00319D}
