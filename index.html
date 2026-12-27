@@ -645,6 +645,35 @@ img.qz-d{inset:8%;width:84%;height:84%;border-radius:50%;object-fit:cover;object
 .vivo-p.pr-c li.act{background:var(--pc)}.vivo-p.pr-c li.act .mi{transform:scale(1.08)}
 @media (max-width:640px){.pr-top{margin:-28px -20px 0;padding:24px 20px}.mes{padding:16px 12px}.pr.pr.pr .mes .mes-b button{flex-basis:42px}.pips{gap:4px}.pips i{width:11px;height:11px}}
 @media (prefers-reduced-motion:reduce){.pr *,.pr *::before,.pr *::after{transition:none !important;animation:none !important}}
+/* ===== Experiencia de ingreso (27 dic 2026): fondo claro y pasos con el color de los programas ===== */
+.ig-foot{margin:0;text-align:center;font-size:17px;line-height:1.55;color:var(--gris)}
+.ig-info{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ig-info>div{display:flex;gap:18px;align-items:flex-start;padding:26px;border-radius:18px;background:var(--cielo);border:1px solid var(--cielo-l);--p:#00319D}.ig-info>div:nth-child(2){background:var(--agua-c);border-color:var(--agua-l);--p:#17706F}
+.ig-info .mi{width:50px;height:50px;flex:none}.ig-info .mi svg{width:26px;height:26px}
+.ig-info p{margin:6px 0 0;font-size:16px;line-height:1.55;color:var(--navy)}.ig-info p.ig-it{margin:0;font-family:Lexend,sans-serif;font-weight:600;font-size:19px;color:var(--p)}
+.ig-h{margin-top:64px !important;text-align:center}
+.g1{--p:#00319D;--p2:#3E5BAE;--pc:#E6EFFB;--pl:#C5D7F1}.g2,.g4{--p:#125B5A;--p2:#1D7D7B;--pc:#E1F0EF;--pl:#A9D3D0}.g3{--p:#3E5BAE;--p2:#5C7BCB;--pc:#EAF0FA;--pl:#C5D7F1}.g5{--p:#22244E;--p2:#3E5BAE;--pc:#E3E8F5;--pl:#C5CFE6}
+.g3{--p2:#4C6BBE}
+.ig{margin:34px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.ig li{position:relative;display:flex;flex-direction:column;border-radius:18px;background:var(--pc);border:1px solid var(--pl);cursor:default;color:var(--navy)}
+.ig-t{position:relative;display:flex;align-items:center;justify-content:space-between;padding:18px;border-radius:17px 17px 0 0;overflow:hidden;color:#FFFFFF;background:var(--p)}
+.ig-t::before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,var(--p) 0%,var(--p2) 100%)}
+.ig-t>*{position:relative}.ig-t svg{width:38px;height:38px}
+.ig-n{font-family:Lexend,sans-serif;font-weight:600;font-size:34px;line-height:1}
+.ig-b{padding:18px 18px 22px}.ig-b p{margin:0 0 8px;font-family:Lexend,sans-serif;font-weight:600;font-size:17px;line-height:1.3;color:var(--p)}.ig-b span{font-size:15px;line-height:1.5}
+.ig li:not(:last-child)::after{content:"";position:absolute;left:100%;top:35px;width:28px;height:4px;background:var(--p);transform-origin:left}
+.ig-nota{margin:32px auto 0;max-width:780px;text-align:center;font-size:15px;line-height:1.6;color:var(--gris)}
+.ig.vivo-i li{transition:transform .5s cubic-bezier(.2,.9,.25,1.3),box-shadow .4s}
+.ig.vivo-i .ig-t{background:var(--pl);transition:color .4s}.ig.vivo-i .ig-t::before{transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ig.vivo-i li:not(.ya) .ig-t{color:var(--p)}.ig.vivo-i li.ya .ig-t::before{transform:none}
+.ig.vivo-i li::after{transition:transform .45s ease .35s}.ig.vivo-i li:not(.ya)::after{transform:scale(0)}
+.ig.vivo-i li.act{transform:translateY(-10px);box-shadow:0 20px 38px rgba(34,36,78,.2);z-index:1}
+@keyframes igpop{0%{transform:scale(.7) rotate(-12deg)}60%{transform:scale(1.2) rotate(4deg)}100%{transform:none}}
+.ig.vivo-i li.act .ig-t svg{animation:igpop .6s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:999px){.ig{grid-template-columns:minmax(0,1fr);gap:20px;max-width:640px;margin-left:auto;margin-right:auto}.ig li{flex-direction:row}.ig-t{flex-direction:column;justify-content:center;gap:10px;width:84px;flex:none;box-sizing:border-box;border-radius:17px 0 0 17px;padding:16px 10px}.ig-n{font-size:28px}.ig-t svg{width:32px;height:32px}.ig-b{align-self:center;padding:18px}
+.ig.vivo-i .ig-t::before{transform:scaleY(0);transform-origin:top}.ig li:not(:last-child)::after{left:40px;top:100%;width:4px;height:22px;transform-origin:top}.ig.vivo-i li.act{transform:translateX(6px)}}
+@media (max-width:720px){.ig-info{grid-template-columns:minmax(0,1fr)}.ig-info>div{padding:22px 18px}.ig-h{margin-top:48px !important}}
+@media (prefers-reduced-motion:reduce){.ig *,.ig li,.ig li::after{transition:none !important;animation:none !important}}
 </style>
 </head>
 <body>
@@ -829,24 +858,25 @@ img.qz-d{inset:8%;width:84%;height:84%;border-radius:50%;object-fit:cover;object
 <div class="pr-end"><p class="cupo">Cupos limitados por mes</p><a href="pago.html?plan=integral" data-pagar="integral" class="btn btn-sv">Reservar mi cupo</a></div>
 </article>
 </div>
-<div class="sv-rest">
-<p class="rv sv-foot">Atención personalizada, enfoque basado en evidencia científica y agendamiento en línea.</p>
-<div class="rv st info-strip">
-<div class="info-item"><span class="info-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="2"></rect><path d="M6 18h5"></path><path d="M8.5 14v4"></path><path d="M19 21s-3-3.2-3-5.5a3 3 0 0 1 6 0c0 2.3-3 5.5-3 5.5z"></path><circle cx="19" cy="15.5" r="1"></circle></svg></span><div><p style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: 18px">Presencial o virtual</p><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: #D3E1F5">Atención presencial en Manizales, Colombia, o virtual, según la modalidad y la disponibilidad al agendar. Las actividades grupales de Digestión Vital son por Zoom.</p></div></div>
-<div class="info-item"><span class="info-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg></span><div><p style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: 18px">Toda la información por correo electrónico</p><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: #D3E1F5">Confirmación, bienvenida y pasos siguientes llegan a tu correo, con el contacto de nuestro WhatsApp para dudas.</p></div></div>
 </div>
-<div class="rv" style="margin-top: 60px; text-align: center">
-<h3 style="margin: 0; font-family: Lexend, sans-serif; font-weight: 600; font-size: clamp(22px, 2.4vw, 30px)">Experiencia de ingreso</h3>
+</section>
+
+<section id="ingreso" style="background-color: #FFFFFF; padding: 72px 24px">
+<div style="max-width: 1160px; margin: 0 auto">
+<p class="rv ig-foot">Atención personalizada, enfoque basado en evidencia científica y agendamiento en línea.</p>
+<div class="rv ig-info">
+<div><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="2"></rect><path d="M6 18h5"></path><path d="M8.5 14v4"></path><path d="M19 21s-3-3.2-3-5.5a3 3 0 0 1 6 0c0 2.3-3 5.5-3 5.5z"></path><circle cx="19" cy="15.5" r="1"></circle></svg></span><div><p class="ig-it">Presencial o virtual</p><p>Atención presencial en Manizales, Colombia, o virtual, según la modalidad y la disponibilidad al agendar. Las actividades grupales de Digestión Vital son por Zoom.</p></div></div>
+<div><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg></span><div><p class="ig-it">Toda la información por correo electrónico</p><p>Confirmación, bienvenida y pasos siguientes llegan a tu correo, con el contacto de nuestro WhatsApp para dudas.</p></div></div>
 </div>
-<ol class="st ing">
-<li class="rv"><span class="ing-n">1</span><p>Seleccionar servicio</p><span class="d">Eliges la modalidad que se ajusta a lo que buscas.</span></li>
-<li class="rv"><span class="ing-n">2</span><p>Realizar el pago</p><span class="d">Pago en línea del valor total del servicio.</span></li>
-<li class="rv"><span class="ing-n">3</span><p>Agendar en Calendly</p><span class="d">Eliges el día y la hora de tus citas.</span></li>
-<li class="rv"><span class="ing-n">4</span><p>Video y correo de bienvenida</p><span class="d">Recibes la confirmación y los pasos siguientes.</span></li>
-<li class="rv"><span class="ing-n">5</span><p>Formulario Zoho Forms</p><span class="d">Cuestionario de preconsulta sobre tu historia de salud.</span></li>
+<h2 class="rv sec-h2 ig-h">Experiencia de ingreso</h2>
+<ol class="ig" id="ig">
+<li class="g1"><div class="ig-t"><span class="ig-n">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="m15 6.500 1.200 1.200L18.500 5.500"/></svg></div><div class="ig-b"><p>Seleccionar servicio</p><span>Eliges la modalidad que se ajusta a lo que buscas.</span></div></li>
+<li class="g2"><div class="ig-t"><span class="ig-n">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 10h19M6.500 15h4"/></svg></div><div class="ig-b"><p>Realizar el pago</p><span>Pago en línea del valor total del servicio.</span></div></li>
+<li class="g3"><div class="ig-t"><span class="ig-n">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="16" rx="2.500"/><path d="M3.500 9.500h17M8 2.500v4M16 2.500v4M9 14.500l2 2 4-4"/></svg></div><div class="ig-b"><p>Agendar en Calendly</p><span>Eliges el día y la hora de tus citas.</span></div></li>
+<li class="g4"><div class="ig-t"><span class="ig-n">4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="m10 8.500 5.500 3.500-5.500 3.500z"/></svg></div><div class="ig-b"><p>Video y correo de bienvenida</p><span>Recibes la confirmación y los pasos siguientes.</span></div></li>
+<li class="g5"><div class="ig-t"><span class="ig-n">5</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.500h6V4M8.500 11l1.200 1.200L12 10M14 11.500h2M8.500 16l1.200 1.200L12 15M14 16.500h2"/></svg></div><div class="ig-b"><p>Formulario Zoho Forms</p><span>Cuestionario de preconsulta sobre tu historia de salud.</span></div></li>
 </ol>
-<p class="rv com-note" style="margin-top: 30px">Los espacios grupales complementan la atención individual y no reemplazan las consultas ni los tratamientos médicos necesarios.</p>
-</div>
+<p class="rv ig-nota">Los espacios grupales complementan la atención individual y no reemplazan las consultas ni los tratamientos médicos necesarios.</p>
 </div>
 </section>
 
@@ -1432,6 +1462,33 @@ if (play) play.addEventListener('click', () => {
     alVer(ul, .5, () => { if (k < 0) { paso(); reloj = setInterval(paso, 1100); } });
     ls.forEach((l, i) => { l.addEventListener('click', () => { todo(); act(i); }); l.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { todo(); act(i); } }); });
   });
+})();
+// Experiencia de ingreso: los pasos se encienden en orden; en el celular, cada uno al llegar a él
+(function(){
+  const ig = document.getElementById('ig');
+  if (!ig || !('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  const ls = [...ig.children];
+  let reloj = 0, k = -1;
+  const act = (i) => ls.forEach((l, j) => l.classList.toggle('act', j === i));
+  const hasta = (i) => { ls.forEach((l, j) => { if (j <= i) l.classList.add('ya'); }); k = Math.max(k, i); act(i); };
+  const parar = () => { clearInterval(reloj); reloj = 0; };
+  const verTodo = () => { parar(); k = ls.length; ls.forEach(l => l.classList.add('ya')); };
+  ig.classList.add('vivo-i');
+  if (window.matchMedia('(max-width: 999px)').matches) {
+    ls.forEach((l, i) => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); hasta(i); } }, { threshold: .6, rootMargin: '0px 0px -22% 0px' }).observe(l));
+  } else {
+    new IntersectionObserver((es, o) => {
+      if (!es[0].isIntersecting) return;
+      o.disconnect(); if (k >= 0) return;
+      hasta(0);
+      reloj = setInterval(() => { if (k + 1 < ls.length) hasta(k + 1); else { parar(); act(-1); } }, 1300);
+    }, { threshold: .4 }).observe(ig);
+  }
+  ls.forEach((l, i) => {
+    l.addEventListener('click', () => { verTodo(); act(i); });
+    l.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { verTodo(); act(i); } });
+  });
+  ig.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') act(-1); });
 })();
 // Enfoque: mapa de conexiones del organismo
 (function(){
