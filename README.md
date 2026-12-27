@@ -27,7 +27,7 @@ Las páginas comparten `assets/flujo.css` y `assets/flujo.js`. Todo lo que se ca
 
 ### Servidor de pagos
 
-Usa Supabase y Mercado Pago Checkout Pro, con el mismo esquema de MedON. Todo está en `supabase/`:
+Usa Supabase y Mercado Pago Checkout Pro (API de Orders). Todo está en `supabase/`:
 
 - `migrations/`: tablas `catalogo` (precios), `tienda` (descuentos y envío), `pedidos`, `pagos` y `trm`. Ninguna se puede leer desde la página.
 - `functions/pagos/`: da los precios en pesos, crea el pago, recibe los avisos de Mercado Pago y confirma cada pedido. `correo-bienvenida.js` arma el correo que recibe el paciente; ahí se completan el WhatsApp y los enlaces de controles.
@@ -40,8 +40,9 @@ Para conectarlo, en la cuenta de Supabase del Dr. Jhon:
 2. Guardar los secretos en Supabase, nunca en este repositorio, que es público:
    - `MP_ACCESS_TOKEN`: credencial de la cuenta de Mercado Pago del Dr. Jhon.
    - `RESEND_API_KEY`, `CORREO_REMITENTE` y `CORREO_AVISOS`: correos de confirmación al paciente y al Dr. Jhon. Sin ellos se cobra igual, pero no salen correos.
-3. Hacer una compra de prueba con credenciales y comprador de prueba de Mercado Pago.
-4. Pegar la dirección de la función en `servidor`, en `assets/pagos.js`. Desde ese momento la página cobra de verdad.
+3. En la aplicación de Mercado Pago, **Configuración de webhooks**: poner la dirección de la función terminada en `/aviso` y marcar el evento **Order (Mercado Pago)**. Se hace una vez en Prueba y otra en Producción.
+4. Hacer una compra de prueba con credenciales y comprador de prueba de Mercado Pago.
+5. Pegar la dirección de la función en `servidor`, en `assets/pagos.js`. Desde ese momento la página cobra de verdad.
 
 Falta definir las tarifas de envío de una sola caja: van en `tienda.envio`, en `tarifas` por departamento o en `otros` para el resto. Mientras estén vacías, solo se pueden pagar pedidos de 2 cajas o más, que tienen envío gratis.
 

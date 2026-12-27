@@ -1,4 +1,4 @@
-// Servidor de pagos de drjhonsernafuncional.com (Mercado Pago, Checkout Pro).
+// Servidor de pagos de drjhonsernafuncional.com (Mercado Pago, Checkout Pro con la API de Orders).
 //   GET  /pagos/precios   catálogo activo con el valor en pesos de hoy
 //   POST /pagos/crear     crea el pedido y devuelve el enlace de Mercado Pago
 //   POST /pagos/estado    dice si un pedido está pagado
@@ -7,7 +7,7 @@
 // Secretos: MP_ACCESS_TOKEN (obligatorio). RESEND_API_KEY, CORREO_REMITENTE y
 // CORREO_AVISOS activan los correos de confirmación. SITIO cambia el dominio.
 //
-// Los avisos no se creen por su contenido: solo se toma el número de pago y se
+// Los avisos no se creen por su contenido: solo se toma el número de orden y se
 // consulta en Mercado Pago con la credencial de la cuenta.
 
 import { correoBienvenida } from './correo-bienvenida.js';
@@ -139,52 +139,68 @@ async function crear(b: Obj) {
 
   const regreso = esServicio ? `${SITIO}/agenda.html?plan=${b.plan}&pedido=${pedido.id}` : `${SITIO}/gracias.html?pedido=${pedido.id}`;
   const [nombre, ...apellidos] = comprador.nombre.split(' ');
-  const r = await mp('/checkout/preferences', {
+  const monto = total.toFixed(2);
+  const r = await mp('/v1/orders', {
     method: 'POST',
     headers: { 'X-Idempotency-Key': pedido.id },
     body: JSON.stringify({
+      type: 'online',
+      processing_mode: 'manual',
+      total_amount: monto,
+      external_reference: pedido.id,
+      // El valor en pesos sale de la TRM de hoy, por eso el enlace vence en un día.
+      expiration_time: 'P1D',
+      payer: { email: comprador.correo, first_name: nombre, ...(apellidos.length ? { last_name: apellidos.join(' ') } : {}) },
       // Una sola línea con el total: así descuento y envío no dependen de redondeos por caja.
       items: [{
-        id: pedido.numero, quantity: 1, unit_price: total, currency_id: 'COP',
-        title: `${items.map((i) => i.nombre + (esServicio ? '' : ` x${i.cantidad}`)).join(', ')} · Dr. Jhon Serna`.slice(0, 250),
+        title: `${items.map((i) => i.nombre + (esServicio ? '' : ` x${i.cantidad}`)).join(', ')} · Dr. Jhon Serna`.slice(0, 150),
+        quantity: 1, unit_price: monto,
       }],
-      payer: { name: nombre, surname: apellidos.join(' '), email: comprador.correo },
-      external_reference: pedido.id,
-      notification_url: `${SUPABASE_URL}/functions/v1/pagos/aviso?source_news=webhooks`,
-      back_urls: {
-        success: regreso, pending: regreso,
-        failure: esServicio ? `${SITIO}/pago.html?plan=${b.plan}&estado=fallido` : regreso,
+      config: {
+        online: {
+          success_url: regreso, pending_url: regreso,
+          failure_url: esServicio ? `${SITIO}/pago.html?plan=${b.plan}&estado=fallido` : regreso,
+          auto_return: 'approved',
+        },
       },
-      auto_return: 'approved',
-      statement_descriptor: 'DR JHON SERNA',
-      // El valor en pesos sale de la TRM de hoy, por eso el enlace vence en 24 horas.
-      expires: true,
-      expiration_date_to: new Date(Date.now() + 86400_000).toISOString(),
     }),
   });
-  if (!r.ok) throw new Error(`Mercado Pago no creó el pago: ${r.status} ${await r.text()}`);
+  if (!r.ok) throw new Error(`Mercado Pago no creó la orden: ${r.status} ${await r.text()}`);
   const d = await r.json();
-  return { url: d.init_point, pedido: pedido.id, numero: pedido.numero, total };
+  if (!d.id || !d.checkout_url) throw new Error('Mercado Pago no devolvió el enlace de pago');
+  await rpc('jsf_guardar_orden', { p_id: pedido.id, p_orden: d.id });
+  return { url: d.checkout_url, pedido: pedido.id, numero: pedido.numero, total };
 }
 
 /* -------------------------------- Pagos -------------------------------- */
-async function registrar(pago: Obj): Promise<Obj | null> {
-  const ref = String(pago.external_reference ?? '');
-  if (!UUID.test(ref)) return null; // cobro de la misma cuenta que no viene de esta página
+// Estados de una orden traducidos a los que guarda la base de datos.
+// "created" no está: la persona todavía no intentó pagar.
+const ESTADOS: Record<string, string> = {
+  processed: 'approved', processing: 'in_process', action_required: 'pending',
+  failed: 'rejected', canceled: 'cancelled', expired: 'cancelled', refunded: 'refunded', charged_back: 'charged_back',
+};
+
+async function registrar(orden: Obj): Promise<Obj | null> {
+  const ref = String(orden.external_reference ?? ''), st = ESTADOS[orden.status];
+  if (!UUID.test(ref) || !st) return null; // cobro ajeno a esta página, u orden sin pago
+  const pago = orden.transactions?.payments?.at(-1);
   const pedido = await rpc('jsf_registrar_pago', {
     p: {
-      pedido_id: ref, mp_pago_id: String(pago.id), estado_mp: pago.status, detalle: pago.status_detail ?? null,
-      medio: pago.payment_method_id ?? null, monto: pago.transaction_amount, moneda: pago.currency_id,
+      pedido_id: ref, mp_pago_id: String(orden.id), estado_mp: st, detalle: orden.status_detail ?? null,
+      medio: pago?.payment_method?.id ?? null,
+      // Solo cuenta como pagado lo que Mercado Pago dice que se pagó
+      monto: st === 'approved' ? orden.total_paid_amount ?? 0 : orden.total_amount,
+      moneda: orden.currency ?? orden.currency_id ?? 'desconocida',
     },
   });
   if (pedido?.estado === 'aprobado' && !pedido.correo_enviado_at) await correos(pedido);
   return pedido;
 }
 
-async function procesarPago(id: string) {
-  const r = await mp(`/v1/payments/${id}`);
-  if (r.status === 404) { await r.body?.cancel(); return null; }
-  if (!r.ok) throw new Error(`no se pudo consultar el pago ${id}: ${r.status}`);
+async function procesarOrden(id: string) {
+  const r = await mp(`/v1/orders/${id}`);
+  if (r.status === 404 || r.status === 400) { await r.body?.cancel(); return null; }
+  if (!r.ok) throw new Error(`no se pudo consultar la orden ${id}: ${r.status}`);
   return await registrar(await r.json());
 }
 
@@ -193,13 +209,9 @@ async function estado(b: Obj) {
   if (!UUID.test(id)) throw new ErrorCliente('pedido_invalido');
   let pedido = await rpc('jsf_pedido', { p_id: id });
   if (!pedido) throw new ErrorCliente('pedido_no_existe', 404);
-  if (['pendiente', 'en_proceso', 'rechazado'].includes(pedido.estado)) {
+  if (pedido.mp_orden_id && ['pendiente', 'en_proceso', 'rechazado'].includes(pedido.estado)) {
     // Por si el aviso de Mercado Pago se demora o se pierde
-    try {
-      const r = await mp(`/v1/payments/search?external_reference=${id}&sort=date_created&criteria=desc`);
-      if (!r.ok) throw new Error(`búsqueda ${r.status}`);
-      for (const pago of (await r.json()).results ?? []) if (pago.external_reference === id) await registrar(pago);
-    } catch (e) { console.error('conciliación', id, e); }
+    try { await procesarOrden(pedido.mp_orden_id); } catch (e) { console.error('conciliación', id, e); }
     pedido = await rpc('jsf_pedido', { p_id: id });
   }
   // Sin datos personales: quien tenga el enlace solo ve la compra.
@@ -271,7 +283,7 @@ Deno.serve(async (req) => {
     if (ruta === 'POST aviso') {
       const tipo = url.searchParams.get('type') ?? url.searchParams.get('topic') ?? b.type;
       const id = String(url.searchParams.get('data.id') ?? url.searchParams.get('id') ?? b.data?.id ?? '');
-      if (tipo === 'payment' && /^\d{1,20}$/.test(id)) await procesarPago(id);
+      if (tipo === 'order' && /^[A-Z0-9]{5,60}$/i.test(id)) await procesarOrden(id.toUpperCase());
       return json({ ok: true });
     }
     return json({ error: 'no_existe' }, 404);
