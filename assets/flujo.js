@@ -8,7 +8,7 @@ const CONFIG = {
   // Sin servidor de pagos (assets/pagos.js) el botón simula un pago aprobado
   // para revisar el recorrido. Con servidor, esto no tiene efecto: la agenda
   // solo se abre cuando el servidor confirma el pago en Mercado Pago.
-  modoPrueba: true,
+  modoPrueba: false,
 
   // Agendas de Calendly del Dr. Jhon Serna.
   // Pendiente: enlaces propios para la atención integral (consulta con la

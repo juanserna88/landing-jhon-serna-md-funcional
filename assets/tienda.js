@@ -137,7 +137,6 @@ function montarCarrito() {
     '<input id="cAddr" placeholder="Dirección de entrega" aria-label="Dirección de entrega" autocomplete="street-address">' +
     '<button type="submit" class="btn btn-dark" id="cSend"></button><p class="p-msg" id="cMsg" role="status"></p>' +
     '<p class="seg">Pago procesado por Mercado Pago. Este sitio no guarda los datos de tu tarjeta.</p>' +
-    '<p class="prueba" id="cPrueba"><strong>Modo de prueba.</strong> Mercado Pago aún no está conectado: el botón simula un pago aprobado. No se cobra nada ni se despacha.</p>' +
     '</form></div></aside></div>' +
     '<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span></div>');
   // Recuerda a dónde se envía: en la próxima visita el envío aparece ya calculado
@@ -179,7 +178,6 @@ function renderCart() {
     '<div><dt>Envío' + (depto ? ' a ' + depto : '') + '</dt><dd>' + env + '</dd></div><div class="t"><dt>Total' + (c.envio == null ? ' sin envío' : '') + '</dt><dd>' + fmt(c.total) + '</dd></div>' +
     (c.envio == null ? '<p>' + (depto ? 'Todavía no tenemos la tarifa para tu departamento.' : 'Elige tu departamento y el envío se suma automáticamente.') + '</p>' : '');
   $('cSend').textContent = 'Pagar ' + fmt(c.total) + ' con Mercado Pago';
-  $('cPrueba').hidden = !TIENDA.modoPrueba;
 }
 async function pagar(e) {
   e.preventDefault();
@@ -201,7 +199,6 @@ async function pagar(e) {
   const numero = 'JS-' + Date.now().toString(36).toUpperCase().slice(-6);
   try { sessionStorage.setItem('pedidoJS', JSON.stringify({ numero: numero, items: items, pct: c.pct, descuento: c.descuento, envio: c.envio, total: c.total, comprador: comprador, fecha: new Date().toISOString() })); } catch (err) {}
   $('cSend').disabled = true;
-  if (TIENDA.modoPrueba) { msg('Procesando pago de prueba...'); setTimeout(() => { location.href = 'gracias.html?prueba=1&collection_status=approved'; }, 900); return; }
   try {
     if (c.envio == null) { const x = new Error(); x.codigo = 'envio_por_confirmar'; throw x; }
     msg('Abriendo Mercado Pago...');
