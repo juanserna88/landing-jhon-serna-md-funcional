@@ -44,7 +44,9 @@ Para conectarlo, en la cuenta de Supabase del Dr. Jhon:
 4. Hacer una compra de prueba con credenciales y comprador de prueba de Mercado Pago.
 5. Pegar la dirección de la función en `servidor`, en `assets/pagos.js`. Desde ese momento la página cobra de verdad.
 
-Falta definir las tarifas de envío de una sola caja: van en `tienda.envio`, en `tarifas` por departamento o en `otros` para el resto. Mientras estén vacías, solo se pueden pagar pedidos de 2 cajas o más, que tienen envío gratis.
+Envío de una sola caja, desde Manizales: $15.000 al Eje Cafetero, $22.000 a la mayoría del país, $32.000 y $45.000 a zonas de difícil acceso. Se cambia en `tienda.envio` (`tarifas` por departamento, `otros` para el resto) y en el respaldo de `assets/tienda.js`. Desde 2 cajas es gratis.
+
+`terminos.html` y `privacidad.html` son borradores sin enlazar. Tras revisarlos, se quita el `noindex`, se completan los datos marcados como pendientes y se ponen en `terminos` y `privacidad` de `assets/flujo.js` y de `ENLACES` en `index.html`.
 
 Para cambiar un precio o suspender un servicio se edita su fila en `catalogo` (`usd`, `cop`, `activo`). Los precios en USD escritos en la landing y en `assets/flujo.js` se cambian aparte.
 

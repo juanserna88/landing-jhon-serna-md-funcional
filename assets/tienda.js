@@ -19,7 +19,10 @@ const TIENDA = {
   precios: { biometa: 264900, essenza: 264900, gulhel: 264900, "star-protect": 264900, prodermio: 264900 },
   modoPrueba: !PAGOS.servidor,
   promos: [{ desde: 3, pct: 20 }, { desde: 2, pct: 10 }],
-  envio: { gratisDesde: 2, tarifas: {}, otros: null },
+  envio: { gratisDesde: 2, otros: 22000, tarifas: {
+    'Caldas': 15000, 'Risaralda': 15000, 'Quindío': 15000,
+    'Arauca': 32000, 'Caquetá': 32000, 'Chocó': 32000, 'Guaviare': 32000, 'La Guajira': 32000, 'Putumayo': 32000,
+    'Amazonas': 45000, 'Guainía': 45000, 'San Andrés y Providencia': 45000, 'Vaupés': 45000, 'Vichada': 45000 } },
   suscripcion: false,
   testimonios: {}
 };

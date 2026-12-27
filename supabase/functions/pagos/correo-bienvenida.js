@@ -4,7 +4,7 @@
    Los enlaces vacíos no se muestran; en su lugar el correo dice que llegarán después. */
 export const DATOS = {
   formulario: "https://forms.zohopublic.com/jhonsernaz97gm1/form/FORMULARIOPRECONSULTAMDICAMEDICINAFUNCIONAL/formperma/es61s1BADMqTINOsIBkth-hytldPqTcw3qJxr7-61VI",
-  whatsapp: "", // pendiente: número de contacto con indicativo, "573001234567"
+  whatsapp: "573018589066",
   controles: {
     // Enlaces de Calendly para los controles de los programas. Pendientes: enero de 2027.
     "Medicina funcional": "",

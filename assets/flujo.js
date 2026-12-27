@@ -36,7 +36,7 @@ const CONFIG = {
 
   // WhatsApp de contacto para dudas, con indicativo y sin signos: "573001234567".
   // Vacío: no se muestra ningún enlace.
-  whatsapp: "",
+  whatsapp: "573018589066",
 
   terminos: "#",
   privacidad: "#"
